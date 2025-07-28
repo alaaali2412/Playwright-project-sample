@@ -1,0 +1,11 @@
+{
+    "validUser": {
+      "email": "user@foodics.test",
+      "password": "123456"
+    },
+    "invalidUser": {
+      "email": "wrong@example.com",
+      "password": "wrongpass"
+    }
+  }
+  
