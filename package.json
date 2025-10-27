@@ -1,18 +1,17 @@
 {
-  "name": "cashflow",
+  "name": "cashflow-automation",
   "version": "1.0.0",
-  "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "AllTestsWithReport": "npx playwright test --ui && npx playwright show-report",
+    "test": "npx playwright test --headed"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "description": "",
   "devDependencies": {
-    "@cucumber/cucumber": "^12.1.0",
-    "@playwright/test": "^1.54.1",
-    "cucumber-html-reporter": "^6.0.0"
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.5.2"
   }
 }

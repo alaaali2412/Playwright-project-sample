@@ -1,2 +1,5 @@
-For first run please type:
-npm init -y, npm install --save-dev @playwright/test @cucumber/cucumber, npx playwright install
+1-download node js
+2-download visual studio code
+download playwright extension
+add npm init playwright to install playwirght
+use scrippts to run

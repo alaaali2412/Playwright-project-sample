@@ -1,0 +1,47 @@
+{
+  "cookies": [
+    {
+      "name": "XSRF-TOKEN",
+      "value": "eyJpdiI6IkNmb2ptZVdxQk9MYy9PdDk5MlVrYmc9PSIsInZhbHVlIjoiK291eUpVc2dEa3RPRzl0TU8wQ2lzUlBpdXJ2QjRuUTNFQ3N2bHoyQWw5bDJhS1cwRjgwSUV3R0RmVEpOd2dwNHhzdkdVa09yZ2d2MzBZNy9uQjJlZ0xEQmd2T3EvZGxnQ0RjdlYxWG9DdVhzWEJ6dVg5Y1JPVVl6SGVoaURMWTgiLCJtYWMiOiIxZWIxNDI5ODA2ZDIxYmM3YTMwMjY4ODlmZTRmZjEzYzk2NDY0ZGZjMjllMzY5MTgyODgzYTE0Njg4ZDMwYjc4IiwidGFnIjoiIn0%3D",
+      "domain": "cashflow-console-stg-01.foodics.dev",
+      "path": "/",
+      "expires": 1761561113.383707,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "cashflow_console_session",
+      "value": "eyJpdiI6IlZ5ZzhsSU92cGU0N29vaXRFK0NmeEE9PSIsInZhbHVlIjoicTBlbzlEZzVxR3RXaEVCNlBFOHJ0Q0R1blRGSHd1UElYSG1WTHgrN3RFOExrSy9PUjNqNGwvcU5zbDdQeWdvYlo0aXVPc2ZzS0tLbTN4akhTdTJWdDIvWE95czRWY3Bhb2tFblZvZnRSU1M5VWkvR1FqekFMdFl6RVF4NEM4VU0iLCJtYWMiOiI2N2MwNzZkZmNlMzljODQxN2FjNWExOGRlYTdiMTVkYmJlN2I5MDA4OTA3YzI1ZTFjZGRhMzAyZjAwNGYwYTNkIiwidGFnIjoiIn0%3D",
+      "domain": "cashflow-console-stg-01.foodics.dev",
+      "path": "/",
+      "expires": 1761561113.383826,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://cashflow-console-stg-01.foodics.dev",
+      "localStorage": [
+        {
+          "name": "userPendingPhoneVerification",
+          "value": "{\"email\":\"velma@foodics.com\",\"phone_dial_code\":\"966\",\"masked_phone_number\":\"+966*******38\"}"
+        },
+        {
+          "name": "__v-i18n-loc__",
+          "value": "en"
+        },
+        {
+          "name": "hasDismissedConnectingMultipleAccountsTip",
+          "value": "false"
+        },
+        {
+          "name": "userToken",
+          "value": "3918|Txm1Y2zKNXdIzcWEhdiTAaUSSHaVEbFtHLCf05xz4e26456f"
+        }
+      ]
+    }
+  ]
+}
