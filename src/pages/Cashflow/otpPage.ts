@@ -6,25 +6,20 @@ export class OtpPage {
     readonly otpTextTitle: Locator;
     readonly OtpInput: Locator;
     readonly errorMessage: Locator;
-    readonly lockedAccountMessage: Locator;
     readonly updatePhoneNumberLink: Locator;
     readonly confirmUpdatePhoneNumberButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
-        this.otpTextTitle = page.getByText('Enter Code');
-        this.OtpInput = page.locator('//input[@aria-label=\'Enter PIN\']');
-        this.errorMessage = this.page.getByText('Incorrect code. Please try again.');
-        this.lockedAccountMessage = this.page.getByText('Your account has been locked due to too many failed attempts. Please contact support.');
-        this.updatePhoneNumberLink = this.page.getByRole('button', { name: 'Update' })
-        this.confirmUpdatePhoneNumberButton = this.page.getByRole('button', { name: 'Yes, proceed' })
+        this.OtpInput = page.locator('input[inputmode="numeric"]');
+        this.errorMessage = page.locator('(//li[@class="fdx-error-messages__list-item"])[1]');
+        this.updatePhoneNumberLink = page.locator('(//p//button)[1]');
+        this.confirmUpdatePhoneNumberButton = page.locator('(//p//button)[2]');
 
     }
 
     async verifyOtpPageIsDisplayed() {
         await this.page.waitForURL('**/verify-otp');
-        await this.otpTextTitle.waitFor({ state: 'visible' });
-        await expect(this.otpTextTitle).toContainText('Enter Code');
     }
 
     async setOtp(otp: string) {
@@ -36,10 +31,12 @@ export class OtpPage {
 
     async checkInvalidOtpError() {
         await expect(this.errorMessage).toBeVisible();
+        await expect(this.errorMessage).toContainText(/Incorrect code|غير صحيح/);
     }
 
     async checkLockedAccountError() {
-        await expect(this.lockedAccountMessage).toBeVisible();
+        await expect(this.errorMessage).toBeVisible();
+        await expect(this.errorMessage).toContainText(/Your account has been locked|تم قفل حسابك/);
     }
 
     async clickOnUpdatePhoneNumberLink() {

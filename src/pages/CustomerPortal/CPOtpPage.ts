@@ -9,14 +9,13 @@ export class CPOtpPage {
 
     constructor(page: Page) {
         this.page = page;
-        this.otpTextTitle = page.getByText('Enter your 6-digit verification code');
-        this.OtpInput = page.locator('div[data-testid="otpInput"] input');
-        this.errorMessage = this.page.getByText('Please re-fresh the page and try to log-in again.');
+        this.OtpInput = page.locator('input.input');
+        this.errorMessage = page.locator('div#error-messages');
     }
 
     async verifyOtpPageIsDisplayed() {
-        await this.page.waitForURL('**/verify-otp');
-        await this.otpTextTitle.waitFor({ state: 'visible' });
+        await this.page.waitForLoadState('networkidle');
+        await expect(this.page).toHaveURL(/otp?\//);
     }
 
     async setOtp(otp: string) {
@@ -29,6 +28,7 @@ export class CPOtpPage {
 
     async checkInvalidOtpError() {
         await expect(this.errorMessage).toBeVisible();
+        await expect(this.errorMessage).toContainText(/Incorrect OTP|غير صحيح/);
     }
 
 }

@@ -9,10 +9,10 @@ export class ForgotPasswordPage {
 
     constructor(page: Page) {
         this.page = page;
-        this.pageTitle = page.getByText('Forgot Password?');
+        this.pageTitle = page.locator('h1.text-center');
         this.emailInput = page.locator('input[name="email"]');
         this.submitButton = page.locator('button[data-testid="fdx-button"]');
-        this.successMessage = page.getByText('Password reset link sent');
+        this.successMessage = page.locator('p.text-body b');
     }
 
     async verifyForgotPasswordPageIsDisplayed() {
@@ -27,7 +27,7 @@ export class ForgotPasswordPage {
         await this.submitButton.click();
     }
 
-    async verifySuccessMessageIsDisplayed() {
-        await expect(this.successMessage).toBeVisible();
+    async verifySuccessMessageIsDisplayed(email: string) {
+        await expect(this.successMessage).toHaveText(email);
     }
 }

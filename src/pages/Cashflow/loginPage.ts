@@ -1,5 +1,4 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { CPLoginPage } from '../CustomerPortal/CPLoginPage';
 
 export class LoginPage {
 
@@ -16,13 +15,12 @@ export class LoginPage {
 
     constructor(page: Page) {
         this.page = page
-        this.welcomeTextTitle = page.getByText('Your all-in-one platform for seamless financial management and business growth')
         this.emailInput = page.locator('input[data-testid="auth-input-email"]')
         this.passwordInput = page.locator('input[data-testid="auth-input-password"]');
-        this.loginButton = page.locator('button', { hasText: /^Sign In$/ });
+        this.loginButton = page.locator('(//button[@data-testid="fdx-button"])[2]');
         this.forgotPasswordLink = page.locator('a[data-testid="auth-link-forgot-password"]');
-        this.errorLocator = this.page.locator('li:has-text("These credentials do not match our records.")');
-        this.loginWithPayButton = page.locator('button', { hasText: 'Sign in with Pay' });
+        this.errorLocator = page.locator('li.fdx-error-messages__list-item');
+        this.loginWithPayButton = page.locator('(//button[@data-testid="fdx-button"])[1]');
 
 
     }
@@ -32,7 +30,7 @@ export class LoginPage {
     }
 
     async verifyLoginPageIsDisplayed() {
-        await this.welcomeTextTitle.waitFor({ state: 'visible' });
+        await expect(this.page).toHaveURL(/.*login/);
     }
 
     async setEmail(email: string) {

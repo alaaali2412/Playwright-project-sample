@@ -14,6 +14,7 @@ test.describe('Settings Tests @SettingsFeature', () => {
         await test.step('Login via Pay button', async () => {
             await loginPage.clickLoginWithPayButton();
             await cpLoginPage.login(userCredentials.OwnerEmail, userCredentials.OwnerPassword);
+            await cpOtpPage.verifyOtpPageIsDisplayed();
             await cpOtpPage.setOtp(userCredentials.ValidOTP);
             await dashboardPage.verifyDashboardPageIsDisplayed();
         });

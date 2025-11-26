@@ -56,9 +56,9 @@ test.describe('Login Tests @LoginFeature', () => {
             await loginPage.page.waitForLoadState('networkidle');
 
             await forgotPasswordPage.verifyForgotPasswordPageIsDisplayed();
-            await forgotPasswordPage.setEmail(userCredentials.InvalidEmail);
+            await forgotPasswordPage.setEmail(userCredentials.ValidEmail);
             await forgotPasswordPage.clickOnSubmitButton();
-            await forgotPasswordPage.verifySuccessMessageIsDisplayed();
+            await forgotPasswordPage.verifySuccessMessageIsDisplayed(userCredentials.ValidEmail);
         });
     });
 

@@ -1,4 +1,5 @@
 import { Locator, Page, expect } from "@playwright/test";
+import { time } from "console";
 
 export class DashboardPage {
     readonly page: Page;
@@ -7,17 +8,16 @@ export class DashboardPage {
 
     constructor(page: Page) {
         this.page = page;
-        this.dashboardTextTitle = page.getByText("Here is what's latest with your business.");
+        this.dashboardTextTitle = page.locator('h2[data-testid="dashboard-heading-greeting"]');
         this.settingsButton = page.locator('a[data-testid="nav-link-settings"]');
     }
 
     async verifyDashboardPageIsDisplayed() {
-        await this.dashboardTextTitle.waitFor({ state: 'visible',timeout: 30000 });
+        await expect(this.dashboardTextTitle).toContainText(/Good|مساء/,{ timeout: 15000 });
     }
 
     async navigateToSettingsPage(){
         await this.settingsButton.click();
         await this.page.waitForLoadState('networkidle');
-
     }
 }

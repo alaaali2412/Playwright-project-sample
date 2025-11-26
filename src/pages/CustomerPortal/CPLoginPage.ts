@@ -8,9 +8,9 @@ export class CPLoginPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.emailInput = page.locator('input#email'); // replace with actual selector
+    this.emailInput = page.locator('input#email');
     this.passwordInput = page.locator('input[type="password"]');
-    this.loginButton = page.getByRole('button', { name: 'Log in' });
+    this.loginButton = page.locator('div[data-testid="formBoxBody"] button.btn-primary');
   }
 
   async login(email: string, password: string) {
