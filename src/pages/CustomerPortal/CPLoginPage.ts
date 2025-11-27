@@ -13,9 +13,21 @@ export class CPLoginPage {
     this.loginButton = page.locator('div[data-testid="formBoxBody"] button.btn-primary');
   }
 
-  async login(email: string, password: string) {
+  async setEmail(email: string) {
     await this.emailInput.fill(email);
+  }
+
+  async setPassword(password: string) {
     await this.passwordInput.fill(password);
+  }
+
+  async clickOnLoginButton() {
     await this.loginButton.click();
+  }
+
+  async login(email: string, password: string) {
+    await this.setEmail(email);
+    await this.setPassword(password);
+    await this.clickOnLoginButton();
   }
 }

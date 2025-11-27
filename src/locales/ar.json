@@ -1,0 +1,6 @@
+{
+  "otp.invalidOtp": "غير صحيح",
+  "otp.lockedAccount": "تم قفل حسابك",
+
+  "dashboard.welcomeMessage": "الخير"
+}

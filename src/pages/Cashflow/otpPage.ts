@@ -1,4 +1,5 @@
-import { Locator, Page, expect } from '@playwright/test';
+import { Locator, Page, expect, test } from '@playwright/test';
+import { t } from '../../translation';
 
 
 export class OtpPage {
@@ -8,9 +9,11 @@ export class OtpPage {
     readonly errorMessage: Locator;
     readonly updatePhoneNumberLink: Locator;
     readonly confirmUpdatePhoneNumberButton: Locator;
+    private locale: string;
 
     constructor(page: Page) {
         this.page = page;
+        this.locale = test.info().project.use.locale || 'en';
         this.OtpInput = page.locator('input[inputmode="numeric"]');
         this.errorMessage = page.locator('(//li[@class="fdx-error-messages__list-item"])[1]');
         this.updatePhoneNumberLink = page.locator('(//p//button)[1]');
@@ -31,12 +34,12 @@ export class OtpPage {
 
     async checkInvalidOtpError() {
         await expect(this.errorMessage).toBeVisible();
-        await expect(this.errorMessage).toContainText(/Incorrect code|غير صحيح/);
+        await expect(this.errorMessage).toContainText(t('otp.invalidOtp', this.locale));
     }
 
     async checkLockedAccountError() {
         await expect(this.errorMessage).toBeVisible();
-        await expect(this.errorMessage).toContainText(/Your account has been locked|تم قفل حسابك/);
+        await expect(this.errorMessage).toContainText(t('otp.lockedAccount', this.locale));
     }
 
     async clickOnUpdatePhoneNumberLink() {

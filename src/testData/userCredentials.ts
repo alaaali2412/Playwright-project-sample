@@ -10,6 +10,9 @@ export default {
     "OwnerEmail": "automation@test.com",
     "OwnerPassword": "123456",
 
+    "lockedEmail": "automationlocked@test.com",
+    "lockedPassword": "Test12345@@",
+
     "InvalidEmail": "test@foodics.com",
     "InvalidPassword": "test1234",
 

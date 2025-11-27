@@ -1,19 +1,23 @@
-import { Locator, Page, expect } from "@playwright/test";
+import { Locator, Page, expect,test } from "@playwright/test";
 import { time } from "console";
+import { t } from "../../translation";
 
 export class DashboardPage {
     readonly page: Page;
     readonly dashboardTextTitle: Locator;
     readonly settingsButton: Locator;
+    private locale: string;
+    
 
     constructor(page: Page) {
         this.page = page;
-        this.dashboardTextTitle = page.locator('h2[data-testid="dashboard-heading-greeting"]');
-        this.settingsButton = page.locator('a[data-testid="nav-link-settings"]');
+        this.dashboardTextTitle = page.getByTestId('dashboard-heading-greeting');
+        this.settingsButton = page.getByTestId('nav-link-settings');
+        this.locale = test.info().project.use.locale || 'en';
     }
 
     async verifyDashboardPageIsDisplayed() {
-        await expect(this.dashboardTextTitle).toContainText(/Good|مساء/,{ timeout: 15000 });
+        await expect(this.dashboardTextTitle).toContainText(t('dashboard.welcomeMessage', this.locale),{ timeout: 15000 });
     }
 
     async navigateToSettingsPage(){

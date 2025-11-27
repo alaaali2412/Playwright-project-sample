@@ -1,0 +1,9 @@
+{
+  "otp.invalidOtp": "Incorrect",
+  "otp.lockedAccount": "Your account has been locked",
+
+  "dashboard.welcomeMessage": "Good",
+
+  "forgotPassword.title": "Forgot Password"
+
+}

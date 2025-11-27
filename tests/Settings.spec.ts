@@ -2,17 +2,13 @@ import { test } from '../src/pages/Cashflow/pageObjectManager';
 import userCredentials from '../src/testData/userCredentials';
 
 test.describe('Settings Tests @SettingsFeature', () => {
-        const navigateAndVerifyLoginPage = async (loginPage) => {
-        await test.step('Navigate to Login Page URL and verify page is displayed', async () => {
-            await loginPage.navigateToLoginPage();
-            await loginPage.verifyLoginPageIsDisplayed();
-        });
-    };
-    test('Unlock locked user @UnlockUser', async ({ loginPage,cpLoginPage, cpOtpPage, dashboardPage, settingsPage }) => {
-        await navigateAndVerifyLoginPage(loginPage);
-        
+
+    test('Unlock locked user @UnlockUser', async ({ loginPage, cpLoginPage, cpOtpPage, dashboardPage, settingsPage }) => {
         await test.step('Login via Pay button', async () => {
             await loginPage.clickLoginWithPayButton();
+        });
+
+        await test.step('Authenticate as an Owner and verify Dashboard is displayed', async () => {
             await cpLoginPage.login(userCredentials.OwnerEmail, userCredentials.OwnerPassword);
             await cpOtpPage.verifyOtpPageIsDisplayed();
             await cpOtpPage.setOtp(userCredentials.ValidOTP);
@@ -23,9 +19,9 @@ test.describe('Settings Tests @SettingsFeature', () => {
             await dashboardPage.navigateToSettingsPage();
             await settingsPage.verifySettingsPageIsDisplayed();
         });
-        
+
         await test.step('Unlock locked user by email', async () => {
-            await settingsPage.unlockUser(userCredentials.ValidEmail);
+            await settingsPage.unlockUser(userCredentials.lockedEmail);
         });
     });
 });     

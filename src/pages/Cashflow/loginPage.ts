@@ -1,4 +1,4 @@
-import { Locator, Page, expect } from '@playwright/test';
+import { Locator, Page, expect, test } from '@playwright/test';
 
 export class LoginPage {
 
@@ -22,11 +22,14 @@ export class LoginPage {
         this.errorLocator = page.locator('li.fdx-error-messages__list-item');
         this.loginWithPayButton = page.locator('(//button[@data-testid="fdx-button"])[1]');
 
-
     }
 
-    async navigateToLoginPage() {
-        await this.page.goto('/');
+    async navigateAndVerifyLoginPage() {
+        await test.step('Navigate and verify Login Page URL', async () => {
+            await this.page.goto('/');
+            await this.page.waitForLoadState('networkidle');
+            await this.verifyLoginPageIsDisplayed();
+        });
     }
 
     async verifyLoginPageIsDisplayed() {
@@ -44,6 +47,12 @@ export class LoginPage {
     async clickOnLoginButton() {
         await this.loginButton.click();
     }
+
+    loginWithCredentials = async (loginPage, email, password) => {
+        await loginPage.setEmail(email);
+        await loginPage.setPassword(password);
+        await loginPage.clickOnLoginButton();
+    };
 
     async checkDimmedLoginButton() {
         await expect(this.loginButton).toBeDisabled();
@@ -67,6 +76,7 @@ export class LoginPage {
 
     async clickOnForgotPasswordLink() {
         await this.forgotPasswordLink.click();
+        await this.page.waitForLoadState('networkidle');
     }
 
     async clickLoginWithPayButton() {

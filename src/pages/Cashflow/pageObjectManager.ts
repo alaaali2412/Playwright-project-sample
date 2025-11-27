@@ -49,4 +49,11 @@ export const test = base.extend<PageObjects>({
     }
 });
 
+test.beforeEach(async ({ loginPage }) => {
+    await test.step('Navigate to Login Page', async () => {
+        await loginPage.navigateAndVerifyLoginPage();
+    });
+});
+
+
 export const expect = test.expect;
