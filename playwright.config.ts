@@ -35,24 +35,37 @@ export default defineConfig({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on',
     headless: true,
-    screenshot: 'only-on-failure'
+    screenshot: 'only-on-failure',
+    locale: process.env.LOCALE || 'en',
   },
 
   /* Configure projects for major browsers */
   projects: [
-    {
-      name: 'setup',
-      use: { ...devices['Desktop Chrome'] },
-      testMatch: /.*\.setup\.ts/
-    },
+    // {
+    //   name: 'setup',
+    //   use: { ...devices['Desktop Chrome'] },
+    //   testMatch: /.*\.setup\.ts/
+    // },
 
     {
-      name: 'chromium',
+      name: 'en_chromium',
       use: {
         ...devices['Desktop Chrome'],
-        storageState: 'auth/login.json',
+        locale: 'en',
+        // storageState: 'auth/login.json',
       },
-      dependencies: ['setup'],
+      
+      // dependencies: ['setup'],
+    },
+    {
+      name: 'ar_chromium',
+      use: {
+        ...devices['Desktop Chrome'],
+        locale: 'ar',
+        // storageState: 'auth/login.json',
+      },
+      
+      // dependencies: ['setup'],
     },
   ],
 

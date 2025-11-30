@@ -1,0 +1,9 @@
+{
+  "Page1": "OTP page",
+  "otp.invalidOtp": "Incorrect",
+  "otp.lockedAccount": "Your account has been locked",
+  "Page2":"Dashboard page",
+  "dashboard.welcomeMessage": "Good",
+  "Page3":"Forgot Password page",
+  "forgotPassword.title": "Forgot Password"
+}

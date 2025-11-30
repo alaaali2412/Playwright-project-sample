@@ -1,6 +1,19 @@
-export default{
+export default {
 
-    "ValidEmail" : "velma@foodics.com",
-    "ValidPassword" : "Welcome@102203",
-    "ValidOTP" : "123456"
+    "ValidOTP": "123456",
+    "InvalidOTP": "101010",
+
+
+    "ValidEmail": "automationadmin@test.com",
+    "ValidPassword": "Test12345@@",
+
+    "OwnerEmail": "automation@test.com",
+    "OwnerPassword": "123456",
+
+    "lockedEmail": "automationlocked@test.com",
+    "lockedPassword": "Test12345@@",
+
+    "InvalidEmail": "test@foodics.com",
+    "InvalidPassword": "test1234",
+
 }
