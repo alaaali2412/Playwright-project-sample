@@ -1,6 +1,9 @@
 {
+  "Page1": "OTP page",
   "otp.invalidOtp": "غير صحيح",
   "otp.lockedAccount": "تم قفل حسابك",
-
-  "dashboard.welcomeMessage": "الخير"
+  "Page2":"Dashboard page",
+  "dashboard.welcomeMessage": "الخير",
+  "Page3":"Forgot Password page",
+  "forgotPassword.title": ""
 }
