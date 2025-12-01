@@ -5,5 +5,9 @@
   "Page2":"Dashboard page",
   "dashboard.welcomeMessage": "الخير",
   "Page3":"Forgot Password page",
-  "forgotPassword.title": ""
+  "forgotPassword.title": "",
+  "Page4":"Approval Rules page",
+  "settings.approvalRules.title": "",
+  "settings.approvalRules.amountErrorMessage": "",
+  "settings.approvalRules.ruleAddedMessage": ""
 }

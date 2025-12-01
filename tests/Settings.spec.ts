@@ -1,9 +1,12 @@
 import { test } from '../src/pages/Cashflow/pageObjectManager';
 import userCredentials from '../src/testData/userCredentials';
+import { runOnlyOnProjects } from '../src/helpers/projectFilter';
 
+runOnlyOnProjects(['login_en_chromium', 'login_ar_chromium']);
 test.describe('Settings Tests @SettingsFeature', () => {
+    
+    test('Unlock locked user @UnlockUser', async ({ loginPage, cpLoginPage, cpOtpPage, dashboardPage, settingsPage, teamPage }) => {
 
-    test('Unlock locked user @UnlockUser', async ({ loginPage, cpLoginPage, cpOtpPage, dashboardPage, settingsPage }) => {
         await test.step('Login via Pay button', async () => {
             await loginPage.clickLoginWithPayButton();
         });
@@ -21,7 +24,8 @@ test.describe('Settings Tests @SettingsFeature', () => {
         });
 
         await test.step('Unlock locked user by email', async () => {
-            await settingsPage.unlockUser(userCredentials.lockedEmail);
+            await teamPage.unlockUser(userCredentials.lockedEmail);
         });
     });
-});     
+
+});

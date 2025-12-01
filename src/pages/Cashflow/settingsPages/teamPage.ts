@@ -1,19 +1,14 @@
 import { Locator, Page, expect } from "@playwright/test";
 
-export class SettingsPage {
+export class TeamPage {
     readonly page: Page;
     readonly unlockUserButton: Locator;
     readonly confirmUnlockButton: Locator;
 
-
     constructor(page: Page) {
         this.page = page;
         this.unlockUserButton = page.getByTestId('team-button-unlock');
-        this.confirmUnlockButton = page.locator('(//button[@data-testid="fdx-button"])[2]');   
-    }
-
-    async verifySettingsPageIsDisplayed() {
-        await expect(this.page).toHaveURL(/.*settings/);
+        this.confirmUnlockButton = page.locator('(//button[@data-testid="fdx-button"])[2]');
     }
 
     async unlockUser(email) {
@@ -28,4 +23,6 @@ export class SettingsPage {
 
         await this.page.waitForLoadState('networkidle');
     }
+
+
 }

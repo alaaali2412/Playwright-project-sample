@@ -41,31 +41,47 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
-    // {
-    //   name: 'setup',
-    //   use: { ...devices['Desktop Chrome'] },
-    //   testMatch: /.*\.setup\.ts/
-    // },
+     {
+      name: 'setup',
+      testMatch: 'tests/setup/auth.setup.ts'
+    },
+    {
+      name: 'login_en_chromium',
+      use: {
+        ...devices['Desktop Chrome'],
+        locale: 'en',
+      },
+      testMatch: ['tests/Login.spec.ts', 'tests/Settings.spec.ts']
+    },
+    {
+      name: 'login_ar_chromium',
+      use: {
+        ...devices['Desktop Chrome'],
+        locale: 'ar',
+      },
+      testMatch: ['tests/Login.spec.ts', 'tests/Settings.spec.ts']
 
+
+    },
+   
     {
       name: 'en_chromium',
       use: {
         ...devices['Desktop Chrome'],
-        locale: 'en',
-        // storageState: 'auth/login.json',
+        storageState: 'auth/login.json'   // <-- LOAD TOKEN HERE
       },
-      
-      // dependencies: ['setup'],
+      dependencies: ['setup'],
+      testMatch: ['tests/ApprovalRules.spec.ts']
     },
     {
       name: 'ar_chromium',
       use: {
         ...devices['Desktop Chrome'],
         locale: 'ar',
-        // storageState: 'auth/login.json',
+        storageState: 'auth/login.json'   // <-- LOAD TOKEN HERE
       },
-      
-      // dependencies: ['setup'],
+      dependencies: ['setup'],
+      testMatch: ['tests/ApprovalRules.spec.ts']
     },
   ],
 

@@ -1,6 +1,8 @@
 import { test } from '../src/pages/Cashflow/pageObjectManager';
 import userCredentials from '../src/testData/userCredentials';
+import { runOnlyOnProjects } from '../src/helpers/projectFilter';
 
+runOnlyOnProjects(['login_en_chromium', 'login_ar_chromium']);
 test.describe('Login Tests @LoginFeature', () => {
 
 

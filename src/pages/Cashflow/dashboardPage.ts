@@ -4,16 +4,15 @@ import { t } from "../../translation";
 
 export class DashboardPage {
     readonly page: Page;
+    private locale: string;
     readonly dashboardTextTitle: Locator;
     readonly settingsButton: Locator;
-    private locale: string;
     
-
     constructor(page: Page) {
         this.page = page;
-        this.dashboardTextTitle = page.getByTestId('dashboard-heading-greeting');
-        this.settingsButton = page.getByTestId('nav-link-settings');
         this.locale = test.info().project.use.locale || 'en';
+        this.dashboardTextTitle = page.getByTestId('dashboard-header-greeting');
+        this.settingsButton = page.locator('a[href="/settings"]');
     }
 
     async verifyDashboardPageIsDisplayed() {
@@ -24,4 +23,5 @@ export class DashboardPage {
         await this.settingsButton.click();
         await this.page.waitForLoadState('networkidle');
     }
+    
 }
