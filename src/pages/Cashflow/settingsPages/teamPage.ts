@@ -12,17 +12,18 @@ export class TeamPage {
     }
 
     async unlockUser(email) {
+        // Locate the row with the specific email
         const row = this.page.locator('tr').filter({
             has: this.page.locator(`td div div p:has-text("${email}")`)
         });
+        // Click on Actions button for the specific user
         const teamButton = row.locator('td div div button[data-testid="team-button-actions-toggle"]');
         await teamButton.click();
-        
+        // Click on Unlock User button
         await this.unlockUserButton.click();
         await this.confirmUnlockButton.click();
-
+        // Wait for the user to be unlocked
         await this.page.waitForLoadState('networkidle');
     }
-
 
 }

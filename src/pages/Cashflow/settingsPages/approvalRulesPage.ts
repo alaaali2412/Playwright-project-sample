@@ -1,7 +1,6 @@
 import { Locator, Page, expect, test } from "@playwright/test";
 import { t } from "../../../translation";
 import { getFirstExistingLocator } from "../../../helpers/locatorHelper";
-import { assert } from "console";
 
 
 export class ApprovalRulesPage {
@@ -30,7 +29,6 @@ export class ApprovalRulesPage {
         this.approverDropdown = page.getByTestId('fdx-input-select-trigger');
         this.approverOption = page.locator('li[data-testid="fdx-input-select-option"]');
         this.successMessage= page.locator('p.the-toaster__title');
-
     }
 
     async verifyApprovalRulesPageIsDisplayed() {
@@ -70,7 +68,5 @@ export class ApprovalRulesPage {
     async verifyApprovalRuleSavedSuccessfully() {
         await expect(this.successMessage).toContainText(t('settings.approvalRules.ruleAddedMessage', this.locale));
     }
-
-    
 
 }

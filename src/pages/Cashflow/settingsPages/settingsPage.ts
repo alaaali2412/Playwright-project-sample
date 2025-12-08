@@ -6,7 +6,6 @@ export class SettingsPage {
     readonly confirmUnlockButton: Locator;
     readonly approvalRulesButton: Locator;
 
-
     constructor(page: Page) {
         this.page = page;
         this.unlockUserButton = page.getByTestId('team-button-unlock');
@@ -23,8 +22,5 @@ export class SettingsPage {
         await this.approvalRulesButton.click();
         await this.page.waitForTimeout(2000)
     }
-
-
-
 
 }

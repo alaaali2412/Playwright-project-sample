@@ -3,13 +3,11 @@ import { t } from '../../translation';
 
 export class ForgotPasswordPage {
     readonly page: Page;
-    
     readonly pageTitle: Locator;
     readonly emailInput: Locator;
     readonly submitButton: Locator;
     readonly successMessage: Locator;
     private locale: string;
-
 
     constructor(page: Page) {
         this.page = page;
@@ -18,7 +16,6 @@ export class ForgotPasswordPage {
         this.emailInput = page.locator('[name="email"]')
         this.submitButton = page.locator('button[data-testid="fdx-button"]');
         this.successMessage = page.locator('p.text-body b');
-        
     }
 
     async verifyForgotPasswordPageIsDisplayed() {
@@ -37,4 +34,5 @@ export class ForgotPasswordPage {
     async verifySuccessMessageIsDisplayed(email: string) {
         await expect(this.successMessage).toHaveText(email);
     }
+    
 }

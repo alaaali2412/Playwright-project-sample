@@ -1,11 +1,13 @@
 import { test } from '../src/pages/Cashflow/pageObjectManager';
-import { runOnlyOnProjects } from '../src/helpers/projectFilter';
 import { getRandomNumber } from '../src/helpers/randomDataHelper';
 
-runOnlyOnProjects(['en_chromium', 'ar_chromium']);
-   test.describe('Approval Rules Tests @ApprovalRulesFeature', () => {
-        test('EE-165 EE-185 EE-188 EE-195 EE199 EE-215 Add Approval Rule @AddApprovalRule',
-            async ({ dashboardPage, settingsPage, approvalRulesPage }) => {
+test.describe('Approval Rules Tests @ApprovalRulesFeature', () => {
+    test('EE-165 EE-185 EE-188 EE-195 EE199 EE-215 Add Approval Rule @AddApprovalRule',
+        async ({ dashboardPage, settingsPage, approvalRulesPage }) => {
+
+            await test.step('change language on Dashboard page', async () => {
+                await dashboardPage.switchPageLanguage();
+            });
 
             await test.step('Verify Dashboard Page is Displayed', async () => {
                 await dashboardPage.verifyDashboardPageIsDisplayed();
@@ -32,7 +34,7 @@ runOnlyOnProjects(['en_chromium', 'ar_chromium']);
                 await approvalRulesPage.checkDimmedSaveRuleButton();
             });
             await test.step('set random valid amount input for approval rule ', async () => {
-                await approvalRulesPage.setAmountInput(getRandomNumber(1000,70000).toString());
+                await approvalRulesPage.setAmountInput(getRandomNumber(1000, 70000).toString());
             });
             await test.step('select approver for the approval rule', async () => {
                 await approvalRulesPage.selectApproverForRule();
@@ -45,4 +47,4 @@ runOnlyOnProjects(['en_chromium', 'ar_chromium']);
             });
 
         });
-    });
+});

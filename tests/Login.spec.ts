@@ -1,12 +1,9 @@
 import { test } from '../src/pages/Cashflow/pageObjectManager';
 import userCredentials from '../src/testData/userCredentials';
-import { runOnlyOnProjects } from '../src/helpers/projectFilter';
 
-runOnlyOnProjects(['login_en_chromium', 'login_ar_chromium']);
 test.describe('Login Tests @LoginFeature', () => {
 
-
-    test('EE-321 EE-365 EE-390 Valid Login Test @ValidLogin', async ({loginPage, otpPage, dashboardPage }) => {
+    test('EE-321 EE-365 EE-390 Valid Login Test @ValidLogin', async ({ loginPage, otpPage, dashboardPage }) => {
         await test.step('Check Login Button is Disabled by default', async () => {
             await loginPage.checkDimmedLoginButton();
         });
@@ -19,6 +16,10 @@ test.describe('Login Tests @LoginFeature', () => {
         await test.step('Enter Valid OTP on OTP page', async () => {
 
             await otpPage.setOtp(userCredentials.ValidOTP);
+        });
+
+        await test.step('change language on Dashboard page', async () => {
+            await dashboardPage.switchPageLanguage();
         });
 
         await test.step('Verify Dashboard Page is Displayed', async () => {
@@ -36,7 +37,7 @@ test.describe('Login Tests @LoginFeature', () => {
         });
     });
 
-    test('EE-380 Forgot Password link @ForgotPassword', async ({ loginPage,forgotPasswordPage }) => {
+    test('EE-380 Forgot Password link @ForgotPassword', async ({ loginPage, forgotPasswordPage }) => {
         await test.step('Click on Forgot Password link and verify it is visible', async () => {
             await loginPage.verifyForgotPasswordLinkIsVisible();
             await loginPage.clickOnForgotPasswordLink();
@@ -46,14 +47,14 @@ test.describe('Login Tests @LoginFeature', () => {
         await test.step('Submit email for password reset', async () => {
             await forgotPasswordPage.setEmail(userCredentials.ValidEmail);
             await forgotPasswordPage.clickOnSubmitButton();
-    });
+        });
 
         await test.step('Verify success message is displayed', async () => {
             await forgotPasswordPage.verifySuccessMessageIsDisplayed(userCredentials.ValidEmail);
         });
     });
 
-    test('EE-370 Wrong OTP input @WrongOTP', async ({loginPage,otpPage }) => {
+    test('EE-370 Wrong OTP input @WrongOTP', async ({ loginPage, otpPage }) => {
         await test.step('Check Login Button is Disabled by default', async () => {
             await loginPage.checkDimmedLoginButton();
         });
@@ -66,7 +67,7 @@ test.describe('Login Tests @LoginFeature', () => {
         await test.step('Enter Invalid OTP', async () => {
             await otpPage.setOtp(userCredentials.InvalidOTP);
         });
-        
+
         await test.step('Verify invalid OTP error message is displayed', async () => {
             await otpPage.checkInvalidOtpError();
         });
@@ -83,7 +84,7 @@ test.describe('Login Tests @LoginFeature', () => {
                 await otpPage.setOtp(userCredentials.InvalidOTP);
             }
         });
-        
+
         await test.step('Check locked account error is displayed', async () => {
             await otpPage.checkLockedAccountError();
         });

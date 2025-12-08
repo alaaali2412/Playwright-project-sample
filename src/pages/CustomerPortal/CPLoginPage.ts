@@ -30,4 +30,5 @@ export class CPLoginPage {
     await this.setPassword(password);
     await this.clickOnLoginButton();
   }
+  
 }
