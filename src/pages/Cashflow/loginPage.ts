@@ -1,5 +1,4 @@
 import { Locator, Page, expect, test } from '@playwright/test';
-import { getFirstExistingLocator } from "../../helpers/locatorHelper";
  
 export class LoginPage {
     readonly page: Page;
@@ -11,8 +10,6 @@ export class LoginPage {
     readonly errorLocator: Locator;
     readonly forgotPasswordLink: Locator;
     loginWithPayButton: Locator;
-    readonly loginWithPayButton1: Locator;
-    readonly loginWithPayButton2: Locator;
 
     constructor(page: Page) {
         this.page = page
@@ -21,8 +18,7 @@ export class LoginPage {
         this.loginButton = page.getByTestId('auth-form-login').getByTestId('fdx-button');
         this.forgotPasswordLink = page.locator('a[data-testid="auth-link-forgot-password"]');
         this.errorLocator = page.locator('li.fdx-error-messages__list-item');
-        this.loginWithPayButton1 = page.getByRole('button', { name: 'Sign in with Pay' });
-        this.loginWithPayButton2 = page.getByRole('button', { name: 'تسجيل الدخول عبر فودكس Pay' })
+        this.loginWithPayButton = page.locator('button:has-text("Sign in with Pay"), button:has-text("تسجيل الدخول عبر فودكس Pay")');
     }
 
     async navigateAndVerifyLoginPage() {
@@ -84,7 +80,6 @@ export class LoginPage {
     }
 
     async clickLoginWithPayButton() {
-        this.loginWithPayButton = await getFirstExistingLocator(this.loginWithPayButton1, this.loginWithPayButton2);
         await this.loginWithPayButton.click();
         await this.page.waitForLoadState('networkidle');
     }

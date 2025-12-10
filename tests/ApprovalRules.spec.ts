@@ -2,6 +2,9 @@ import { test } from '../src/pages/Cashflow/pageObjectManager';
 import { getRandomNumber } from '../src/helpers/randomDataHelper';
 
 test.describe('Approval Rules Tests @ApprovalRulesFeature', () => {
+
+    test.use({ storageState: 'auth/login.json' });
+
     test('EE-165 EE-185 EE-188 EE-195 EE199 EE-215 Add Approval Rule @AddApprovalRule',
         async ({ dashboardPage, settingsPage, approvalRulesPage }) => {
 

@@ -1,6 +1,5 @@
 import { Locator, Page, expect,test } from "@playwright/test";
 import { t } from "../../translation";
-import { getFirstExistingLocator } from "../../helpers/locatorHelper";
 
 export class DashboardPage {
     readonly page: Page;
@@ -10,8 +9,6 @@ export class DashboardPage {
     readonly englishLanguageOption: Locator;
     readonly arabicLanguageOption: Locator;
     dashboardTextTitle: Locator;
-    readonly dashboardTextTitle1: Locator;
-    readonly dashboardTextTitle2: Locator;
     readonly settingsButton: Locator;
     
     constructor(page: Page) {
@@ -21,8 +18,7 @@ export class DashboardPage {
         this.languageOption = page.locator('li button[data-testid="fdx-button"]');
         this.englishLanguageOption = page.getByTestId('nav-button-language-en');
         this.arabicLanguageOption = page.getByTestId('nav-button-language-ar');
-        this.dashboardTextTitle1 = page.getByTestId('dashboard-header-greeting');
-        this.dashboardTextTitle2 = page.getByTestId('dashboard-heading-greeting');
+        this.dashboardTextTitle = page.locator('[data-testid="dashboard-header-greeting"], [data-testid="dashboard-heading-greeting"]');
         this.settingsButton = page.locator('a[href="/settings"]');
     }
 
@@ -37,7 +33,6 @@ export class DashboardPage {
     }
 
     async verifyDashboardPageIsDisplayed() {
-        this.dashboardTextTitle = await getFirstExistingLocator(this.dashboardTextTitle1, this.dashboardTextTitle2);
         await expect(this.dashboardTextTitle).toContainText(t('dashboard.welcomeMessage', this.locale),{ timeout: 15000 });
     }
 

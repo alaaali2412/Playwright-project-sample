@@ -1,15 +1,11 @@
 import { Locator, Page, expect, test } from "@playwright/test";
 import { t } from "../../../translation";
-import { getFirstExistingLocator } from "../../../helpers/locatorHelper";
-
 
 export class ApprovalRulesPage {
     readonly page: Page;
     private locale: string;
     readonly approvalRulesPageTitle: Locator;
     addNewRuleButton: Locator;
-    readonly addNewRuleButton1: Locator;
-    readonly addNewRuleButton2: Locator;
     readonly saveRuleButton: Locator;
     readonly amountInput: Locator;
     readonly amountErrorMessage: Locator;
@@ -20,9 +16,8 @@ export class ApprovalRulesPage {
     constructor(page: Page) {
         this.page = page;
         this.locale = test.info().project.use.locale || 'en';
-        this.approvalRulesPageTitle = page.getByTestId('approval-rules-heading-title');  
-        this.addNewRuleButton1 = page.getByTestId('approval-rule-button-add');
-        this.addNewRuleButton2 = page.getByTestId('approval-rules-button-add-first');
+        this.approvalRulesPageTitle = page.getByTestId('approval-rules-heading-title'); 
+        this.addNewRuleButton = page.locator('[data-testid="approval-rule-button-add"], [data-testid="approval-rules-button-add-first"]');
         this.saveRuleButton = page.locator('(//button[@data-testid="fdx-button"])[2]');
         this.amountInput = page.locator('input[name="threshold"]');
         this.amountErrorMessage = page.locator('li.fdx-error-messages__list-item');
@@ -37,7 +32,6 @@ export class ApprovalRulesPage {
     }
 
     async clickOnAddNewRuleButton() {
-        this.addNewRuleButton = await getFirstExistingLocator(this.addNewRuleButton1, this.addNewRuleButton2);
         await this.addNewRuleButton.click();
     }
 
