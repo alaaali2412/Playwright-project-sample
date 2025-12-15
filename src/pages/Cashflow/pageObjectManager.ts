@@ -6,6 +6,13 @@ import { ForgotPasswordPage } from './forgotPasswordPage';
 import { CPLoginPage } from '../CustomerPortal/CPLoginPage';
 import { CPOtpPage } from '../CustomerPortal/CPOtpPage';
 import { SettingsPage } from './settingsPage';
+import { MMSLoginPage } from '../MMS/mmsLoginPage';
+import { MMSOtpPage } from '../MMS/mmsOtpPage';
+import { MMSMerchantListingPage } from '../MMS/mmsMerchantListing';
+import { MMSMerchantDetailsPage } from '../MMS/mmsMerchantDetails';
+import { MMSMerchantUsersPage } from '../MMS/mmsMerchantUsersListing';
+import { tempMailDropMailboxPage } from '../MailBox/tempMailDropMailbox';
+import { CPResetPasswordPage } from '../CustomerPortal/CPResetPasswordPage';
 
 type PageObjects = {
     loginPage: LoginPage;
@@ -15,6 +22,13 @@ type PageObjects = {
     forgotPasswordPage: ForgotPasswordPage;
     cpLoginPage: CPLoginPage;
     cpOtpPage: CPOtpPage;
+    mmsLoginPage: MMSLoginPage;
+    mmsOtpPage: MMSOtpPage;
+    mmsMerchantListingPage: MMSMerchantListingPage;
+    mmsMerchantDetailsPage: MMSMerchantDetailsPage;
+    mmsMerchantUsersPage: MMSMerchantUsersPage;
+    tempMailDropMailboxPage: tempMailDropMailboxPage;
+    cpResetPasswordPage: CPResetPasswordPage;
 
 };
 
@@ -46,10 +60,43 @@ export const test = base.extend<PageObjects>({
     settingsPage: async ({ page }, use) => {
         const settingsPage = new SettingsPage(page);
         await use(settingsPage);
+    },
+    mmsLoginPage: async ({ page }, use) => {
+        const mmsLoginPage = new MMSLoginPage(page);
+        await use(mmsLoginPage);
+    },
+    mmsOtpPage: async ({ page }, use) => {
+        const mmsOtpPage = new MMSOtpPage(page);
+        await use(mmsOtpPage);
+    },
+    mmsMerchantListingPage: async ({ page }, use) => {
+        const mmsMerchantListingPage = new MMSMerchantListingPage(page);
+        await use(mmsMerchantListingPage);
+    },
+    mmsMerchantDetailsPage: async ({ page }, use) => {
+        const mmsMerchantDetailsPage = new MMSMerchantDetailsPage(page);
+        await use(mmsMerchantDetailsPage);
+    },  
+    mmsMerchantUsersPage: async ({ page }, use) => {
+        const mMSMerchantUsersPage = new MMSMerchantUsersPage(page);
+        await use(mMSMerchantUsersPage);
+    },
+    tempMailDropMailboxPage: async ({ page }, use) => {
+        const tempMailDropMailboxPageInstance = new tempMailDropMailboxPage(page);
+        await use(tempMailDropMailboxPageInstance);
+    },
+    cpResetPasswordPage: async ({ page }, use) => {
+        const cpResetPasswordPage = new CPResetPasswordPage(page);
+        await use(cpResetPasswordPage);
     }
+
 });
 
-test.beforeEach(async ({ loginPage }) => {
+test.beforeEach(async ({ loginPage }, testInfo) => {
+    if (testInfo.file?.includes('SSO')) {
+        return;
+    }
+
     await test.step('Navigate to Login Page', async () => {
         await loginPage.navigateAndVerifyLoginPage();
     });

@@ -1,5 +1,4 @@
 import { Locator, Page, expect,test } from "@playwright/test";
-import { time } from "console";
 import { t } from "../../translation";
 
 export class DashboardPage {
@@ -17,6 +16,7 @@ export class DashboardPage {
     }
 
     async verifyDashboardPageIsDisplayed() {
+        await this.page.waitForLoadState('networkidle')
         await expect(this.dashboardTextTitle).toContainText(t('dashboard.welcomeMessage', this.locale),{ timeout: 15000 });
     }
 

@@ -14,8 +14,13 @@ export class CPOtpPage {
     constructor(page: Page) {
         this.page = page;
         this.locale = test.info().project.use.locale || 'en';
-        this.OtpInput = page.locator('input.input');
+        this.OtpInput = page.getByRole('textbox').first();
         this.errorMessage = page.locator('div#error-messages');
+        this.otpTextTitle = page.locator('h3', { hasText: 'Enter your 6-digit verification code' })
+    }
+
+    async verifyOtpTextTitleIsDisplayed() {
+        await expect(this.otpTextTitle).toContainText('Enter your 6-digit verification code');
     }
 
     async verifyOtpPageIsDisplayed() {
@@ -24,11 +29,9 @@ export class CPOtpPage {
     }
 
     async setOtp(otp: string) {
-        for (let i = 0; i < otp.length; i++) {
-            await this.OtpInput.nth(i).fill(otp[i]);
-        }
+        await this.OtpInput.pressSequentially(otp);
         await this.page.waitForLoadState('networkidle');
-        
+
     }
 
     async checkInvalidOtpError() {
