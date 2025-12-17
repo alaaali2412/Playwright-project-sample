@@ -1,9 +1,9 @@
 {
-  "Page1": "OTP page",
   "otp.invalidOtp": "غير صحيح",
   "otp.lockedAccount": "تم قفل حسابك",
-  "Page2":"Dashboard page",
   "dashboard.welcomeMessage": "الخير",
-  "Page3":"Forgot Password page",
-  "forgotPassword.title": ""
+  "forgotPassword.title": "هل نسيت كلمة المرور",
+  "settings.approvalRules.title": "قواعد الموافقة",
+  "settings.approvalRules.amountErrorMessage": "يجب أن يكون الحد الأدنى رقماً صحيحاً موجباً",
+  "settings.approvalRules.ruleAddedMessage": "تم إضافة القاعدة بنجاح"
 }

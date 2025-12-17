@@ -1,15 +1,12 @@
 import { Locator, Page, expect, test } from '@playwright/test';
 import { t } from '../../translation';
 
-
-
 export class CPOtpPage {
     readonly page: Page;
     readonly otpTextTitle: Locator;
     readonly OtpInput: Locator;
     readonly errorMessage: Locator;
     private locale: string;
-
 
     constructor(page: Page) {
         this.page = page;

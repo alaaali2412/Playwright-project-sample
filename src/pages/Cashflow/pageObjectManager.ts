@@ -5,7 +5,9 @@ import { DashboardPage } from './dashboardPage';
 import { ForgotPasswordPage } from './forgotPasswordPage';
 import { CPLoginPage } from '../CustomerPortal/CPLoginPage';
 import { CPOtpPage } from '../CustomerPortal/CPOtpPage';
-import { SettingsPage } from './settingsPage';
+import { SettingsPage } from './settingsPages/settingsPage';
+import { TeamPage } from './settingsPages/teamPage.ts';
+import { ApprovalRulesPage } from './settingsPages/approvalRulesPage.ts';
 
 type PageObjects = {
     loginPage: LoginPage;
@@ -15,45 +17,50 @@ type PageObjects = {
     forgotPasswordPage: ForgotPasswordPage;
     cpLoginPage: CPLoginPage;
     cpOtpPage: CPOtpPage;
-
+    teamPage: TeamPage;
+    approvalRulesPage: ApprovalRulesPage;
 };
 
 export const test = base.extend<PageObjects>({
     loginPage: async ({ page }, use) => {
-        const loginPage = new LoginPage(page);
-        await use(loginPage);
+        await use(new LoginPage(page));
     },
+
     otpPage: async ({ page }, use) => {
-        const otpPage = new OtpPage(page);
-        await use(otpPage);
+        await use(new OtpPage(page));
     },
+
     dashboardPage: async ({ page }, use) => {
-        const dashboardPage = new DashboardPage(page);
-        await use(dashboardPage);
+        await use(new DashboardPage(page));
     },
+
     forgotPasswordPage: async ({ page }, use) => {
-        const forgotPasswordPage = new ForgotPasswordPage(page);
-        await use(forgotPasswordPage);
+        await use(new ForgotPasswordPage(page));
     },
+
     cpLoginPage: async ({ page }, use) => {
-        const cpLoginPage = new CPLoginPage(page);
-        await use(cpLoginPage);
+        await use(new CPLoginPage(page));
     },
+
     cpOtpPage: async ({ page }, use) => {
-        const cpOtpPage = new CPOtpPage(page);
-        await use(cpOtpPage);
+        await use(new CPOtpPage(page));
     },
+
     settingsPage: async ({ page }, use) => {
-        const settingsPage = new SettingsPage(page);
-        await use(settingsPage);
-    }
+        await use(new SettingsPage(page));
+    },
+    teamPage: async ({ page }, use) => {
+        await use(new TeamPage(page));
+    },
+    approvalRulesPage: async ({ page }, use) => {
+        await use(new ApprovalRulesPage(page));
+    },  
 });
 
-test.beforeEach(async ({ loginPage }) => {
-    await test.step('Navigate to Login Page', async () => {
-        await loginPage.navigateAndVerifyLoginPage();
-    });
+test.beforeEach(async ({ page }) => {
+     await test.step('Navigate to Login Page', async () => {
+    await page.goto('/');
+     });
 });
-
 
 export const expect = test.expect;

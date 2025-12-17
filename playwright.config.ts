@@ -41,33 +41,18 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
-    // {
-    //   name: 'setup',
-    //   use: { ...devices['Desktop Chrome'] },
-    //   testMatch: /.*\.setup\.ts/
-    // },
-
     {
-      name: 'en_chromium',
-      use: {
-        ...devices['Desktop Chrome'],
-        locale: 'en',
-        // storageState: 'auth/login.json',
-      },
-      
-      // dependencies: ['setup'],
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'] },
     },
     {
-      name: 'ar_chromium',
-      use: {
-        ...devices['Desktop Chrome'],
-        locale: 'ar',
-        // storageState: 'auth/login.json',
-      },
-      
-      // dependencies: ['setup'],
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'] },
+    },
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'] },
     },
   ],
-
-
+  
 });

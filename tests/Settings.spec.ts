@@ -3,15 +3,23 @@ import userCredentials from '../src/testData/userCredentials';
 
 test.describe('Settings Tests @SettingsFeature', () => {
 
-    test('Unlock locked user @UnlockUser', async ({ loginPage, cpLoginPage, cpOtpPage, dashboardPage, settingsPage }) => {
+    test('Unlock locked user @UnlockUser', async ({ loginPage, cpLoginPage, cpOtpPage, dashboardPage, settingsPage, teamPage }) => {
+
         await test.step('Login via Pay button', async () => {
             await loginPage.clickLoginWithPayButton();
         });
 
-        await test.step('Authenticate as an Owner and verify Dashboard is displayed', async () => {
+        await test.step('Authenticate as an Owner', async () => {
             await cpLoginPage.login(userCredentials.OwnerEmail, userCredentials.OwnerPassword);
             await cpOtpPage.verifyOtpPageIsDisplayed();
             await cpOtpPage.setOtp(userCredentials.ValidOTP);
+        });
+
+        await test.step('change language on Dashboard page', async () => {
+            await dashboardPage.switchPageLanguage();
+        });
+
+        await test.step('Verify Dashboard Page is Displayed', async () => {
             await dashboardPage.verifyDashboardPageIsDisplayed();
         });
 
@@ -21,7 +29,8 @@ test.describe('Settings Tests @SettingsFeature', () => {
         });
 
         await test.step('Unlock locked user by email', async () => {
-            await settingsPage.unlockUser(userCredentials.lockedEmail);
+            await teamPage.unlockUser(userCredentials.lockedEmail);
         });
     });
-});     
+
+});
