@@ -1,20 +1,20 @@
-import {Locator, Page, expect} from '@playwright/test';
+import { Locator, Page, expect } from '@playwright/test';
 import { BasePage } from '../../utils/Web/BasePage';
 
-export class CPMobileRegistration extends BasePage{
+export class CPMobileRegistrationPage extends BasePage {
 
     readonly mobileRegistrationTitle: Locator;
-        readonly mobileNumberInput: Locator;
-        readonly inactiveSendOtpCodeButton: Locator;
-        readonly activeSendOtpCodeButton: Locator;
-    
+    readonly mobileNumberInput: Locator;
+    readonly inactiveSendOtpCodeButton: Locator;
+    readonly activeSendOtpCodeButton: Locator;
+
 
     constructor(page: Page) {
         super(page);
         this.mobileRegistrationTitle = page.locator('#main-authorized')
-        this.mobileNumberInput= page.getByTestId('pleaseEnterYourPhoneNumber');
-        this.inactiveSendOtpCodeButton= page.locator('btn-invalid');
-        this.activeSendOtpCodeButton= page.locator('.btn-primary.w-40');
+        this.mobileNumberInput = page.getByTestId('pleaseEnterYourPhoneNumber');
+        this.inactiveSendOtpCodeButton = page.locator('btn-invalid');
+        this.activeSendOtpCodeButton = page.locator('.btn-primary.w-40');
     }
 
     async verifyMobileRegistrationPageIsDisplayed() {
@@ -33,5 +33,4 @@ export class CPMobileRegistration extends BasePage{
     }
 
 }
-    
-    
+

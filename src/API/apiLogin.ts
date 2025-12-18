@@ -1,6 +1,6 @@
 import { APIRequestContext } from '@playwright/test';
 import { endpointsPath } from './enums/endpointsPath';
-import { BaseAPI } from '../../utils/API/BaseApi';
+import { BaseAPI } from '../utils/API/BaseApi';
 
 export class ApiLogin {
 

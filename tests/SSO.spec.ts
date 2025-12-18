@@ -3,12 +3,12 @@ import userCredenials from '../src/testData/userCredentials'
 import mmsData from '../src/testData/mmsData'
 import { RandomDataGenerator } from '../src/utils/RandomDataGenerator'
 import { CPResetPasswordPage } from '../src/pages/CustomerPortal/CPResetPasswordPage';
-import { ApiLogin } from '../src/pages/API/apiLogin';
-import { addWhitelist } from '../src/pages/API/addWhitelist';
+import { ApiLogin } from '../src/API/apiLogin'
+import { addWhitelist } from '../src/API/addWhitelist';
 import { LoginPage } from '../src/pages/Cashflow/loginPage';
 import { CPLoginPage } from '../src/pages/CustomerPortal/CPLoginPage';
 import { CPOtpPage } from '../src/pages/CustomerPortal/CPOtpPage';
-import { CPMobileRegistration } from '../src/pages/CustomerPortal/CPMobileRegistration';
+import { CPMobileRegistrationPage } from '../src/pages/CustomerPortal/CPMobileRegistrationPage';
 import { AuthorizationSsoPage } from '../src/pages/CustomerPortal/authorizationSSOPage';
 
 let businessName: string;
@@ -22,8 +22,10 @@ f5AccountNumber = RandomDataGenerator.generateRandomNumber(6);
 
 let newTab;
 
-test.describe('SSO login @SSOFeature', () => {
-
+test.describe('SSO login @SSOFeature', () => { 
+    test.beforeEach(async ({}, testInfo) => {
+        test.skip(testInfo.project.name === 'ar_chromium', 'SSO test is skipped in ar_chromium project');
+    });
 
     test('Login using SSO with a whitelisted f5 account number', async ({ mmsLoginPage, mmsOtpPage, mmsMerchantListingPage,
         mmsMerchantDetailsPage, mmsMerchantUsersPage, tempMailDropMailboxPage}) => {
@@ -153,7 +155,7 @@ test.describe('SSO login @SSOFeature', () => {
         });
 
         await test.step('Add Customer Portal mobile number', async () => {
-            const cpMobileRegistrationPage = new CPMobileRegistration(newTab);
+            const cpMobileRegistrationPage = new CPMobileRegistrationPage(newTab);
             await cpMobileRegistrationPage.verifyMobileRegistrationPageIsDisplayed();
             await cpMobileRegistrationPage.setMobileNumber('50' + RandomDataGenerator.generateRandomNumber(7));
             await cpMobileRegistrationPage.clickOnSendOtpCodeButton();

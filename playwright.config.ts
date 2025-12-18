@@ -64,7 +64,6 @@ export default defineConfig({
         locale: 'ar',
         // storageState: 'auth/login.json',
       },
-      testIgnore: '**/SSO.spec.ts',
       // dependencies: ['setup'],
     },
   ],
