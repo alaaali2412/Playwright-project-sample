@@ -33,8 +33,6 @@ type PageObjects = {
     mmsMerchantUsersPage: MMSMerchantUsersPage;
     tempMailDropMailboxPage: tempMailDropMailboxPage;
     cpResetPasswordPage: CPResetPasswordPage;
-    
-
 };
 
 export const test = base.extend<PageObjects>({
