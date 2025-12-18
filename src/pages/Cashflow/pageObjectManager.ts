@@ -5,7 +5,9 @@ import { DashboardPage } from './dashboardPage';
 import { ForgotPasswordPage } from './forgotPasswordPage';
 import { CPLoginPage } from '../CustomerPortal/CPLoginPage';
 import { CPOtpPage } from '../CustomerPortal/CPOtpPage';
-import { SettingsPage } from './settingsPage';
+import { SettingsPage } from './settingsPages/settingsPage';
+import { TeamPage } from './settingsPages/teamPage.ts';
+import { ApprovalRulesPage } from './settingsPages/approvalRulesPage.ts';
 import { MMSLoginPage } from '../MMS/mmsLoginPage';
 import { MMSOtpPage } from '../MMS/mmsOtpPage';
 import { MMSMerchantListingPage } from '../MMS/mmsMerchantListing';
@@ -22,6 +24,8 @@ type PageObjects = {
     forgotPasswordPage: ForgotPasswordPage;
     cpLoginPage: CPLoginPage;
     cpOtpPage: CPOtpPage;
+    teamPage: TeamPage;
+    approvalRulesPage: ApprovalRulesPage;
     mmsLoginPage: MMSLoginPage;
     mmsOtpPage: MMSOtpPage;
     mmsMerchantListingPage: MMSMerchantListingPage;
@@ -29,6 +33,7 @@ type PageObjects = {
     mmsMerchantUsersPage: MMSMerchantUsersPage;
     tempMailDropMailboxPage: tempMailDropMailboxPage;
     cpResetPasswordPage: CPResetPasswordPage;
+    
 
 };
 
@@ -58,9 +63,14 @@ export const test = base.extend<PageObjects>({
         await use(cpOtpPage);
     },
     settingsPage: async ({ page }, use) => {
-        const settingsPage = new SettingsPage(page);
-        await use(settingsPage);
+        await use(new SettingsPage(page));
     },
+    teamPage: async ({ page }, use) => {
+        await use(new TeamPage(page));
+    },
+    approvalRulesPage: async ({ page }, use) => {
+        await use(new ApprovalRulesPage(page));
+    },  
     mmsLoginPage: async ({ page }, use) => {
         const mmsLoginPage = new MMSLoginPage(page);
         await use(mmsLoginPage);
@@ -93,7 +103,7 @@ export const test = base.extend<PageObjects>({
 });
 
 test.beforeEach(async ({ loginPage }, testInfo) => {
-    if (testInfo.file?.includes('SSO')) {
+    if (testInfo.file?.includes('SSO.spec.ts')) {
         return;
     }
 
