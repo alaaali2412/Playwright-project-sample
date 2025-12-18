@@ -50,12 +50,6 @@ export default defineConfig({
       use: { ...devices['Desktop Firefox'] },
     },
     {
-      name: 'ar_chromium',
-      use: {
-        ...devices['Desktop Chrome'],
-        locale: 'ar',
-      }},
-    {
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
     },

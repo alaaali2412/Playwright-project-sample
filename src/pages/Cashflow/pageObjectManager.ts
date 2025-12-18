@@ -104,7 +104,6 @@ test.beforeEach(async ({ loginPage }, testInfo) => {
     if (testInfo.file?.includes('SSO.spec.ts')) {
         return;
     }
-
     await test.step('Navigate to Login Page', async () => {
         await loginPage.navigateAndVerifyLoginPage();
     });
