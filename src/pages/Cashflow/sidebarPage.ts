@@ -1,0 +1,61 @@
+import { Locator, Page, expect, test } from "@playwright/test";
+import { t } from "../../translation";
+
+export class SidebarPage {
+    readonly page: Page;
+    private locale: string;
+    readonly avatarMenu: Locator;
+    readonly languageOption: Locator;
+    readonly englishLanguageOption: Locator;
+    readonly arabicLanguageOption: Locator;
+    readonly dashboardLink: Locator;
+    readonly transactionsLink: Locator;
+    readonly paymentsLink: Locator;
+    readonly beneficiariesLink: Locator;
+    readonly settingsLink: Locator;
+
+    constructor(page: Page) {
+        this.page = page;
+        this.locale = test.info().project.use.locale || 'en';
+        this.avatarMenu = page.getByTestId('nav-button-user-avatar');
+        this.languageOption = page.locator('li button[data-testid="fdx-button"]');
+        this.englishLanguageOption = page.getByTestId('nav-button-language-en');
+        this.arabicLanguageOption = page.getByTestId('nav-button-language-ar');
+        this.dashboardLink = page.locator(`text=${t('dashboard.title', this.locale)}`);
+        this.transactionsLink = page.locator(`text=${t('transactions.title', this.locale)}`);
+        this.paymentsLink = page.getByTestId('nav-link-payments');
+        this.beneficiariesLink = page.getByTestId('nav-link-beneficiaries');
+        this.settingsLink = page.locator('a[href="/settings"]');
+    }
+
+    async switchPageLanguage() {
+        await this.avatarMenu.click();
+        await this.languageOption.hover();
+        if (this.locale == "en") {
+            await this.englishLanguageOption.click();
+        } else {
+            await this.arabicLanguageOption.click();
+        }
+    }
+
+    async navigateToDashboard() {
+        await this.dashboardLink.click();
+    }
+
+    async navigateToTransactions() {
+        await this.transactionsLink.click();
+    }
+
+    async navigateToPayments() {
+        await this.paymentsLink.click();
+    }
+
+    async navigateToBeneficiaries() {
+        await this.beneficiariesLink.click();
+    }
+
+    async navigateToSettings() {
+        await this.settingsLink.click();
+    }
+
+}

@@ -1,6 +1,7 @@
 import { test as base } from '@playwright/test';
 import { LoginPage } from './loginPage';
 import { OtpPage } from './otpPage';
+import { SidebarPage } from './sidebarPage.ts';
 import { DashboardPage } from './dashboardPage';
 import { ForgotPasswordPage } from './forgotPasswordPage';
 import { CPLoginPage } from '../CustomerPortal/CPLoginPage';
@@ -8,10 +9,14 @@ import { CPOtpPage } from '../CustomerPortal/CPOtpPage';
 import { SettingsPage } from './settingsPages/settingsPage';
 import { TeamPage } from './settingsPages/teamPage.ts';
 import { ApprovalRulesPage } from './settingsPages/approvalRulesPage.ts';
+import { BeneficiariesPage } from './beneficiariesPages/beneficiariesPage.ts';
+import { ViewBeneficiaryPage } from './beneficiariesPages/viewBeneificiaryPage.ts';
+import { PaymentDetailsPage } from './paymentDetailsPage.ts';
 
 type PageObjects = {
     loginPage: LoginPage;
     otpPage: OtpPage;
+    sidebarPage: SidebarPage;
     dashboardPage: DashboardPage;
     settingsPage: SettingsPage;
     forgotPasswordPage: ForgotPasswordPage;
@@ -19,6 +24,9 @@ type PageObjects = {
     cpOtpPage: CPOtpPage;
     teamPage: TeamPage;
     approvalRulesPage: ApprovalRulesPage;
+    beneficiariesPage: BeneficiariesPage;
+    viewBeneficiaryPage: ViewBeneficiaryPage;
+    paymentDetailsPage: PaymentDetailsPage;
 };
 
 export const test = base.extend<PageObjects>({
@@ -28,6 +36,10 @@ export const test = base.extend<PageObjects>({
 
     otpPage: async ({ page }, use) => {
         await use(new OtpPage(page));
+    },
+
+    sidebarPage: async ({ page }, use) => {
+        await use(new SidebarPage(page));
     },
 
     dashboardPage: async ({ page }, use) => {
@@ -55,6 +67,18 @@ export const test = base.extend<PageObjects>({
     approvalRulesPage: async ({ page }, use) => {
         await use(new ApprovalRulesPage(page));
     },  
+    beneficiariesPage: async ({ page }, use) => {
+        await use(new BeneficiariesPage(page));
+    },
+
+    viewBeneficiaryPage: async ({ page }, use) => {
+        await use(new ViewBeneficiaryPage(page));
+    },
+
+    paymentDetailsPage: async ({ page }, use) => {
+        await use(new PaymentDetailsPage(page));
+    },
+
 });
 
 test.beforeEach(async ({ page }) => {

@@ -4,6 +4,7 @@ import { t } from '../../translation';
 
 export class OtpPage {
     readonly page: Page;
+    readonly otpPageTitle: Locator;
     readonly otpTextTitle: Locator;
     readonly OtpInput: Locator;
     readonly errorMessage: Locator;
@@ -14,6 +15,7 @@ export class OtpPage {
     constructor(page: Page) {
         this.page = page;
         this.locale = test.info().project.use.locale || 'en';
+        this.otpPageTitle = page.getByTestId('otp-modal-title');
         this.OtpInput = page.locator('input[inputmode="numeric"]');
         this.errorMessage = page.locator('(//li[@class="fdx-error-messages__list-item"])[1]');
         this.updatePhoneNumberLink = page.locator('(//p//button)[1]');
@@ -22,6 +24,10 @@ export class OtpPage {
 
     async verifyOtpPageIsDisplayed() {
         await this.page.waitForURL('**/verify-otp');
+    }
+
+    async verifyOtpWindowIsDisplayed() {
+        await expect(this.otpPageTitle).toBeVisible();
     }
 
     async setOtp(otp: string) {

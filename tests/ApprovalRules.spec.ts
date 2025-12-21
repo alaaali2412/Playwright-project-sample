@@ -6,17 +6,17 @@ test.describe('Approval Rules Tests @ApprovalRulesFeature', () => {
     test.use({ storageState: 'auth/login.json' });
 
     test('EE-165 EE-185 EE-188 EE-195 EE199 EE-215 Add Approval Rule @AddApprovalRule',
-        async ({ dashboardPage, settingsPage, approvalRulesPage }) => {
+        async ({ dashboardPage, sidebarPage, settingsPage, approvalRulesPage }) => {
 
             await test.step('change language on Dashboard page', async () => {
-                await dashboardPage.switchPageLanguage();
+                await sidebarPage.switchPageLanguage();
             });
 
             await test.step('Verify Dashboard Page is Displayed', async () => {
                 await dashboardPage.verifyDashboardPageIsDisplayed();
             });
             await test.step('navigate and verify settings page', async () => {
-                await dashboardPage.navigateToSettingsPage();
+                await sidebarPage.navigateToSettings();
                 await settingsPage.verifySettingsPageIsDisplayed();
             });
             await test.step('Navigate and verify Approval Rules Page', async () => {

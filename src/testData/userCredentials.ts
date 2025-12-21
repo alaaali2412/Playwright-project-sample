@@ -16,4 +16,9 @@ export default {
     "InvalidEmail": "test@foodics.com",
     "InvalidPassword": "test1234",
 
+    "InvalidBeneficiaryName": "John@Doe!",
+    "InvalidBeneficiaryIban": "SA12345INVALIDIBAN",
+
+    "BeneficiaryHasPendingPayment": "Cant be deleted"
+
 }
