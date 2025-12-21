@@ -18,7 +18,6 @@ export class OtpPage {
         this.errorMessage = page.locator('(//li[@class="fdx-error-messages__list-item"])[1]');
         this.updatePhoneNumberLink = page.locator('(//p//button)[1]');
         this.confirmUpdatePhoneNumberButton = page.locator('(//p//button)[2]');
-
     }
 
     async verifyOtpPageIsDisplayed() {
@@ -46,6 +45,5 @@ export class OtpPage {
         await this.updatePhoneNumberLink.click();
         await this.confirmUpdatePhoneNumberButton.click();
     }
-
 
 }

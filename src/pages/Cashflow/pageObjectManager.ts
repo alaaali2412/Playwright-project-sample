@@ -37,28 +37,22 @@ type PageObjects = {
 
 export const test = base.extend<PageObjects>({
     loginPage: async ({ page }, use) => {
-        const loginPage = new LoginPage(page);
-        await use(loginPage);
+        await use(new LoginPage(page));
     },
     otpPage: async ({ page }, use) => {
-        const otpPage = new OtpPage(page);
-        await use(otpPage);
+        await use(new OtpPage(page));
     },
     dashboardPage: async ({ page }, use) => {
-        const dashboardPage = new DashboardPage(page);
-        await use(dashboardPage);
+        await use(new DashboardPage(page));
     },
     forgotPasswordPage: async ({ page }, use) => {
-        const forgotPasswordPage = new ForgotPasswordPage(page);
-        await use(forgotPasswordPage);
+        await use(new ForgotPasswordPage(page));
     },
     cpLoginPage: async ({ page }, use) => {
-        const cpLoginPage = new CPLoginPage(page);
-        await use(cpLoginPage);
+        await use(new CPLoginPage(page));
     },
     cpOtpPage: async ({ page }, use) => {
-        const cpOtpPage = new CPOtpPage(page);
-        await use(cpOtpPage);
+        await use(new CPOtpPage(page));
     },
     settingsPage: async ({ page }, use) => {
         await use(new SettingsPage(page));
@@ -68,7 +62,7 @@ export const test = base.extend<PageObjects>({
     },
     approvalRulesPage: async ({ page }, use) => {
         await use(new ApprovalRulesPage(page));
-    },  
+    },
     mmsLoginPage: async ({ page }, use) => {
         const mmsLoginPage = new MMSLoginPage(page);
         await use(mmsLoginPage);
@@ -84,7 +78,7 @@ export const test = base.extend<PageObjects>({
     mmsMerchantDetailsPage: async ({ page }, use) => {
         const mmsMerchantDetailsPage = new MMSMerchantDetailsPage(page);
         await use(mmsMerchantDetailsPage);
-    },  
+    },
     mmsMerchantUsersPage: async ({ page }, use) => {
         const mMSMerchantUsersPage = new MMSMerchantUsersPage(page);
         await use(mMSMerchantUsersPage);
@@ -97,7 +91,6 @@ export const test = base.extend<PageObjects>({
         const cpResetPasswordPage = new CPResetPasswordPage(page);
         await use(cpResetPasswordPage);
     }
-
 });
 
 test.beforeEach(async ({ loginPage }, testInfo) => {

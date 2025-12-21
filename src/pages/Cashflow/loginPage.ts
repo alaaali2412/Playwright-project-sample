@@ -1,7 +1,6 @@
 import { Locator, Page, expect, test } from '@playwright/test';
-
+ 
 export class LoginPage {
-
     readonly page: Page;
     readonly welcomeTextTitle: Locator
     readonly emailInput: Locator;
@@ -10,18 +9,16 @@ export class LoginPage {
     readonly invalidCredentialsError: Locator;
     readonly errorLocator: Locator;
     readonly forgotPasswordLink: Locator;
-    readonly loginWithPayButton: Locator;
-
+    loginWithPayButton: Locator;
 
     constructor(page: Page) {
         this.page = page
         this.emailInput = page.locator('input[data-testid="auth-input-email"]')
         this.passwordInput = page.locator('input[data-testid="auth-input-password"]');
-        this.loginButton = page.locator('(//button[@data-testid="fdx-button"])[2]');
+        this.loginButton = page.getByTestId('auth-form-login').getByTestId('fdx-button');
         this.forgotPasswordLink = page.locator('a[data-testid="auth-link-forgot-password"]');
         this.errorLocator = page.locator('li.fdx-error-messages__list-item');
-        this.loginWithPayButton = page.locator('(//button[@data-testid="fdx-button"])[1]');
-
+        this.loginWithPayButton = page.locator('button:has-text("Sign in with Pay"), button:has-text("تسجيل الدخول عبر فودكس Pay")');
     }
 
     async navigateAndVerifyLoginPage() {
@@ -59,13 +56,16 @@ export class LoginPage {
     }
 
     async checkInvalidCredentialsError() {
+        // Wait for the response to ensure the error message is displayed after the failed login attempt
         const [response] = await Promise.all([
             this.page.waitForResponse(res =>
                 res.url().includes('/login') && res.status() === 401
             ),
             this.clickOnLoginButton(),
         ]);
+        // Assert that the response status is 401 Unauthorized
         expect(response.status()).toBe(401);
+        // Assert that the error message is displayed
         await expect(this.errorLocator).toBeVisible({ timeout: 10000 });
         await expect(this.page).toHaveURL(/login/);
     }
@@ -83,4 +83,5 @@ export class LoginPage {
         await this.loginWithPayButton.click();
         await this.page.waitForLoadState('networkidle');
     }
+
 }

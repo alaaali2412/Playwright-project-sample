@@ -1,9 +1,10 @@
 {
-  "Page1": "OTP page",
   "otp.invalidOtp": "Incorrect",
   "otp.lockedAccount": "Your account has been locked",
-  "Page2":"Dashboard page",
   "dashboard.welcomeMessage": "Good",
-  "Page3":"Forgot Password page",
-  "forgotPassword.title": "Forgot Password"
+  "forgotPassword.title": "Forgot Password",
+  "settings.approvalRules.title": "Approval Rules",
+  "settings.approvalRules.amountErrorMessage": "Threshold must be a positive integer",
+  "settings.approvalRules.ruleAddedMessage": "Rule added successfully"
+
 }
