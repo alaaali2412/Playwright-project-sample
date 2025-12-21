@@ -7,6 +7,7 @@ export class MMSMerchantListingPage extends BasePage {
     readonly busineddTypeDropdown: Locator;
     readonly unnInput: Locator;
     readonly saveButton: Locator;
+    readonly savebuttonLoading: Locator;
 
     constructor(page: Page) {
         super(page);
@@ -15,7 +16,7 @@ export class MMSMerchantListingPage extends BasePage {
         this.busineddTypeDropdown = page.getByTestId('businessType');
         this.unnInput = page.getByTestId('unn');
         this.saveButton = page.locator('[class$="ms-2"][data-testid="modalSaveButton"]');
-
+        this.savebuttonLoading = page.locator('.size-6.stroke-gray');
     }
 
     async clickOnAddMerchantButton() {
@@ -38,6 +39,7 @@ export class MMSMerchantListingPage extends BasePage {
         await this.page.waitForTimeout(1000);
         await expect(this.saveButton).toBeEnabled();
         await this.saveButton.click();
+        await this.page.waitForTimeout(1000);
+        await this.savebuttonLoading.waitFor({ state: 'detached', timeout: 60000 });
     }
-
 }

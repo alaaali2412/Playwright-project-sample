@@ -45,10 +45,13 @@ src/
  ├─ pages/
  │   ├─ Cashflow/
  │   ├─ MailBox/
- │   ├─ MMS/
- │   └─ API/        # API interactions and authentication logic
- ├─ tests/          # Test specifications (e.g., SSO.spec.ts, Login.spec.ts)
- └─ auth.setup.ts   # Global authentication state handling
+ |   ├─ CustomerPortal/
+ │   └─ MMS/
+ |
+ ├─API/              # API interactions and authentication logic
+ ├─utils/            # handle project utils as random data generators
+ ├─ tests/           # Test specifications (e.g., SSO.spec.ts, Login.spec.ts)
+ └─ .env             # handle urls in .env file
 ```
 
 ---

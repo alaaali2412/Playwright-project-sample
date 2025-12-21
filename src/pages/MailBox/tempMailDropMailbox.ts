@@ -29,7 +29,8 @@ export class tempMailDropMailboxPage extends BasePage {
     await this.page.waitForLoadState('networkidle');
   }
 
-  async reloadInboxUntilEmailIsReceived(email: string, maxTries = 30) {
+  async reloadInboxUntilEmailIsReceived(email: string, maxTries = 40) {
+    await this.page.waitForTimeout(1000);
     const targetSentence = `The mailbox ${email} is currently empty.`;
     for (let i = 0; i < maxTries; i++) {
       if (!(await this.page.locator(`text="${targetSentence}"`).isVisible())) return;

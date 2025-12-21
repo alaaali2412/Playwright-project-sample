@@ -18,9 +18,11 @@ export class AuthorizationSsoPage {
 
     async clickOnAuthorizeButton() {
         await this.authorizeButton.click();
-        await this.page.waitForURL(url => url.searchParams.has('token'));
-        await this.page.waitForTimeout(2000);
+    }
 
+    async waitForAuthorizationToBeCompleted() {
+        await this.page.waitForURL(url => url.searchParams.has('token'));
+        await this.page.waitForLoadState('domcontentloaded');
     }
 
 }
