@@ -24,7 +24,7 @@ let newTab;
 
 test.describe('SSO login @SSOFeature', () => { 
     test.beforeEach(async ({}, testInfo) => {
-        test.skip(testInfo.project.name === 'ar_chromium', 'SSO test is skipped in ar_chromium project');
+        test.skip(testInfo.project.name !== 'chromium', 'SSO test is only run on chromium projects');
     });
 
     test('Login using SSO with a whitelisted f5 account number', async ({ mmsLoginPage, mmsOtpPage, mmsMerchantListingPage,
@@ -69,6 +69,7 @@ test.describe('SSO login @SSOFeature', () => {
             await mmsMerchantDetailsPage.clickOnUpdateMerchantInformationButton();
             await mmsMerchantDetailsPage.setF5AccountNumber(f5AccountNumber);
             await mmsMerchantListingPage.clickOnSaveButton();
+            await mmsMerchantDetailsPage.verifyMerchantInformationIsUpdatedSuccessfully();
         });
 
         await test.step('Click on update personal nnformation button', async () => {

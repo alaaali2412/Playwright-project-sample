@@ -47,6 +47,7 @@ export class MMSMerchantUsersPage extends BasePage {
 
     async clickOnThreeDotsMenuButton(email: string) {
         await this.waitForTableRefreshButtonToBeEnabledAfterLoading();
+        await this.page.waitForTimeout(1000); 
         const rowLocator = this.merchantUsersTableRow.filter({ hasText: email });
         const actionCellLocator = rowLocator.locator('td:last-child');
         await actionCellLocator.scrollIntoViewIfNeeded();

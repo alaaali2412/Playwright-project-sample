@@ -35,6 +35,7 @@ export class MMSMerchantListingPage extends BasePage {
     }
 
     async clickOnSaveButton() {
+        await this.page.waitForTimeout(1000);
         await expect(this.saveButton).toBeEnabled();
         await this.saveButton.click();
     }
