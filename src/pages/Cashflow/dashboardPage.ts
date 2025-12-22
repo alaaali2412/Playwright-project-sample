@@ -13,6 +13,7 @@ export class DashboardPage {
     }
 
     async verifyDashboardPageIsDisplayed() {
+        await this.page.waitForLoadState('networkidle')
         await expect(this.dashboardTextTitle).toContainText(t('dashboard.welcomeMessage', this.locale),{ timeout: 15000 });
     }
 

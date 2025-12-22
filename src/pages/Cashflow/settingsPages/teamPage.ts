@@ -4,11 +4,13 @@ export class TeamPage {
     readonly page: Page;
     readonly unlockUserButton: Locator;
     readonly confirmUnlockButton: Locator;
+    readonly rolesBadge: Locator; 
 
     constructor(page: Page) {
         this.page = page;
         this.unlockUserButton = page.getByTestId('team-button-unlock');
         this.confirmUnlockButton = page.locator('(//button[@data-testid="fdx-button"])[2]');
+        this.rolesBadge = page.getByTestId('team-cell-roles');
     }
 
     async unlockUser(email) {
@@ -24,6 +26,12 @@ export class TeamPage {
         await this.confirmUnlockButton.click();
         // Wait for the user to be unlocked
         await this.page.waitForLoadState('networkidle');
+    }
+
+    async verifyOwnerHasOwnerAndAdminBadge(){
+        await expect(this.rolesBadge).toBeVisible();
+        await expect(this.rolesBadge).toContainText('Owner');
+        await expect(this.rolesBadge).toContainText('Admin');
     }
 
 }
