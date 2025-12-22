@@ -24,7 +24,7 @@ test.describe('Beneficiary Tests @BeneficiaryFeature', () => {
         });
     });
 
-    test('EE-1847 EE-1849 EE-1851 EE-1852 EE-1858 EE-1859 EE-1860 EE-1861 EE-1864 Add Beneficiary @AddBeneficiary',
+    test('EE-1847 EE-1849 EE-1851 EE-1852 EE-1858 EE-1859 EE-1860 EE-1861 EE-1864 Add Beneficiary Validation Flow @AddBeneficiary',
         async ({ beneficiariesPage, otpPage }) => {
 
             await test.step('Add New Beneficiary', async () => {

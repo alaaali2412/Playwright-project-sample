@@ -17,7 +17,7 @@ export class ViewBeneficiaryPage {
         this.beneficiaryDetailsSection = page.getByTestId('beneficiaries-details-content');
         this.sendMoneyButton = page.locator(`text=${t('beneficiary.button.sendMoney', this.locale)}`);
         this.threeDotsButton = page.locator('button[data-v-aa77eba5]');
-        this.deleteBeneficiaryButton = page.locator('button:has-text("Delete Beneficiary"), button:has-text("حذف المستفيد")');
+        this.deleteBeneficiaryButton = page.locator('button', {hasText: t('beneficiary.button.delete', this.locale),});
         this.confirmDeleteButton = page.getByTestId('beneficiaries-modal-button-confirm');
         this.successMessage = page.locator('p.the-toaster__title');
     }
