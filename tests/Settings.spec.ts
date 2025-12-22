@@ -3,7 +3,7 @@ import userCredentials from '../src/testData/userCredentials';
 
 test.describe('Settings Tests @SettingsFeature', () => {
 
-    test('Unlock locked user @UnlockUser', async ({ loginPage, cpLoginPage, cpOtpPage, dashboardPage, settingsPage, teamPage }) => {
+    test('Unlock locked user @UnlockUser', async ({ loginPage, cpLoginPage, cpOtpPage, sidebarPage, dashboardPage, settingsPage, teamPage }) => {
 
         await test.step('Login via Pay button', async () => {
             await loginPage.clickLoginWithPayButton();
@@ -16,7 +16,7 @@ test.describe('Settings Tests @SettingsFeature', () => {
         });
 
         await test.step('change language on Dashboard page', async () => {
-            await dashboardPage.switchPageLanguage();
+            await sidebarPage.switchPageLanguage();
         });
 
         await test.step('Verify Dashboard Page is Displayed', async () => {
@@ -24,7 +24,7 @@ test.describe('Settings Tests @SettingsFeature', () => {
         });
 
         await test.step('Navigate to Settings Page and verify it is displayed', async () => {
-            await dashboardPage.navigateToSettingsPage();
+            await sidebarPage.navigateToSettings();
             await settingsPage.verifySettingsPageIsDisplayed();
         });
 
