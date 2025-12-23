@@ -1,10 +1,24 @@
 {
+  "dashboard.title": "Dashboard",
+  "transactions.title": "Transactions",
+  "settings.title": "Settings",
   "otp.invalidOtp": "Incorrect",
   "otp.lockedAccount": "Your account has been locked",
   "dashboard.welcomeMessage": "Good",
   "forgotPassword.title": "Forgot Password",
   "settings.approvalRules.title": "Approval Rules",
   "settings.approvalRules.amountErrorMessage": "Threshold must be a positive integer",
-  "settings.approvalRules.ruleAddedMessage": "Rule added successfully"
+  "settings.approvalRules.ruleAddedMessage": "Rule added successfully",
+  "beneficiary.error.invalidName": "Beneficiary Name must contain only Arabic or English letters or spaces or numbers",
+  "beneficiary.error.invalidIban": "Please enter a valid saudi IBAN",
+  "beneficiary.message.validIban": "Verified details for beneficiary",
+  "beneficiary.message.beneficiaryAdded": "Beneficiary added successfully",
+  "beneficiary.button.sendMoney": "Send Money",
+  "beneficiary.button.delete": "Delete Beneficiary",
+  "beneficiary.message.beneficiaryDeleted": "Beneficiary deleted successfully",
+  "roles.rolesButton": "Roles",
+  "members.addNewMmber.sendInviteButton": "Send Invite",
+  "members.addNewMember.successMessage": "has been invited",
+  "members.membersButton": "members"
 
 }

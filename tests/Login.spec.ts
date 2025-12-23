@@ -3,7 +3,7 @@ import userCredentials from '../src/testData/userCredentials';
 
 test.describe('Login Tests @LoginFeature', () => {
 
-    test('EE-321 EE-365 EE-390 Valid Login Test @ValidLogin', async ({ loginPage, otpPage, dashboardPage }) => {
+    test('EE-321 EE-365 EE-390 Valid Login Test @ValidLogin', async ({ loginPage, otpPage, sidebarPage, dashboardPage }) => {
         await test.step('Check Login Button is Disabled by default', async () => {
             await loginPage.checkDimmedLoginButton();
         });
@@ -19,7 +19,7 @@ test.describe('Login Tests @LoginFeature', () => {
         });
 
         await test.step('change language on Dashboard page', async () => {
-            await dashboardPage.switchPageLanguage();
+            await sidebarPage.switchPageLanguage();
         });
 
         await test.step('Verify Dashboard Page is Displayed', async () => {

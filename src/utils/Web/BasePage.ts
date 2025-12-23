@@ -1,14 +1,14 @@
 import { Locator, Page, expect } from '@playwright/test';
 
 export class BasePage {
-
+    //MMS
     readonly mmsDropdownSearchInput: Locator;
     readonly mmsDropdownList: Locator;
     readonly page: Page;
     readonly mmsDropdownFirstSearchResult: Locator;
     readonly mmsRefreshTableButton: Locator;
     readonly mmsCloseButtonInToastMessage: Locator;
-    readonly successToastMessage: Locator;
+    readonly mmsSuccessToastMessage: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -18,7 +18,7 @@ export class BasePage {
         this.mmsDropdownFirstSearchResult = page.locator('.dropdown-content a').first();
         this.mmsRefreshTableButton = page.getByTestId('refreshItemsButton');
         this.mmsCloseButtonInToastMessage = page.locator('path[fill="currentColor"][d^="M7 4a1"]')
-        this.successToastMessage = page.locator('.notificationBody.px-8');
+        this.mmsSuccessToastMessage = page.locator('.notificationBody.px-8');
     }
 
     async mmsSelectValueFromDropdown(dropdownLocator: Locator, value: string) {
@@ -39,8 +39,8 @@ export class BasePage {
     }
 
     async mmsVerifySuccessToastMessageIsDisplayed(expectedMessage: string) {
-        await this.successToastMessage.waitFor({ state: 'visible' });
-        await expect(this.successToastMessage).toContainText(expectedMessage);
+        await this.mmsSuccessToastMessage.waitFor({ state: 'visible' });
+        await expect(this.mmsSuccessToastMessage).toContainText(expectedMessage);
         await this.mmsClickOnCloseButtonInToastMessage();
     } 
 

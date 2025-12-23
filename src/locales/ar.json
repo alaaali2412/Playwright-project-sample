@@ -1,9 +1,23 @@
 {
+  "dashboard.title": "لوحة التحكم",
+  "transactions.title": "المعاملات",
+  "settings.title": "الإعدادات",
   "otp.invalidOtp": "غير صحيح",
   "otp.lockedAccount": "تم قفل حسابك",
   "dashboard.welcomeMessage": "الخير",
   "forgotPassword.title": "هل نسيت كلمة المرور",
   "settings.approvalRules.title": "قواعد الموافقة",
   "settings.approvalRules.amountErrorMessage": "يجب أن يكون الحد الأدنى رقماً صحيحاً موجباً",
-  "settings.approvalRules.ruleAddedMessage": "تم إضافة القاعدة بنجاح"
+  "settings.approvalRules.ruleAddedMessage": "تم إضافة القاعدة بنجاح",
+  "beneficiary.error.invalidName": "اسم المستفيد يجب أن يحتوي فقط على أحرف عربية أو إنجليزية أو مسافات أو أرقام",
+  "beneficiary.error.invalidIban": "يجب أن يكون رقم",
+  "beneficiary.message.validIban": "بيانات المستفيد التي تم التحقق منها",
+  "beneficiary.message.beneficiaryAdded": "تم إضافة المستفيد بنجاح",
+  "beneficiary.button.sendMoney": "إرسال أموال",
+  "beneficiary.button.delete": "حذف المستفيد",
+  "beneficiary.message.beneficiaryDeleted": "تم حذف المستفيد بنجاح",
+  "roles.rolesButton": "الأدوار",
+  "members.addNewMmber.sendInviteButton": "إرسال الدعوة",
+  "members.addNewMember.successMessage": "تم إرسال الدعوة إلى",
+  "members.membersButton": "الأعضاء"
 }

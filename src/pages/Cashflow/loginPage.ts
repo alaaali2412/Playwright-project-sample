@@ -1,5 +1,5 @@
 import { Locator, Page, expect, test } from '@playwright/test';
- 
+
 export class LoginPage {
     readonly page: Page;
     readonly welcomeTextTitle: Locator
@@ -42,6 +42,7 @@ export class LoginPage {
     }
 
     async clickOnLoginButton() {
+        await expect(this.loginButton).toBeEnabled({ timeout: 5000 });
         await this.loginButton.click();
     }
 

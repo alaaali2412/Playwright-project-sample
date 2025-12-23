@@ -1,16 +1,22 @@
-import { Locator, Page, expect } from "@playwright/test";
+import { Locator, Page, expect, test } from "@playwright/test";
+import { t } from "../../../translation";
 
 export class SettingsPage {
     readonly page: Page;
+    readonly locale: string;
     readonly confirmUnlockButton: Locator;
     readonly approvalRulesButton: Locator;
     readonly rolesButton: Locator;
+    readonly membersButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
+        this.locale = test.info().project.use.locale || 'en';
+        this.approvalRulesButton = page.getByTestId('settings-link-approval-rules');
         this.confirmUnlockButton = page.locator('(//button[@data-testid="fdx-button"])[2]');
         this.approvalRulesButton = page.getByTestId('settings-link-approval-rules');
-        this.rolesButton = page.locator('a').filter({ hasText: 'Roles' })
+        this.rolesButton = page.locator('a', { hasText: t('roles.rolesButton', this.locale),});
+        this.membersButton = page.locator('a', { hasText: t('members.membersButton', this.locale),});
     }
 
     async verifySettingsPageIsDisplayed() {
@@ -24,6 +30,10 @@ export class SettingsPage {
 
     async navigateToRolesPage() {
         await this.rolesButton.click();
+    }
+
+    async navigateToMembersPage() {
+        await this.membersButton.click();
     }
 
 }
