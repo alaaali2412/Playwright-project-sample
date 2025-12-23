@@ -14,5 +14,7 @@
   "beneficiary.message.beneficiaryAdded": "Beneficiary added successfully",
   "beneficiary.button.sendMoney": "Send Money",
   "beneficiary.button.delete": "Delete Beneficiary",
-  "beneficiary.message.beneficiaryDeleted": "Beneficiary deleted successfully"
+  "beneficiary.message.beneficiaryDeleted": "Beneficiary deleted successfully",
+  "payments.title": "Payments",
+  "payments.successApprovalPayment": "Payment has been submitted for approval"
 }

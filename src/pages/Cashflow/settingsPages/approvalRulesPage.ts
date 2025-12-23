@@ -1,5 +1,5 @@
 import { Locator, Page, expect, test } from "@playwright/test";
-import { t } from "../../../translation";
+import { t } from "../../../utils/translation";
 
 export class ApprovalRulesPage {
     readonly page: Page;
@@ -12,6 +12,8 @@ export class ApprovalRulesPage {
     readonly approverDropdown: Locator;
     readonly approverOption: Locator;
     readonly successMessage: Locator;
+    readonly listedApprovalRules: Locator;
+    readonly approvalRuleAmount: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -24,6 +26,8 @@ export class ApprovalRulesPage {
         this.approverDropdown = page.getByTestId('fdx-input-select-trigger');
         this.approverOption = page.locator('li[data-testid="fdx-input-select-option"]');
         this.successMessage= page.locator('p.the-toaster__title');
+        this.listedApprovalRules = page.locator('[data-testid*="approval-rule-card"]');
+        this.approvalRuleAmount = page.locator('span[data-v-1edb77b4]');
     }
 
     async verifyApprovalRulesPageIsDisplayed() {
@@ -61,6 +65,30 @@ export class ApprovalRulesPage {
 
     async verifyApprovalRuleSavedSuccessfully() {
         await expect(this.successMessage).toContainText(t('settings.approvalRules.ruleAddedMessage', this.locale));
+    }
+
+    async takeFirstApprovalRuleAmount(){
+        const firstApprovalRuleAmountText = await this.approvalRuleAmount.first().innerText();
+        const firstApprovalRuleAmount = Number(firstApprovalRuleAmountText.replace(/[^0-9.-]/g, ''));
+        return firstApprovalRuleAmount;
+    }
+
+    async verifyAtLeastOneApprovalRuleExists() {
+        let approvalRuleAmount: string;
+        if (await this.listedApprovalRules.count() === 0) {
+            await this.clickOnAddNewRuleButton();
+            await this.setAmountInput('1000');
+            await this.selectApproverForRule();
+            await this.clickOnSaveRuleButton();
+            await this.verifyApprovalRuleSavedSuccessfully();
+            console.log("No Approval Rules Exist. Created one with amount 1100");
+            approvalRuleAmount="1100";
+        }
+        else {
+            approvalRuleAmount= (await this.takeFirstApprovalRuleAmount()+100).toString();
+        }
+        console.log(approvalRuleAmount);
+        return approvalRuleAmount;
     }
 
 }

@@ -1,5 +1,5 @@
 import { test } from '../src/pages/Cashflow/pageObjectManager';
-import { getRandomNumber } from '../src/helpers/randomDataHelper';
+import { RandomDataGenerator } from '../src/utils/RandomDataGenerator';
 
 test.describe('Approval Rules Tests @ApprovalRulesFeature', () => {
 
@@ -37,7 +37,7 @@ test.describe('Approval Rules Tests @ApprovalRulesFeature', () => {
                 await approvalRulesPage.checkDimmedSaveRuleButton();
             });
             await test.step('set random valid amount input for approval rule ', async () => {
-                await approvalRulesPage.setAmountInput(getRandomNumber(1000, 70000).toString());
+                await approvalRulesPage.setAmountInput(RandomDataGenerator.generateRandomValidAmount());
             });
             await test.step('select approver for the approval rule', async () => {
                 await approvalRulesPage.selectApproverForRule();

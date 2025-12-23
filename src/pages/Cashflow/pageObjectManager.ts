@@ -19,6 +19,7 @@ import { MMSMerchantDetailsPage } from '../MMS/mmsMerchantDetails';
 import { MMSMerchantUsersPage } from '../MMS/mmsMerchantUsersListing';
 import { tempMailDropMailboxPage } from '../MailBox/tempMailDropMailbox';
 import { CPResetPasswordPage } from '../CustomerPortal/CPResetPasswordPage';
+import { paymentsPage } from './payments';
 
 type PageObjects = {
     loginPage: LoginPage;
@@ -41,6 +42,7 @@ type PageObjects = {
     mmsMerchantUsersPage: MMSMerchantUsersPage;
     tempMailDropMailboxPage: tempMailDropMailboxPage;
     cpResetPasswordPage: CPResetPasswordPage;
+    paymentsPage: paymentsPage;
 };
 
 export const test = base.extend<PageObjects>({
@@ -73,7 +75,7 @@ export const test = base.extend<PageObjects>({
     },
     approvalRulesPage: async ({ page }, use) => {
         await use(new ApprovalRulesPage(page));
-    },  
+    },
     beneficiariesPage: async ({ page }, use) => {
         await use(new BeneficiariesPage(page));
     },
@@ -112,15 +114,18 @@ export const test = base.extend<PageObjects>({
     cpResetPasswordPage: async ({ page }, use) => {
         const cpResetPasswordPage = new CPResetPasswordPage(page);
         await use(cpResetPasswordPage);
+    },
+    paymentsPage: async ({ page }, use) => {
+        await use(new paymentsPage(page));
     }
 });
 
 test.beforeEach(async ({ loginPage }, testInfo) => {
-    if (testInfo.file?.includes('SSO.spec.ts')) {
-        return;
-    }
+    await loginPage.navigate();
+    const needsLoginPage = testInfo.annotations.some(a => a.type === 'loginPage');
+    if (!needsLoginPage) return;
     await test.step('Navigate to Login Page', async () => {
-        await loginPage.navigateAndVerifyLoginPage();
+        await loginPage.verifyLoginPageIsDisplayed();
     });
 });
 

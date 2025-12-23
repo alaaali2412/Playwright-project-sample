@@ -1,5 +1,5 @@
 import { Locator, Page, expect, test } from "@playwright/test";
-import { t } from "../../translation";
+import { t } from "../../utils/translation";
 
 export class SidebarPage {
     readonly page: Page;
@@ -25,7 +25,7 @@ export class SidebarPage {
         this.transactionsLink = page.locator(`[data-v-c2119697] a text=${t('transactions.title', this.locale)}`);
         this.paymentsLink = page.locator('[data-v-c2119697] a[href="/payments"], [data-testid="nav-link-payments"]');
         this.beneficiariesLink = page.locator('[data-v-c2119697] a[href="/beneficiaries"], [data-testid="nav-link-beneficiaries"]');
-        this.settingsLink = page.locator('[data-v-c2119697] a[href="/settings"], [data-testid="nav-link-settings"]');
+        this.settingsLink = page.locator('[data-v-c2119697] a[href="/settings"], [data-testid="nav-link-settings"], a[href="/settings"]');
     }
 
     async switchPageLanguage() {

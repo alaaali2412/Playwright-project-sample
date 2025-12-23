@@ -14,5 +14,7 @@
   "beneficiary.message.beneficiaryAdded": "تم إضافة المستفيد بنجاح",
   "beneficiary.button.sendMoney": "إرسال أموال",
   "beneficiary.button.delete": "حذف المستفيد",
-  "beneficiary.message.beneficiaryDeleted": "تم حذف المستفيد بنجاح"
+  "beneficiary.message.beneficiaryDeleted": "تم حذف المستفيد بنجاح",
+  "payments.title": "المدفوعات",
+  "payments.successApprovalPayment": "تم تقديم الدفع للموافقة"
 }

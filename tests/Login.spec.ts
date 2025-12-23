@@ -1,7 +1,7 @@
 import { test } from '../src/pages/Cashflow/pageObjectManager';
 import userCredentials from '../src/testData/userCredentials';
 
-test.describe('Login Tests @LoginFeature', () => {
+test.describe('@loginPage Login Tests @LoginFeature', () => {
 
     test('EE-321 EE-365 EE-390 Valid Login Test @ValidLogin', async ({ loginPage, otpPage, sidebarPage, dashboardPage }) => {
         await test.step('Check Login Button is Disabled by default', async () => {

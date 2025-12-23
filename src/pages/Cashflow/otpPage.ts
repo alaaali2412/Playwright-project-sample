@@ -1,5 +1,5 @@
 import { Locator, Page, expect, test } from '@playwright/test';
-import { t } from '../../translation';
+import { t } from '../../utils/translation';
 
 
 export class OtpPage {

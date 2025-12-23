@@ -3,7 +3,7 @@ import userCredentials from '../src/testData/userCredentials';
 
 test.describe('Settings Tests @SettingsFeature', () => {
 
-    test('Unlock locked user @UnlockUser', async ({ loginPage, cpLoginPage, cpOtpPage, sidebarPage, dashboardPage, settingsPage, teamPage }) => {
+    test('@loginPage Unlock locked user @UnlockUser', async ({ loginPage, cpLoginPage, cpOtpPage, sidebarPage, dashboardPage, settingsPage, teamPage }) => {
 
         await test.step('Login via Pay button', async () => {
             await loginPage.clickLoginWithPayButton();
