@@ -6,27 +6,43 @@ export class BasePage {
     readonly mmsDropdownList: Locator;
     readonly page: Page;
     readonly mmsDropdownFirstSearchResult: Locator;
-    readonly refreshItemButton: Locator;
+    readonly mmsRefreshTableButton: Locator;
+    readonly mmsCloseButtonInToastMessage: Locator;
+    readonly successToastMessage: Locator;
 
     constructor(page: Page) {
         this.page = page;
+        //MMS COMMON LOCATORS
         this.mmsDropdownSearchInput = page.getByRole('textbox', { name: 'Type something to start' });
         this.mmsDropdownList = page.locator('.dropdown-content');
         this.mmsDropdownFirstSearchResult = page.locator('.dropdown-content a').first();
-        this.refreshItemButton = page.getByTestId('refreshItemsButton');
+        this.mmsRefreshTableButton = page.getByTestId('refreshItemsButton');
+        this.mmsCloseButtonInToastMessage = page.locator('path[fill="currentColor"][d^="M7 4a1"]')
+        this.successToastMessage = page.locator('.notificationBody.px-8');
     }
 
-    async selectValueFromDropdown(dropdownLocator: Locator, value: string) {
+    async mmsSelectValueFromDropdown(dropdownLocator: Locator, value: string) {
         await dropdownLocator.click();
         await this.mmsDropdownSearchInput.fill(value);
         await this.mmsDropdownList.waitFor({ state: 'visible' });
         await this.mmsDropdownFirstSearchResult.click();
     }
 
-    async waitForTableRefreshButtonToBeEnabledAfterLoading() {
-        await this.refreshItemButton.waitFor({ state: 'attached' });
-        await expect(this.refreshItemButton).toBeEnabled();
+    async mmsWaitForTableRefreshButtonToBeEnabledAfterLoading() {
+        await this.mmsRefreshTableButton.waitFor({ state: 'attached' });
+        await expect(this.mmsRefreshTableButton).toBeEnabled();
     }
+
+    async mmsClickOnCloseButtonInToastMessage() {
+        await expect(this.mmsCloseButtonInToastMessage).toBeVisible();
+        await this.mmsCloseButtonInToastMessage.click();
+    }
+
+    async mmsVerifySuccessToastMessageIsDisplayed(expectedMessage: string) {
+        await this.successToastMessage.waitFor({ state: 'visible' });
+        await expect(this.successToastMessage).toContainText(expectedMessage);
+        await this.mmsClickOnCloseButtonInToastMessage();
+    } 
 
 }
 

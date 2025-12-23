@@ -34,6 +34,11 @@ npx playwright install
 
 Ensure your `.env` file is located in the root directory. This file stores environment-specific values such as URLs.
 
+```bash
+npm install dotenv --save-dev
+```
+
+
 ---
 
 ## 📂 Project Structure

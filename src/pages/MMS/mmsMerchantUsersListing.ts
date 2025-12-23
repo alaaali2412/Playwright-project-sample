@@ -10,7 +10,6 @@ export class MMSMerchantUsersPage extends BasePage {
     readonly threeDotsEnableButton: Locator;
     readonly threeDotsResetPasswordButton: Locator;
     readonly yesConfirmationButton: Locator;
-    readonly successToastMessage: Locator;
     readonly merchantUsersTableRow: Locator;
 
 
@@ -23,7 +22,6 @@ export class MMSMerchantUsersPage extends BasePage {
         this.threeDotsEnableButton = page.getByRole('button', { name: 'Enable' });
         this.threeDotsResetPasswordButton = page.getByRole('button', { name: 'Reset Password' });
         this.yesConfirmationButton = page.getByTestId('alert-confirmation-yes');
-        this.successToastMessage = page.locator('#app');
         this.merchantUsersTableRow = page.getByTestId('listingTable').locator('tr');
 
     }
@@ -43,10 +41,11 @@ export class MMSMerchantUsersPage extends BasePage {
 
     async clickOnApplyButton() {
         await this.applyButton.click();
+        await this.page.waitForTimeout(1000);
     }
 
     async clickOnThreeDotsMenuButton(email: string) {
-        await this.waitForTableRefreshButtonToBeEnabledAfterLoading();
+        await this.mmsWaitForTableRefreshButtonToBeEnabledAfterLoading();
         await this.page.waitForTimeout(1000); 
         const rowLocator = this.merchantUsersTableRow.filter({ hasText: email });
         const actionCellLocator = rowLocator.locator('td:last-child');
@@ -72,11 +71,11 @@ export class MMSMerchantUsersPage extends BasePage {
     }
 
     async verifyOwnerIsEnabled() {
-        await expect(this.successToastMessage).toContainText('User enabled successfully.');
+        await this.mmsVerifySuccessToastMessageIsDisplayed('User enabled successfully.');
     }
 
     async verifyOwnerPasswordIsUpdated() {
-        await expect(this.successToastMessage).toContainText('User password reset successfully.');
+        await this.mmsVerifySuccessToastMessageIsDisplayed('User password reset successfully.');
     }
 
 }

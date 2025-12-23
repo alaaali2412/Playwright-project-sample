@@ -28,7 +28,7 @@ export class MMSMerchantListingPage extends BasePage {
     }
 
     async selectBusinessType(businessType: string) {
-        await this.selectValueFromDropdown(this.busineddTypeDropdown, businessType);
+        await this.mmsSelectValueFromDropdown(this.busineddTypeDropdown, businessType);
     }
 
     async setUNN(unn: string) {
@@ -39,7 +39,11 @@ export class MMSMerchantListingPage extends BasePage {
         await this.page.waitForTimeout(1000);
         await expect(this.saveButton).toBeEnabled();
         await this.saveButton.click();
-        await this.page.waitForTimeout(1000);
-        await this.savebuttonLoading.waitFor({ state: 'detached', timeout: 60000 });
+        await this.page.waitForTimeout(2000);
+        await this.savebuttonLoading.waitFor({ state: 'detached' });
+    }
+
+    async verifyMerchantIsAddedSuccessfully() {
+        await this.mmsVerifySuccessToastMessageIsDisplayed('Merchant added successfully.');
     }
 }

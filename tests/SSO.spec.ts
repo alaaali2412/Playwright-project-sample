@@ -184,7 +184,7 @@ test.describe('SSO login @SSOFeature', () => {
             await dashboardPage.navigateToSettingsPage();
         });
 
-        await test.step('Verify user had admin and owner badge', async () => {
+        await test.step('Verify created user has admin and owner badge', async () => {
             const teamPage = new TeamPage(newTab);
             await teamPage.verifyOwnerHasOwnerAndAdminBadge();
         });

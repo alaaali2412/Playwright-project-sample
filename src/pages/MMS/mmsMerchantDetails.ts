@@ -13,7 +13,11 @@ export class  MMSMerchantDetailsPage extends BasePage {
     readonly ownerMobileNumberInput: Locator;
     readonly ownerNationalIDInput: Locator;
     readonly ownerIsContactCheckbox: Locator;
-    readonly successToastMessage: Locator;
+    readonly contactNameInput: Locator;
+    readonly contactEmailInput: Locator;
+    readonly contactDialCodeDropdown: Locator;
+    readonly contactMobileNumberInput: Locator;
+    readonly contactNationalIDInput: Locator;
 
 
     constructor(page: Page) {
@@ -27,8 +31,11 @@ export class  MMSMerchantDetailsPage extends BasePage {
         this.ownerMobileNumberInput = page.getByTestId('decoratedModalBody').getByTestId('ownerMobileNumber');
         this.ownerNationalIDInput = page.getByTestId('decoratedModalBody').getByTestId('ownerNationalId');
         this.ownerIsContactCheckbox = page.getByTestId('decoratedModalBody').getByTestId('ownerIsTheContactPerson');
-        this.successToastMessage = page.locator('#app');
-        
+        this.contactNameInput = page.getByTestId('decoratedModalBody').getByTestId('contactUserFullName');
+        this.contactEmailInput = page.getByTestId('decoratedModalBody').getByTestId('contactUserEmailAddress');
+        this.contactDialCodeDropdown = page.getByTestId('decoratedModalBody').getByText('Dial Code');
+        this.contactMobileNumberInput = page.getByTestId('decoratedModalBody').getByTestId('contactUserMobileNumber');
+        this.contactNationalIDInput = page.getByTestId('decoratedModalBody').getByTestId('contactUserNationalId');
     }
 
     async verifyBusinessNameIsDisplayed(businessName) {
@@ -68,9 +75,25 @@ export class  MMSMerchantDetailsPage extends BasePage {
         await this.ownerIsContactCheckbox.click();
     }
 
+    async setContactName(contactName: string) {
+        await this.contactNameInput.fill(contactName);
+    }
+
+    async setContactEmail(contactEmail: string) {
+        await this.contactEmailInput.fill(contactEmail);
+    }
+
+    async setContactMobileNumber(contactMobileNumber: string) {
+        await this.mmsSelectValueFromDropdown(this.contactDialCodeDropdown, 'sa');
+        await this.contactMobileNumberInput.fill(contactMobileNumber);
+    }
+
+    async setContactNationalID(contactNationalID: string) {
+        await this.contactNationalIDInput.fill(contactNationalID);
+    }
+
     async verifyMerchantInformationIsUpdatedSuccessfully() {
-        await this.successToastMessage.waitFor({ state: 'visible' });
-        await expect(this.successToastMessage).toContainText('Merchant updated successfully.');
+       await this.mmsVerifySuccessToastMessageIsDisplayed('Merchant updated successfully.');
     }
 
 

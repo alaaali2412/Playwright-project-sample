@@ -1,16 +1,20 @@
 import { Locator, Page, expect } from "@playwright/test";
+import { t } from "../../../translation";
 
 export class TeamPage {
     readonly page: Page;
+    private locale: string;
     readonly unlockUserButton: Locator;
     readonly confirmUnlockButton: Locator;
     readonly rolesBadge: Locator; 
+    readonly addNewMemberButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
         this.unlockUserButton = page.getByTestId('team-button-unlock');
         this.confirmUnlockButton = page.locator('(//button[@data-testid="fdx-button"])[2]');
         this.rolesBadge = page.getByTestId('team-cell-roles');
+
     }
 
     async unlockUser(email) {
