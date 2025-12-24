@@ -1,5 +1,6 @@
 import { Locator, Page, expect } from '@playwright/test';
 import { BasePage } from '../../utils/Web/BasePage';
+import payData from '../../testData/payData';
 
 export class MMSMerchantUsersPage extends BasePage {
 
@@ -71,11 +72,11 @@ export class MMSMerchantUsersPage extends BasePage {
     }
 
     async verifyOwnerIsEnabled() {
-        await this.mmsVerifySuccessToastMessageIsDisplayed('User enabled successfully.');
+        await this.mmsVerifySuccessToastMessageIsDisplayed(payData.mmsMerchantUserEnabledToastMessage);
     }
 
     async verifyOwnerPasswordIsUpdated() {
-        await this.mmsVerifySuccessToastMessageIsDisplayed('User password reset successfully.');
+        await this.mmsVerifySuccessToastMessageIsDisplayed(payData.mmsMerchantUserResetPasswordToastMessage);
     }
 
 }

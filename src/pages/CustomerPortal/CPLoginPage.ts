@@ -1,4 +1,5 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test';
+import payData from '../../testData/payData';
 
 export class CPLoginPage {
   readonly page: Page;
@@ -14,7 +15,7 @@ export class CPLoginPage {
     if (!this.baseUrl) {
       throw new Error('PAY_CP_BASE_URL environment variable is not set');
     }
-    this.loginHeader = page.getByText('Log in to your Foodics Pay account')
+    this.loginHeader = page.getByText(payData.cpLoginPageHeader);
     this.emailInput = page.locator('input#email');
     this.passwordInput = page.locator('input[type="password"]');
     this.loginButton = page.locator('div[data-testid="formBoxBody"] button.btn-primary');
@@ -22,6 +23,7 @@ export class CPLoginPage {
 
   async verifyCPLoginPageIsDisplayed() {
     await this.loginHeader.waitFor({ state: 'visible' });
+    await expect(this.loginHeader).toBeVisible();
   }
 
   async setEmail(email: string) {
