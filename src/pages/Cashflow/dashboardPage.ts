@@ -9,7 +9,7 @@ export class DashboardPage {
     constructor(page: Page) {
         this.page = page;
         this.locale = test.info().project.use.locale || 'en';
-        this.dashboardTextTitle = page.getByTestId('dashboard-heading-greeting');
+        this.dashboardTextTitle = page.getByTestId('dashboard-header-greeting');
     }
 
     async verifyDashboardPageIsDisplayed() {
