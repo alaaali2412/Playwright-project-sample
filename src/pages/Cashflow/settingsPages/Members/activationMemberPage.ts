@@ -14,9 +14,7 @@ export class ActivationMemberPage {
         await this.page.waitForLoadState('networkidle');
     }
 
-    async verifyInvitedEmailIsDisplayedInHeader(email :string) {
+    async verifyInvitedEmailIsDisplayedInHeader(email: string) {
         await expect(this.invitedEmailInHeader).toContainText(email)
     }
-
-
 }

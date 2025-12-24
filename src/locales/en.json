@@ -1,24 +1,41 @@
 {
-  "dashboard.title": "Dashboard",
-  "transactions.title": "Transactions",
-  "settings.title": "Settings",
-  "otp.invalidOtp": "Incorrect",
-  "otp.lockedAccount": "Your account has been locked",
-  "dashboard.welcomeMessage": "Good",
-  "forgotPassword.title": "Forgot Password",
-  "settings.approvalRules.title": "Approval Rules",
-  "settings.approvalRules.amountErrorMessage": "Threshold must be a positive integer",
-  "settings.approvalRules.ruleAddedMessage": "Rule added successfully",
-  "beneficiary.error.invalidName": "Beneficiary Name must contain only Arabic or English letters or spaces or numbers",
-  "beneficiary.error.invalidIban": "Please enter a valid saudi IBAN",
-  "beneficiary.message.validIban": "Verified details for beneficiary",
-  "beneficiary.message.beneficiaryAdded": "Beneficiary added successfully",
-  "beneficiary.button.sendMoney": "Send Money",
-  "beneficiary.button.delete": "Delete Beneficiary",
-  "beneficiary.message.beneficiaryDeleted": "Beneficiary deleted successfully",
-  "roles.rolesButton": "Roles",
-  "members.addNewMmber.sendInviteButton": "Send Invite",
-  "members.addNewMember.successMessage": "has been invited",
-  "members.membersButton": "members"
-
+  "sidebar": {
+    "dashboardTitle": "Dashboard",
+    "transactionsTitle": "Transactions",
+    "settingsTitle": "Settings"
+  },
+  "otp": {
+    "invalidOtpError": "Incorrect"
+  },
+  "dashboard": {
+    "welcomeMessage": "Good"
+  },
+  "login": {
+    "forgotPassword.title": "Forgot Password",
+    "lockedAccountError": "Your account has been locked"
+  },
+  "settings": {
+    "members": {
+      "membersButton": "Members",
+      "addNewMemberSendInviteButton": "Send Invite",
+      "addNewMemberAddedToastMessage": "has been invited"
+    },
+    "approvalRules": {
+      "approvalRulesTitle": "Approval Rules",
+      "approvalRulesAmountErrorMessage": "Threshold must be a positive integer",
+      "approvalRulesAddedMessage": "Rule added successfully"
+    },
+    "roles": {
+      "rolesButton": "Roles"
+    }
+  },
+  "beneficiary": {
+    "invalidNameError": "Beneficiary Name must contain only Arabic or English letters or spaces or numbers",
+    "invalidIbanError": "Please enter a valid Saudi IBAN",
+    "validIbanMessage": "Verified details for beneficiary",
+    "beneficiaryAddedToastMessage": "Beneficiary added successfully",
+    "sendMoneyButton": "Send Money",
+    "deleteBeneficiaryButton": "Delete Beneficiary",
+    "beneficiaryDeletedToastMessage": "Beneficiary deleted successfully"
+  }
 }

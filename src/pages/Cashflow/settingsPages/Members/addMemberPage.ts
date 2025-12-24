@@ -19,7 +19,7 @@ export class AddMemberPage {
         this.emailInputField = page.getByRole('textbox', { name: 'name@business.com' })
         this.nameInputField = page.locator('input[name="name"]')
         this.firstRoleCheckbox = page.locator('.text-primary-300').first();
-        this.sendInviteButton = page.getByRole('button', { name: t('members.addNewMmber.sendInviteButton', this.locale),});
+        this.sendInviteButton = page.getByRole('button', { name: t('settings.members.addNewMemberSendInviteButton', this.locale)});
         this.sendInviteButtonIconLoader = page.getByTestId('icon-loader');  
         this.successToastMessage = page.getByTestId('toast-item').locator('p');
     }
@@ -48,6 +48,6 @@ export class AddMemberPage {
 
     async verifyMemberInvitedSuccessfullyToastMessageIsDisplayed() {
         await expect(this.successToastMessage).toBeVisible();
-        await expect(this.successToastMessage).toContainText(t('members.addNewMember.successMessage', this.locale));
+        await expect(this.successToastMessage).toContainText(t('settings.members.addNewMemberAddedToastMessage', this.locale));
     }
 }

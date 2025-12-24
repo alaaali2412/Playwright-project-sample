@@ -1,6 +1,7 @@
 import { test } from '../src/pages/Cashflow/pageObjectManager';
-import userCredenials from '../src/testData/userCredentials'
-import payData from '../src/testData/payData'
+import userCredenials from '../src/testData/Cashflow/userCredentials'
+import mmsCredentials from '../src/testData/Pay/MMS/mmsCredentials';
+import cpCredentials from '../src/testData/Pay/CP/cpCredentials';
 import { RandomDataGenerator } from '../src/utils/RandomDataGenerator'
 import { CPResetPasswordPage } from '../src/pages/CustomerPortal/CPResetPasswordPage';
 import { ApiLogin } from '../src/API/apiLogin'
@@ -45,8 +46,8 @@ test.describe('SSO login @SSOFeature', () => {
             });
 
             await test.step('Login to MMS with valid credentials', async () => {
-                await mmsLoginPage.setEmail(payData.mmsLoginEmail);
-                await mmsLoginPage.setPassword(payData.mmsLoginPassword);
+                await mmsLoginPage.setEmail(mmsCredentials.loginEmail);
+                await mmsLoginPage.setPassword(mmsCredentials.loginPassword);
                 await mmsLoginPage.clickOnLoginButton();
             });
 
@@ -55,7 +56,7 @@ test.describe('SSO login @SSOFeature', () => {
             });
 
             await test.step('Enter MMS OTP code', async () => {
-                await mmsOtpPage.enterOtpCode(userCredenials.ValidOTP);
+                await mmsOtpPage.enterOtpCode(mmsCredentials.loginOtp);
             });
 
             await test.step('Click on Add new Merchant Button', async () => {
@@ -89,11 +90,11 @@ test.describe('SSO login @SSOFeature', () => {
                 await mmsMerchantDetailsPage.setOwnerFullName(RandomDataGenerator.generateRandomFirstName() + ' Cashflow Owner');
                 await mmsMerchantDetailsPage.setOwnerEmailAddress(ownerEmail);
                 await mmsMerchantDetailsPage.setOwnerMobileNumber('50' + RandomDataGenerator.generateRandomNumber(7));
-                await mmsMerchantDetailsPage.setOwnerNationalID(payData.mmsOwnerNationalID);
+                await mmsMerchantDetailsPage.setOwnerNationalID(mmsCredentials.ownerNationalID);
                 await mmsMerchantDetailsPage.setContactName(RandomDataGenerator.generateRandomFirstName() + ' Cashflow Contact');
                 await mmsMerchantDetailsPage.setContactEmail(contactEmail);
                 await mmsMerchantDetailsPage.setContactMobileNumber('50' + RandomDataGenerator.generateRandomNumber(7));
-                await mmsMerchantDetailsPage.setContactNationalID(payData.mmsContactNationalID);
+                await mmsMerchantDetailsPage.setContactNationalID(mmsCredentials.contactNationalID);
                 await mmsMerchantListingPage.clickOnSaveButton();
                 await mmsMerchantDetailsPage.verifyMerchantInformationIsUpdatedSuccessfully();
             });
@@ -156,9 +157,9 @@ test.describe('SSO login @SSOFeature', () => {
                 await tempMailDropMailboxPage.clickOnEmailBodyButton();
                 newTab = await newPagePromise;
                 const resetPasswordPage = new CPResetPasswordPage(newTab);
-                await resetPasswordPage.setEmail(ownerEmail)
-                await resetPasswordPage.setNewPassword(payData.cpNewPassword);
-                await resetPasswordPage.setConfirmNewPassword(payData.cpNewPassword);
+                await resetPasswordPage.setEmail(ownerEmail);
+                await resetPasswordPage.setNewPassword(cpCredentials.newPassword);
+                await resetPasswordPage.setConfirmNewPassword(cpCredentials.newPassword);
                 await resetPasswordPage.clickOnSubmitButton();
                 await resetPasswordPage.verifyResetPasswordPageIsDisplayed();
                 newTab.close();
@@ -178,9 +179,9 @@ test.describe('SSO login @SSOFeature', () => {
                 await tempMailDropMailboxPage.clickOnEmailBodyButton();
                 newTab = await newPagePromise;
                 const resetPasswordPage = new CPResetPasswordPage(newTab);
-                await resetPasswordPage.setEmail(contactEmail)
-                await resetPasswordPage.setNewPassword(payData.cpNewPassword);
-                await resetPasswordPage.setConfirmNewPassword(payData.cpNewPassword);
+                await resetPasswordPage.setEmail(contactEmail);
+                await resetPasswordPage.setNewPassword(cpCredentials.newPassword);
+                await resetPasswordPage.setConfirmNewPassword(cpCredentials.newPassword);
                 await resetPasswordPage.clickOnSubmitButton();
                 await resetPasswordPage.verifyResetPasswordPageIsDisplayed();
                 newTab.close();
@@ -199,12 +200,12 @@ test.describe('SSO login @SSOFeature', () => {
             });
 
             await test.step('Add Customer Portal credentials', async () => {
-                await cpLoginPage.login(ownerEmail, payData.cpNewPassword);
+                await cpLoginPage.login(ownerEmail, cpCredentials.newPassword);
             });
 
             await test.step('Add Customer Portal OTP', async () => {
                 await cpOtpPage.verifyOtpTextTitleIsDisplayed();
-                await cpOtpPage.setOtp(userCredenials.ValidOTP);
+                await cpOtpPage.setOtp(cpCredentials.loginOtp);
             });
 
             await test.step('Add Customer Portal mobile number', async () => {
@@ -215,7 +216,7 @@ test.describe('SSO login @SSOFeature', () => {
 
             await test.step('Add Customer Portal OTP', async () => {
                 await cpOtpPage.verifyOtpTextTitleIsDisplayed();
-                await cpOtpPage.setOtp(userCredenials.ValidOTP);
+                await cpOtpPage.setOtp(cpCredentials.loginOtp);
             });
 
             await test.step('Authorize SSO login request', async () => {
@@ -289,13 +290,13 @@ test.describe('SSO login @SSOFeature', () => {
 
             await test.step('Add Customer Portal credentials', async () => {
                 const cpLoginPage = new CPLoginPage(newTab);
-                await cpLoginPage.login(contactEmail, payData.cpNewPassword);
+                await cpLoginPage.login(contactEmail, cpCredentials.newPassword);
             });
 
             await test.step('Add Customer Portal OTP', async () => {
                 const cpOtpPage = new CPOtpPage(newTab);
                 await cpOtpPage.verifyOtpTextTitleIsDisplayed();
-                await cpOtpPage.setOtp(userCredenials.ValidOTP);
+                await cpOtpPage.setOtp(cpCredentials.loginOtp);
             });
 
             await test.step('Add Customer Portal mobile number', async () => {
@@ -308,7 +309,7 @@ test.describe('SSO login @SSOFeature', () => {
             await test.step('Add Customer Portal OTP', async () => {
                 const cpOtpPage = new CPOtpPage(newTab);
                 await cpOtpPage.verifyOtpTextTitleIsDisplayed();
-                await cpOtpPage.setOtp(userCredenials.ValidOTP);
+                await cpOtpPage.setOtp(cpCredentials.loginOtp);
             });
 
             await test.step('Authorize SSO login request', async () => {
@@ -337,8 +338,8 @@ test.describe('SSO login @SSOFeature', () => {
         });
 
         await test.step('Login to MMS with valid credentials', async () => {
-            await mmsLoginPage.setEmail(payData.mmsLoginEmail);
-            await mmsLoginPage.setPassword(payData.mmsLoginPassword);
+            await mmsLoginPage.setEmail(mmsCredentials.loginEmail);
+            await mmsLoginPage.setPassword(mmsCredentials.loginPassword);
             await mmsLoginPage.clickOnLoginButton();
         });
 
@@ -347,7 +348,7 @@ test.describe('SSO login @SSOFeature', () => {
         });
 
         await test.step('Enter MMS OTP code', async () => {
-            await mmsOtpPage.enterOtpCode(userCredenials.ValidOTP);
+            await mmsOtpPage.enterOtpCode(mmsCredentials.loginOtp);
         });
 
         await test.step('Click on Add new Merchant Button', async () => {
@@ -373,7 +374,7 @@ test.describe('SSO login @SSOFeature', () => {
             await mmsMerchantDetailsPage.setOwnerFullName('Cashflow Owner ' + RandomDataGenerator.generateRandomFirstName());
             await mmsMerchantDetailsPage.setOwnerEmailAddress(ownerEmail);
             await mmsMerchantDetailsPage.setOwnerMobileNumber('50' + RandomDataGenerator.generateRandomNumber(7));
-            await mmsMerchantDetailsPage.setOwnerNationalID(payData.mmsOwnerNationalID);
+            await mmsMerchantDetailsPage.setOwnerNationalID(mmsCredentials.ownerNationalID);
             await mmsMerchantDetailsPage.clickOnOwnerIsContactPerson();
             await mmsMerchantListingPage.clickOnSaveButton();
         });
@@ -417,8 +418,8 @@ test.describe('SSO login @SSOFeature', () => {
             newTab = await newPagePromise;
             const resetPasswordPage = new CPResetPasswordPage(newTab);
             await resetPasswordPage.setEmail(ownerEmail)
-            await resetPasswordPage.setNewPassword(payData.cpNewPassword);
-            await resetPasswordPage.setConfirmNewPassword(payData.cpNewPassword);
+            await resetPasswordPage.setNewPassword(cpCredentials.newPassword);
+            await resetPasswordPage.setConfirmNewPassword(cpCredentials.newPassword);
             await resetPasswordPage.clickOnSubmitButton();
             await resetPasswordPage.verifyResetPasswordPageIsDisplayed();
         });
@@ -431,13 +432,13 @@ test.describe('SSO login @SSOFeature', () => {
 
         await test.step('Add Customer Portal credentials', async () => {
             const cpLoginPage = new CPLoginPage(newTab);
-            await cpLoginPage.login(ownerEmail, payData.cpNewPassword);
+            await cpLoginPage.login(ownerEmail, cpCredentials.newPassword);
         });
 
         await test.step('Add Customer Portal OTP', async () => {
             const cpOtpPage = new CPOtpPage(newTab);
             await cpOtpPage.verifyOtpTextTitleIsDisplayed();
-            await cpOtpPage.setOtp(userCredenials.ValidOTP);
+            await cpOtpPage.setOtp(cpCredentials.loginOtp);
         });
 
         await test.step('Add Customer Portal mobile number', async () => {
@@ -450,7 +451,7 @@ test.describe('SSO login @SSOFeature', () => {
         await test.step('Add Customer Portal OTP', async () => {
             const cpOtpPage = new CPOtpPage(newTab);
             await cpOtpPage.verifyOtpTextTitleIsDisplayed();
-            await cpOtpPage.setOtp(userCredenials.ValidOTP);
+            await cpOtpPage.setOtp(cpCredentials.loginOtp);
         });
 
         await test.step('Authorize SSO login request', async () => {

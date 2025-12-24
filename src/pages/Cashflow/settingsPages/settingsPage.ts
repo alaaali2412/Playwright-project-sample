@@ -15,8 +15,8 @@ export class SettingsPage {
         this.approvalRulesButton = page.getByTestId('settings-link-approval-rules');
         this.confirmUnlockButton = page.locator('(//button[@data-testid="fdx-button"])[2]');
         this.approvalRulesButton = page.getByTestId('settings-link-approval-rules');
-        this.rolesButton = page.locator('a', { hasText: t('roles.rolesButton', this.locale),});
-        this.membersButton = page.locator('a', { hasText: t('members.membersButton', this.locale),});
+        this.rolesButton = page.locator('a', { hasText: t('settings.roles.rolesButton', this.locale),});
+        this.membersButton = page.locator('a', { hasText: t('settings.members.membersButton', this.locale),});
     }
 
     async verifySettingsPageIsDisplayed() {

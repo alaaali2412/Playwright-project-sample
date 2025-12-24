@@ -20,7 +20,7 @@ export class ForgotPasswordPage {
 
     async verifyForgotPasswordPageIsDisplayed() {
         await expect(this.pageTitle).toBeVisible();
-        await expect(this.pageTitle).toContainText(t('forgotPassword.title', this.locale));
+        await expect(this.pageTitle).toContainText(t('login.forgotPassword.title', this.locale));
     }
 
     async setEmail(email: string) {

@@ -22,8 +22,8 @@ export class SidebarPage {
         this.languageOption = page.locator('li button[data-testid="fdx-button"]');
         this.englishLanguageOption = page.getByTestId('nav-button-language-en');
         this.arabicLanguageOption = page.getByTestId('nav-button-language-ar');
-        this.dashboardLink = page.locator(`[data-v-c2119697] a text=${t('dashboard.title', this.locale)}`);
-        this.transactionsLink = page.locator(`[data-v-c2119697] a text=${t('transactions.title', this.locale)}`);
+        this.dashboardLink = page.locator(`[data-v-c2119697] a text=${t('sidebar.dashboardTitle', this.locale)}`);
+        this.transactionsLink = page.locator(`[data-v-c2119697] a text=${t('sidebar.transactionsTitle', this.locale)}`);
         this.paymentsLink = page.locator('[data-v-c2119697] a[href="/payments"], [data-testid="nav-link-payments"]');
         this.beneficiariesLink = page.locator('[data-v-c2119697] a[href="/beneficiaries"], [data-testid="nav-link-beneficiaries"]');
         this.settingsLink = page.locator('[data-v-c2119697] a[href="/settings"], [data-testid="nav-link-settings"], a[href="/settings"]');

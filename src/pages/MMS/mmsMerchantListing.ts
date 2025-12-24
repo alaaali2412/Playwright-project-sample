@@ -1,6 +1,6 @@
 import { expect, Locator, Page } from '@playwright/test';
 import { BasePage } from '../../utils/Web/BasePage';
-import payData from '../../testData/payData';
+import mmsValidations from '../../testData/Pay/MMS/mmsValidations'
 
 export class MMSMerchantListingPage extends BasePage {
     readonly addMerchantButton: Locator;
@@ -45,6 +45,6 @@ export class MMSMerchantListingPage extends BasePage {
     }
 
     async verifyMerchantIsAddedSuccessfully() {
-        await this.mmsVerifySuccessToastMessageIsDisplayed(payData.mmsMerchantAddedToastMessage);
+        await this.mmsVerifySuccessToastMessageIsDisplayed(mmsValidations.merchantAddedToastMessage);
     }
 }
