@@ -1,4 +1,5 @@
 import { Locator, Page, expect, test } from '@playwright/test';
+import { baseUrl } from '../../setup/setupTest';
 
 export class LoginPage {
     readonly page: Page;
@@ -22,7 +23,7 @@ export class LoginPage {
     }
 
     async navigate(){
-        await this.page.goto('/');
+        await this.page.goto(baseUrl || '/');
         await this.page.waitForLoadState('networkidle');
     }
 

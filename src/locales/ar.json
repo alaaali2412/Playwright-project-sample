@@ -1,20 +1,42 @@
 {
-  "dashboard.title": "لوحة التحكم",
-  "transactions.title": "المعاملات",
-  "otp.invalidOtp": "غير صحيح",
-  "otp.lockedAccount": "تم قفل حسابك",
-  "dashboard.welcomeMessage": "الخير",
-  "forgotPassword.title": "هل نسيت كلمة المرور",
-  "settings.approvalRules.title": "قواعد الموافقة",
-  "settings.approvalRules.amountErrorMessage": "يجب أن يكون الحد الأدنى رقماً صحيحاً موجباً",
-  "settings.approvalRules.ruleAddedMessage": "تم إضافة القاعدة بنجاح",
-  "beneficiary.error.invalidName": "اسم المستفيد يجب أن يحتوي فقط على أحرف عربية أو إنجليزية أو مسافات أو أرقام",
-  "beneficiary.error.invalidIban": "يجب أن يكون رقم",
-  "beneficiary.message.validIban": "بيانات المستفيد التي تم التحقق منها",
-  "beneficiary.message.beneficiaryAdded": "تم إضافة المستفيد بنجاح",
-  "beneficiary.button.sendMoney": "إرسال أموال",
-  "beneficiary.button.delete": "حذف المستفيد",
-  "beneficiary.message.beneficiaryDeleted": "تم حذف المستفيد بنجاح",
-  "payments.title": "المدفوعات",
-  "payments.successApprovalPayment": "تم تقديم الدفع للموافقة"
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "welcomeMessage": "الخير"
+  },
+  "transactions": {
+    "title": "المعاملات"
+  },
+  "otp": {
+    "invalidOtp": "غير صحيح",
+    "lockedAccount": "تم قفل حسابك"
+  },
+  "forgotPassword": {
+    "title": "هل نسيت كلمة المرور"
+  },
+  "settings": {
+    "approvalRules": {
+      "title": "قواعد الموافقة",
+      "amountErrorMessage": "يجب أن يكون الحد الأدنى رقماً صحيحاً موجباً",
+      "ruleAddedMessage": "تم إضافة القاعدة بنجاح"
+    }
+  },
+  "beneficiary": {
+    "error": {
+      "invalidName": "اسم المستفيد يجب أن يحتوي فقط على أحرف عربية أو إنجليزية أو مسافات أو أرقام",
+      "invalidIban": "يجب أن يكون رقم"
+    },
+    "message": {
+      "validIban": "بيانات المستفيد التي تم التحقق منها",
+      "beneficiaryAdded": "تم إضافة المستفيد بنجاح",
+      "beneficiaryDeleted": "تم حذف المستفيد بنجاح"
+    },
+    "button": {
+      "sendMoney": "إرسال أموال",
+      "delete": "حذف المستفيد"
+    }
+  },  
+  "payments": {
+    "title": "المدفوعات",
+    "successApprovalPayment": "تم تقديم الدفع للموافقة"
+  }
 }

@@ -4,7 +4,6 @@ import Testdata from "../../../testData/userCredentials";
 
 export class BeneficiariesPage {
     readonly page: Page;
-    private locale: string;
     readonly addBeneficiary: Locator;
     readonly benficiaryNameInput: Locator;
     readonly benficiaryIbanInput: Locator;
@@ -22,14 +21,13 @@ export class BeneficiariesPage {
 
     constructor(page: Page) {
         this.page = page;
-        this.locale = test.info().project.use.locale || 'en';
         this.addBeneficiary = page.getByTestId('beneficiaries-button-add');
         this.benficiaryNameInput = page.locator('input[name="name"]');
         this.benficiaryIbanInput = page.locator('input[name="beneficiaryIBAN"]');
         this.saveButton = page.getByTestId('beneficiaries-button-save');
-        this.wrongNameErrorMessage = page.locator(`text=${t('beneficiary.error.invalidName', this.locale)}`);
-        this.wrongIbanErrorMessage = page.locator(`text=${t('beneficiary.error.invalidIban', this.locale)}`);
-        this.successIbanValidationMessage = page.locator(`text=${t('beneficiary.message.validIban', this.locale)}`);
+        this.wrongNameErrorMessage = page.locator(`text=${t('beneficiary.error.invalidName')}`);
+        this.wrongIbanErrorMessage = page.locator(`text=${t('beneficiary.error.invalidIban')}`);
+        this.successIbanValidationMessage = page.locator(`text=${t('beneficiary.message.validIban')}`);
         this.viewedBeneficiary = page.getByTestId('beneficiaries-item-name').filter({ hasText: Testdata.BeneficiaryHasPendingPayment }).first();
         this.deletedBeneficiary = page.getByTestId('beneficiaries-item-name').filter({ hasNotText: Testdata.BeneficiaryHasPendingPayment }).first();
         this.successMessage = page.locator('p.the-toaster__title');
@@ -78,7 +76,7 @@ export class BeneficiariesPage {
     }
 
     async verifyBeneficiaryAddedSuccessfully() {
-        await expect(this.successMessage).toContainText(t('beneficiary.message.beneficiaryAdded', this.locale));
+        await expect(this.successMessage).toContainText(t('beneficiary.message.beneficiaryAdded'));
     }
 
     async openBeneficiaryDetails(beneficiary: Locator) {
@@ -100,15 +98,20 @@ export class BeneficiariesPage {
         await this.page.waitForTimeout(5000);
     }
 
-    async assertSearchResult(searchInput: string, searchType: string) {
-        if (searchType === 'iban')
-            await expect(await this.BeneficiaryIban.filter({ hasText: searchInput }).count()).toEqual(1);
-        else if (searchType === 'name')
-            await expect(await this.BeneficiaryName.filter({ hasText: searchInput }).count()).toBeGreaterThan(0);
-        else if (searchType === 'bankName')
-            await expect(await this.BeneficiaryIban.filter({ hasText: searchInput }).count()).toBeGreaterThan(0);
-        else if (searchType === 'accountTitle')
-            await expect(await this.BeneficiaryAccountTitle.filter({ hasText: searchInput }).count()).toBeGreaterThan(0);
+    async assertSearchResult(searchInput: string, searchType: 'iban' | 'name' | 'bankName' | 'accountTitle') {
+        const locatorMap = {
+            iban: this.BeneficiaryIban.filter({ hasText: searchInput }),
+            bankName: this.BeneficiaryIban.filter({ hasText: searchInput }),
+            name: this.BeneficiaryName.filter({ hasText: searchInput }),
+            accountTitle: this.BeneficiaryAccountTitle.filter({ hasText: searchInput }),
+        };
+        const locator = locatorMap[searchType];
+        if (searchType === 'iban') {
+            await expect(locator).toHaveCount(1);
+        } else {
+            const count = await locator.count();
+            await expect(count).toBeGreaterThan(0);
+        }
     }
 
 }

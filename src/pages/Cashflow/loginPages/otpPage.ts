@@ -1,5 +1,5 @@
 import { Locator, Page, expect, test } from '@playwright/test';
-import { t } from '../../utils/translation';
+import { t } from '../../../utils/translation';
 
 
 export class OtpPage {
@@ -39,12 +39,12 @@ export class OtpPage {
 
     async checkInvalidOtpError() {
         await expect(this.errorMessage).toBeVisible();
-        await expect(this.errorMessage).toContainText(t('otp.invalidOtp', this.locale));
+        await expect(this.errorMessage).toContainText(t('otp.invalidOtp'));
     }
 
     async checkLockedAccountError() {
         await expect(this.errorMessage).toBeVisible();
-        await expect(this.errorMessage).toContainText(t('otp.lockedAccount', this.locale));
+        await expect(this.errorMessage).toContainText(t('otp.lockedAccount'));
     }
 
     async clickOnUpdatePhoneNumberLink() {

@@ -24,7 +24,7 @@ export class RandomDataGenerator {
     }
 
     static generateRandomValidAmount(): string {
-        return faker.number.float({min: 0.1, max: 75000}).toString();
+        return faker.number.int({min: 1, max: 75000}).toString();
     }
 
 }

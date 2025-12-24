@@ -1,20 +1,42 @@
 {
-  "dashboard.title": "Dashboard",
-  "transactions.title": "Transactions",
-  "otp.invalidOtp": "Incorrect",
-  "otp.lockedAccount": "Your account has been locked",
-  "dashboard.welcomeMessage": "Good",
-  "forgotPassword.title": "Forgot Password",
-  "settings.approvalRules.title": "Approval Rules",
-  "settings.approvalRules.amountErrorMessage": "Threshold must be a positive integer",
-  "settings.approvalRules.ruleAddedMessage": "Rule added successfully",
-  "beneficiary.error.invalidName": "Beneficiary Name must contain only Arabic or English letters or spaces or numbers",
-  "beneficiary.error.invalidIban": "Please enter a valid saudi IBAN",
-  "beneficiary.message.validIban": "Verified details for beneficiary",
-  "beneficiary.message.beneficiaryAdded": "Beneficiary added successfully",
-  "beneficiary.button.sendMoney": "Send Money",
-  "beneficiary.button.delete": "Delete Beneficiary",
-  "beneficiary.message.beneficiaryDeleted": "Beneficiary deleted successfully",
-  "payments.title": "Payments",
-  "payments.successApprovalPayment": "Payment has been submitted for approval"
+  "dashboard":{
+    "title": "Dashboard",
+    "welcomeMessage": "Good"
+  },
+  "transactions":{
+    "title": "Transactions"
+  },
+  "otp":{
+    "invalidOtp": "Incorrect",
+    "lockedAccount": "Your account has been locked"
+  },
+  "forgotPassword": {
+    "title": "Forgot Password"
+  },
+  "settings": {
+    "approvalRules": {
+      "title": "Approval Rules",
+      "amountErrorMessage": "Threshold must be a positive integer",
+      "ruleAddedMessage": "Rule added successfully"
+    }
+  },
+  "beneficiary": {
+    "error": {
+      "invalidName": "Beneficiary Name must contain only Arabic or English letters or spaces or numbers"
+      ,"invalidIban": "Please enter a valid saudi IBAN"
+    },
+    "message": {
+      "validIban": "Verified details for beneficiary",
+      "beneficiaryAdded": "Beneficiary added successfully",
+      "beneficiaryDeleted": "Beneficiary deleted successfully"
+    },
+    "button": {
+      "sendMoney": "Send Money",
+      "delete": "Delete Beneficiary"
+    }
+  },
+  "payments": {
+    "title": "Payments",
+    "successApprovalPayment": "Payment has been submitted for approval"
+  }
 }

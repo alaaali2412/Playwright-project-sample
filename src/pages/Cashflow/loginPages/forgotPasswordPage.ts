@@ -1,5 +1,5 @@
 import { Locator, Page, expect,test } from "@playwright/test";
-import { t } from '../../utils/translation';
+import { t } from '../../../utils/translation';
 
 export class ForgotPasswordPage {
     readonly page: Page;
@@ -20,7 +20,7 @@ export class ForgotPasswordPage {
 
     async verifyForgotPasswordPageIsDisplayed() {
         await expect(this.pageTitle).toBeVisible();
-        await expect(this.pageTitle).toContainText(t('forgotPassword.title', this.locale));
+        await expect(this.pageTitle).toContainText(t('forgotPassword.title'));
     }
 
     async setEmail(email: string) {

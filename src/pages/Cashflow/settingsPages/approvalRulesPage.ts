@@ -31,7 +31,7 @@ export class ApprovalRulesPage {
     }
 
     async verifyApprovalRulesPageIsDisplayed() {
-        await expect(this.approvalRulesPageTitle).toHaveText(t('settings.approvalRules.title', this.locale), { timeout: 15000 });
+        await expect(this.approvalRulesPageTitle).toHaveText(t('settings.approvalRules.title'), { timeout: 15000 });
         await this.page.waitForLoadState('networkidle');
     }
 
@@ -52,7 +52,7 @@ export class ApprovalRulesPage {
     }
 
     async verifyAmountErrorMessage() {
-        await expect(this.amountErrorMessage).toContainText(t('settings.approvalRules.amountErrorMessage', this.locale), { timeout: 15000 });
+        await expect(this.amountErrorMessage).toContainText(t('settings.approvalRules.amountErrorMessage'), { timeout: 15000 });
     }
 
     async selectApproverForRule(){
@@ -64,30 +64,25 @@ export class ApprovalRulesPage {
     }
 
     async verifyApprovalRuleSavedSuccessfully() {
-        await expect(this.successMessage).toContainText(t('settings.approvalRules.ruleAddedMessage', this.locale));
+        await expect(this.successMessage).toContainText(t('settings.approvalRules.ruleAddedMessage'));
     }
 
     async takeFirstApprovalRuleAmount(){
-        const firstApprovalRuleAmountText = await this.approvalRuleAmount.first().innerText();
-        const firstApprovalRuleAmount = Number(firstApprovalRuleAmountText.replace(/[^0-9.-]/g, ''));
-        return firstApprovalRuleAmount;
+        return await this.approvalRuleAmount.first().innerText();
     }
 
     async verifyAtLeastOneApprovalRuleExists() {
-        let approvalRuleAmount: string;
+        let approvalRuleAmount="1000";
         if (await this.listedApprovalRules.count() === 0) {
             await this.clickOnAddNewRuleButton();
-            await this.setAmountInput('1000');
+            await this.setAmountInput(approvalRuleAmount);
             await this.selectApproverForRule();
             await this.clickOnSaveRuleButton();
             await this.verifyApprovalRuleSavedSuccessfully();
-            console.log("No Approval Rules Exist. Created one with amount 1100");
-            approvalRuleAmount="1100";
         }
         else {
-            approvalRuleAmount= (await this.takeFirstApprovalRuleAmount()+100).toString();
+            approvalRuleAmount= await this.takeFirstApprovalRuleAmount();
         }
-        console.log(approvalRuleAmount);
         return approvalRuleAmount;
     }
 

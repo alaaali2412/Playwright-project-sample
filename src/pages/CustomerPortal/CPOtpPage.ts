@@ -31,9 +31,4 @@ export class CPOtpPage {
 
     }
 
-    async checkInvalidOtpError() {
-        await expect(this.errorMessage).toBeVisible();
-        await expect(this.errorMessage).toContainText(t('otp.invalidOtp', this.locale));
-    }
-
 }

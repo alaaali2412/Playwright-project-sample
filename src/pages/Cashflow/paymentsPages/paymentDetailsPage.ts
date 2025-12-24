@@ -1,5 +1,5 @@
 import { Locator, Page, expect, test } from "@playwright/test";
-import { t } from "../../utils/translation";
+import { t } from "../../../utils/translation";
 
 export class PaymentDetailsPage {
     readonly page: Page;
@@ -13,7 +13,7 @@ export class PaymentDetailsPage {
 
     constructor(page: Page) {
         this.page = page;
-        this.locale = test.info().project.use.locale || 'en';
+        this.locale = process.env.LANGUAGE || 'en';
         this.receiverBeneficiaryName = page.getByTestId('move-money-beneficiary-name');
         this.listedBeneficiaries = page.locator('[data-testid*="move-money-item-beneficiary"]');
         this.continueButton = page.getByTestId('move-money-button-continue');

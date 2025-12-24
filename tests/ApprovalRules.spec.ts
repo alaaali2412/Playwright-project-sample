@@ -1,4 +1,4 @@
-import { test } from '../src/pages/Cashflow/pageObjectManager';
+import { test } from '../src/pages/setup/setupTest';
 import { RandomDataGenerator } from '../src/utils/RandomDataGenerator';
 
 test.describe('Approval Rules Tests @ApprovalRulesFeature', () => {
@@ -6,47 +6,47 @@ test.describe('Approval Rules Tests @ApprovalRulesFeature', () => {
     test.use({ storageState: 'auth/login.json' });
 
     test('EE-165 EE-185 EE-188 EE-195 EE199 EE-215 Add Approval Rule @AddApprovalRule',
-        async ({ dashboardPage, sidebarPage, settingsPage, approvalRulesPage }) => {
+        async ({ pom }) => {
 
             await test.step('change language on Dashboard page', async () => {
-                await sidebarPage.switchPageLanguage();
+                await pom.sidebarPage.switchPageLanguage();
             });
 
             await test.step('Verify Dashboard Page is Displayed', async () => {
-                await dashboardPage.verifyDashboardPageIsDisplayed();
+                await pom.dashboardPage.verifyDashboardPageIsDisplayed();
             });
             await test.step('navigate and verify settings page', async () => {
-                await sidebarPage.navigateToSettings();
-                await settingsPage.verifySettingsPageIsDisplayed();
+                await pom.sidebarPage.navigateToSettings();
+                await pom.settingsPage.verifySettingsPageIsDisplayed();
             });
             await test.step('Navigate and verify Approval Rules Page', async () => {
-                await settingsPage.navigateToApprovalRulesPage();
-                await approvalRulesPage.verifyApprovalRulesPageIsDisplayed();
+                await pom.settingsPage.navigateToApprovalRulesPage();
+                await pom.approvalRulesPage.verifyApprovalRulesPageIsDisplayed();
             });
             await test.step('click add new approval rule button', async () => {
-                await approvalRulesPage.clickOnAddNewRuleButton();
+                await pom.approvalRulesPage.clickOnAddNewRuleButton();
             });
             await test.step('check dimmed save rule button', async () => {
-                await approvalRulesPage.checkDimmedSaveRuleButton();
+                await pom.approvalRulesPage.checkDimmedSaveRuleButton();
             });
             await test.step('set invalid amount input for approval rule ', async () => {
-                await approvalRulesPage.setAmountInput('-5000');
+                await pom.approvalRulesPage.setAmountInput('-5000');
             });
             await test.step('verify error message', async () => {
-                await approvalRulesPage.verifyAmountErrorMessage();
-                await approvalRulesPage.checkDimmedSaveRuleButton();
+                await pom.approvalRulesPage.verifyAmountErrorMessage();
+                await pom.approvalRulesPage.checkDimmedSaveRuleButton();
             });
             await test.step('set random valid amount input for approval rule ', async () => {
-                await approvalRulesPage.setAmountInput(RandomDataGenerator.generateRandomValidAmount());
+                await pom.approvalRulesPage.setAmountInput(RandomDataGenerator.generateRandomValidAmount());
             });
             await test.step('select approver for the approval rule', async () => {
-                await approvalRulesPage.selectApproverForRule();
+                await pom.approvalRulesPage.selectApproverForRule();
             });
             await test.step('click on save rule button', async () => {
-                await approvalRulesPage.clickOnSaveRuleButton();
+                await pom.approvalRulesPage.clickOnSaveRuleButton();
             });
             await test.step('verify approval rule saved successfully', async () => {
-                await approvalRulesPage.verifyApprovalRuleSavedSuccessfully();
+                await pom.approvalRulesPage.verifyApprovalRuleSavedSuccessfully();
             });
 
         });
