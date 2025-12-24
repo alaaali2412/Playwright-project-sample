@@ -13,7 +13,7 @@ export class SidebarPage {
     readonly paymentsLink: Locator;
     readonly beneficiariesLink: Locator;
     readonly settingsLink: Locator;
-    readonly logoutButton:Locator;
+    readonly logoutButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -26,7 +26,8 @@ export class SidebarPage {
         this.transactionsLink = page.locator(`[data-v-c2119697] a text=${t('transactions.title', this.locale)}`);
         this.paymentsLink = page.locator('[data-v-c2119697] a[href="/payments"], [data-testid="nav-link-payments"]');
         this.beneficiariesLink = page.locator('[data-v-c2119697] a[href="/beneficiaries"], [data-testid="nav-link-beneficiaries"]');
-        this.settingsLink = page.locator('[data-v-c2119697] a[href="/settings"], [data-testid="nav-link-settings"], a[href="/settings"]');        this.logoutButton = page.getByTestId('nav-button-logout');
+        this.settingsLink = page.locator('[data-v-c2119697] a[href="/settings"], [data-testid="nav-link-settings"], a[href="/settings"]');
+        this.logoutButton = page.getByTestId('nav-button-logout');
     }
 
     async switchPageLanguage() {
