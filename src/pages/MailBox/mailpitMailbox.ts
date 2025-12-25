@@ -1,7 +1,7 @@
 import { Page, Locator, expect } from '@playwright/test';
+import { BasePage } from '../../utils/Web/BasePage';
 
-export class MailpitMailbox {
-    readonly page: Page;
+export class MailpitMailbox extends BasePage {
     readonly mailpitUrl: string;
     readonly searchBarInput: Locator;
     readonly searchIconButton: Locator;
@@ -11,7 +11,7 @@ export class MailpitMailbox {
     readonly emailBodybutton: Locator;
 
     constructor(page: Page) {
-        this.page = page;
+        super(page);
         this.mailpitUrl = process.env.CASHFLOW_MAIPIT_BASE_URL || '';
         if (!this.mailpitUrl) {
             throw new Error('CASHFLOW_MAIPIT_BASE_URL environment variable is not set');
@@ -66,6 +66,4 @@ export class MailpitMailbox {
     async clickOnEmailBodyButton() {
         await this.emailBodybutton.click();
     }
-
-
 }

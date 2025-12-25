@@ -1,17 +1,18 @@
-import { test as base } from '@playwright/test';
+import { test as base, Page } from '@playwright/test';
+
 import { LoginPage } from './loginPage';
 import { OtpPage } from './otpPage';
-import { SidebarPage } from './sidebarPage.ts';
+import { SidebarPage } from './sidebarPage';
 import { DashboardPage } from './dashboardPage';
 import { ForgotPasswordPage } from './forgotPasswordPage';
 import { CPLoginPage } from '../CustomerPortal/CPLoginPage';
 import { CPOtpPage } from '../CustomerPortal/CPOtpPage';
 import { SettingsPage } from './settingsPages/settingsPage';
-import { TeamPage } from './settingsPages/teamPage.ts';
-import { ApprovalRulesPage } from './settingsPages/approvalRulesPage.ts';
-import { BeneficiariesPage } from './beneficiariesPages/beneficiariesPage.ts';
-import { ViewBeneficiaryPage } from './beneficiariesPages/viewBeneificiaryPage.ts';
-import { PaymentDetailsPage } from './paymentDetailsPage.ts';
+import { TeamPage } from './settingsPages/teamPage';
+import { ApprovalRulesPage } from './settingsPages/approvalRulesPage';
+import { BeneficiariesPage } from './beneficiariesPages/beneficiariesPage';
+import { ViewBeneficiaryPage } from './beneficiariesPages/viewBeneificiaryPage';
+import { PaymentDetailsPage } from './paymentDetailsPage';
 import { MMSLoginPage } from '../MMS/mmsLoginPage';
 import { MMSOtpPage } from '../MMS/mmsOtpPage';
 import { MMSMerchantListingPage } from '../MMS/mmsMerchantListing';
@@ -19,131 +20,209 @@ import { MMSMerchantDetailsPage } from '../MMS/mmsMerchantDetails';
 import { MMSMerchantUsersPage } from '../MMS/mmsMerchantUsersListing';
 import { TempMailDropMailboxPage } from '../MailBox/tempMailDropMailbox';
 import { CPResetPasswordPage } from '../CustomerPortal/CPResetPasswordPage';
-import { AuthorizationSsoPage } from '../CustomerPortal/authorizationSSOPage.ts';
-import { CPMobileRegistrationPage } from '../CustomerPortal/CPMobileRegistrationPage.ts';
-import { RolesPage } from './settingsPages/rolesPage.ts';
-import { AddMemberPage } from './settingsPages/Members/addMemberPage.ts';
-import { MailpitMailbox } from '../MailBox/mailpitMailbox.ts';
-import { ActivationMemberPage } from './settingsPages/Members/activationMemberPage.ts';
+import { AuthorizationSsoPage } from '../CustomerPortal/authorizationSSOPage';
+import { CPMobileRegistrationPage } from '../CustomerPortal/CPMobileRegistrationPage';
+import { RolesPage } from './settingsPages/rolesPage';
+import { AddMemberPage } from './settingsPages/Members/addMemberPage';
+import { MailpitMailbox } from '../MailBox/mailpitMailbox';
+import { ActivationMemberPage } from './settingsPages/Members/activationMemberPage';
+import { NonWhitelistedBusinessPage } from './illustrationPages/nonWhitelistedBusinessPage';
 
-type PageObjects = {
-    loginPage: LoginPage;
-    otpPage: OtpPage;
-    sidebarPage: SidebarPage;
-    dashboardPage: DashboardPage;
-    settingsPage: SettingsPage;
-    forgotPasswordPage: ForgotPasswordPage;
-    cpLoginPage: CPLoginPage;
-    cpOtpPage: CPOtpPage;
-    teamPage: TeamPage;
-    approvalRulesPage: ApprovalRulesPage;
-    beneficiariesPage: BeneficiariesPage;
-    viewBeneficiaryPage: ViewBeneficiaryPage;
-    paymentDetailsPage: PaymentDetailsPage;
-    mmsLoginPage: MMSLoginPage;
-    mmsOtpPage: MMSOtpPage;
-    mmsMerchantListingPage: MMSMerchantListingPage;
-    mmsMerchantDetailsPage: MMSMerchantDetailsPage;
-    mmsMerchantUsersPage: MMSMerchantUsersPage;
-    tempMailDropMailboxPage: TempMailDropMailboxPage;
-    cpResetPasswordPage: CPResetPasswordPage;
-    authorizationSsoPage: AuthorizationSsoPage;
-    cpMobileRegistrationPage: CPMobileRegistrationPage;
-    rolesPage: RolesPage;
-    addMemberPage: AddMemberPage;
-    mailpitMailbox: MailpitMailbox;
-    activationMemberPage: ActivationMemberPage;
+//Page Object Manager manages all page objects with lazy initialization without unneeded upfront creation
+
+export class PageObjectManager {
+    private page: Page;
+
+    private _loginPage?: LoginPage;
+    private _otpPage?: OtpPage;
+    private _sidebarPage?: SidebarPage;
+    private _dashboardPage?: DashboardPage;
+    private _settingsPage?: SettingsPage;
+    private _forgotPasswordPage?: ForgotPasswordPage;
+    private _cpLoginPage?: CPLoginPage;
+    private _cpOtpPage?: CPOtpPage;
+    private _teamPage?: TeamPage;
+    private _approvalRulesPage?: ApprovalRulesPage;
+    private _beneficiariesPage?: BeneficiariesPage;
+    private _viewBeneficiaryPage?: ViewBeneficiaryPage;
+    private _paymentDetailsPage?: PaymentDetailsPage;
+    private _mmsLoginPage?: MMSLoginPage;
+    private _mmsOtpPage?: MMSOtpPage;
+    private _mmsMerchantListingPage?: MMSMerchantListingPage;
+    private _mmsMerchantDetailsPage?: MMSMerchantDetailsPage;
+    private _mmsMerchantUsersPage?: MMSMerchantUsersPage;
+    private _tempMailDropMailboxPage?: TempMailDropMailboxPage;
+    private _cpResetPasswordPage?: CPResetPasswordPage;
+    private _authorizationSsoPage?: AuthorizationSsoPage;
+    private _cpMobileRegistrationPage?: CPMobileRegistrationPage;
+    private _rolesPage?: RolesPage;
+    private _addMemberPage?: AddMemberPage;
+    private _mailpitMailbox?: MailpitMailbox;
+    private _activationMemberPage?: ActivationMemberPage;
+    private _nonWhitelistedBusinessPage?: NonWhitelistedBusinessPage;
+
+    constructor(page: Page) {
+        this.page = page;
+    }
+
+    //newtab control methods
+
+    private resetPageObjects(): void {
+        Object.keys(this).forEach((key) => {
+            if (key.startsWith('_')) {
+                // @ts-ignore
+                this[key] = undefined;
+            }
+        });
+    }
+
+    async switchToNewTab(action: () => Promise<void>): Promise<void> {
+        const newPagePromise = this.page.context().waitForEvent('page');
+        await action();
+        const newPage = await newPagePromise;
+        await newPage.waitForLoadState('domcontentloaded');
+        await newPage.bringToFront();
+        this.page = newPage;
+        this.resetPageObjects();
+    }
+
+    async closeCurrentTabAndSwitchBack(): Promise<void> {
+        const pages = this.page.context().pages();
+        if (pages.length <= 1) {
+            throw new Error('No other tab to switch back to.');
+        }
+        await this.page.close();
+        const previousPage = pages[pages.length - 2];
+        await previousPage.bringToFront();
+        this.page = previousPage;
+        this.resetPageObjects();
+    }
+
+    //getters
+
+    get loginPage() {
+        return this._loginPage ??= new LoginPage(this.page);
+    }
+
+    get otpPage() {
+        return this._otpPage ??= new OtpPage(this.page);
+    }
+
+    get sidebarPage() {
+        return this._sidebarPage ??= new SidebarPage(this.page);
+    }
+
+    get dashboardPage() {
+        return this._dashboardPage ??= new DashboardPage(this.page);
+    }
+
+    get settingsPage() {
+        return this._settingsPage ??= new SettingsPage(this.page);
+    }
+
+    get forgotPasswordPage() {
+        return this._forgotPasswordPage ??= new ForgotPasswordPage(this.page);
+    }
+
+    get cpLoginPage() {
+        return this._cpLoginPage ??= new CPLoginPage(this.page);
+    }
+
+    get cpOtpPage() {
+        return this._cpOtpPage ??= new CPOtpPage(this.page);
+    }
+
+    get teamPage() {
+        return this._teamPage ??= new TeamPage(this.page);
+    }
+
+    get approvalRulesPage() {
+        return this._approvalRulesPage ??= new ApprovalRulesPage(this.page);
+    }
+
+    get beneficiariesPage() {
+        return this._beneficiariesPage ??= new BeneficiariesPage(this.page);
+    }
+
+    get viewBeneficiaryPage() {
+        return this._viewBeneficiaryPage ??= new ViewBeneficiaryPage(this.page);
+    }
+
+    get paymentDetailsPage() {
+        return this._paymentDetailsPage ??= new PaymentDetailsPage(this.page);
+    }
+
+    get mmsLoginPage() {
+        return this._mmsLoginPage ??= new MMSLoginPage(this.page);
+    }
+
+    get mmsOtpPage() {
+        return this._mmsOtpPage ??= new MMSOtpPage(this.page);
+    }
+
+    get mmsMerchantListingPage() {
+        return this._mmsMerchantListingPage ??= new MMSMerchantListingPage(this.page);
+    }
+
+    get mmsMerchantDetailsPage() {
+        return this._mmsMerchantDetailsPage ??= new MMSMerchantDetailsPage(this.page);
+    }
+
+    get mmsMerchantUsersPage() {
+        return this._mmsMerchantUsersPage ??= new MMSMerchantUsersPage(this.page);
+    }
+
+    get tempMailDropMailboxPage() {
+        return this._tempMailDropMailboxPage ??= new TempMailDropMailboxPage(this.page);
+    }
+
+    get cpResetPasswordPage() {
+        return this._cpResetPasswordPage ??= new CPResetPasswordPage(this.page);
+    }
+
+    get authorizationSsoPage() {
+        return this._authorizationSsoPage ??= new AuthorizationSsoPage(this.page);
+    }
+
+    get cpMobileRegistrationPage() {
+        return this._cpMobileRegistrationPage ??= new CPMobileRegistrationPage(this.page);
+    }
+
+    get rolesPage() {
+        return this._rolesPage ??= new RolesPage(this.page);
+    }
+
+    get addMemberPage() {
+        return this._addMemberPage ??= new AddMemberPage(this.page);
+    }
+
+    get mailpitMailbox() {
+        return this._mailpitMailbox ??= new MailpitMailbox(this.page);
+    }
+
+    get activationMemberPage() {
+        return this._activationMemberPage ??= new ActivationMemberPage(this.page);
+    }
+
+    get nonWhitelistedBusinessPage() {
+        return this._nonWhitelistedBusinessPage ??= new NonWhitelistedBusinessPage(this.page);
+    }
+}
+
+type TestFixtures = {
+    pom: PageObjectManager;
 };
 
-export const test = base.extend<PageObjects>({
-    loginPage: async ({ page }, use) => {
-        await use(new LoginPage(page));
-    },
-    otpPage: async ({ page }, use) => {
-        await use(new OtpPage(page));
-    },
-    sidebarPage: async ({ page }, use) => {
-        await use(new SidebarPage(page));
-    },
-    dashboardPage: async ({ page }, use) => {
-        await use(new DashboardPage(page));
-    },
-    forgotPasswordPage: async ({ page }, use) => {
-        await use(new ForgotPasswordPage(page));
-    },
-    cpLoginPage: async ({ page }, use) => {
-        await use(new CPLoginPage(page));
-    },
-    cpOtpPage: async ({ page }, use) => {
-        await use(new CPOtpPage(page));
-    },
-    settingsPage: async ({ page }, use) => {
-        await use(new SettingsPage(page));
-    },
-    teamPage: async ({ page }, use) => {
-        await use(new TeamPage(page));
-    },
-    approvalRulesPage: async ({ page }, use) => {
-        await use(new ApprovalRulesPage(page));
-    },
-    beneficiariesPage: async ({ page }, use) => {
-        await use(new BeneficiariesPage(page));
-    },
-    viewBeneficiaryPage: async ({ page }, use) => {
-        await use(new ViewBeneficiaryPage(page));
-    },
-    paymentDetailsPage: async ({ page }, use) => {
-        await use(new PaymentDetailsPage(page));
-    },
-    mmsLoginPage: async ({ page }, use) => {
-        await use(new MMSLoginPage(page));
-    },
-    mmsOtpPage: async ({ page }, use) => {
-        await use(new MMSOtpPage(page));
-    },
-    mmsMerchantListingPage: async ({ page }, use) => {
-        await use(new MMSMerchantListingPage(page));
-    },
-    mmsMerchantDetailsPage: async ({ page }, use) => {
-        await use(new MMSMerchantDetailsPage(page));
-    },
-    mmsMerchantUsersPage: async ({ page }, use) => {
-        await use(new MMSMerchantUsersPage(page));
-    },
-    tempMailDropMailboxPage: async ({ page }, use) => {
-        await use(new TempMailDropMailboxPage(page));
-    },
-    cpResetPasswordPage: async ({ page }, use) => {
-        await use(new CPResetPasswordPage(page));
-    },
-    authorizationSsoPage: async ({ page }, use) => {
-        await use(new AuthorizationSsoPage(page));
-    },
-    cpMobileRegistrationPage: async ({ page }, use) => {
-        await use(new CPMobileRegistrationPage(page));
-    },
-    rolesPage: async ({ page }, use) => {
-        await use(new RolesPage(page));
-    },
-    addMemberPage: async ({ page }, use) => {
-        await use(new AddMemberPage(page));
-    },
-    mailpitMailbox: async ({ page }, use) => {
-        await use(new MailpitMailbox(page));
-    },
-    activationMemberPage: async ({ page }, use) => {
-        await use(new ActivationMemberPage(page));
+export const test = base.extend<TestFixtures>({
+    pom: async ({ page }, use) => {
+        await use(new PageObjectManager(page));
     }
-
 });
 
-test.beforeEach(async ({ loginPage }, testInfo) => {
-    if (testInfo.file?.includes('SSO')) {
-        return;
-    }
-    await test.step('Navigate to Login Page', async () => {
-        await loginPage.navigateAndVerifyLoginPage();
-    });
+test.beforeEach(async ({ pom }, testInfo) => {
+    if (testInfo.file?.includes('SSO')) return;
+
+    await pom.loginPage.navigateAndVerifyLoginPage();
 });
 
 export const expect = test.expect;

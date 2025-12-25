@@ -3,33 +3,33 @@ import userCredentials from '../src/testData/Cashflow/userCredentials';
 
 test.describe('Settings Tests @SettingsFeature', () => {
 
-    test('Unlock locked user @UnlockUser', async ({ loginPage, cpLoginPage, cpOtpPage, sidebarPage, dashboardPage, settingsPage, teamPage }) => {
+    test('Unlock locked user @UnlockUser', async ({ pom }) => {
 
         await test.step('Login via Pay button', async () => {
-            await loginPage.clickLoginWithPayButton();
+            await pom.loginPage.clickLoginWithPayButton();
         });
 
         await test.step('Authenticate as an Owner', async () => {
-            await cpLoginPage.login(userCredentials.OwnerEmail, userCredentials.OwnerPassword);
-            await cpOtpPage.verifyOtpPageIsDisplayed();
-            await cpOtpPage.setOtp(userCredentials.ValidOTP);
+            await pom.cpLoginPage.login(userCredentials.OwnerEmail, userCredentials.OwnerPassword);
+            await pom.cpOtpPage.verifyOtpPageIsDisplayed();
+            await pom.cpOtpPage.setOtp(userCredentials.ValidOTP);
         });
 
         await test.step('change language on Dashboard page', async () => {
-            await sidebarPage.switchPageLanguage();
+            await pom.sidebarPage.switchPageLanguage();
         });
 
         await test.step('Verify Dashboard Page is Displayed', async () => {
-            await dashboardPage.verifyDashboardPageIsDisplayed();
+            await pom.dashboardPage.verifyDashboardPageIsDisplayed();
         });
 
         await test.step('Navigate to Settings Page and verify it is displayed', async () => {
-            await sidebarPage.navigateToSettings();
-            await settingsPage.verifySettingsPageIsDisplayed();
+            await pom.sidebarPage.navigateToSettings();
+            await pom.settingsPage.verifySettingsPageIsDisplayed();
         });
 
         await test.step('Unlock locked user by email', async () => {
-            await teamPage.unlockUser(userCredentials.lockedEmail);
+            await pom.teamPage.unlockUser(userCredentials.lockedEmail);
         });
     });
 

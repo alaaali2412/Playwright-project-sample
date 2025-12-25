@@ -24,7 +24,7 @@ export class LoginPage {
     async navigateAndVerifyLoginPage() {
         await test.step('Navigate and verify Login Page URL', async () => {
             await this.page.goto('/');
-            await this.page.waitForLoadState('networkidle');
+            await this.page.waitForLoadState('domcontentloaded');
             await this.verifyLoginPageIsDisplayed();
         });
     }
