@@ -17,9 +17,9 @@ import { MMSOtpPage } from '../MMS/mmsOtpPage';
 import { MMSMerchantListingPage } from '../MMS/mmsMerchantListing';
 import { MMSMerchantDetailsPage } from '../MMS/mmsMerchantDetails';
 import { MMSMerchantUsersPage } from '../MMS/mmsMerchantUsersListing';
-import { tempMailDropMailboxPage } from '../MailBox/tempMailDropMailbox';
+import { TempMailDropMailboxPage } from '../MailBox/tempMailDropMailbox';
 import { CPResetPasswordPage } from '../CustomerPortal/CPResetPasswordPage';
-import { paymentsPage } from '../Cashflow/paymentsPages/payments';
+import { PaymentsPage } from '../Cashflow/paymentsPages/payments';
 
 export class PageObjectManager {
   constructor(public page: Page) {
@@ -41,9 +41,9 @@ export class PageObjectManager {
     this.mmsMerchantListingPage = new MMSMerchantListingPage(page);
     this.mmsMerchantDetailsPage = new MMSMerchantDetailsPage(page);
     this.mmsMerchantUsersPage = new MMSMerchantUsersPage(page);
-    this.tempMailDropMailboxPage = new tempMailDropMailboxPage(page);
+    this.tempMailDropMailboxPage = new TempMailDropMailboxPage(page);
     this.cpResetPasswordPage = new CPResetPasswordPage(page);
-    this.paymentsPage = new paymentsPage(page);
+    this.paymentsPage = new PaymentsPage(page);
   }
 
   loginPage: LoginPage;
@@ -64,7 +64,7 @@ export class PageObjectManager {
   mmsMerchantListingPage: MMSMerchantListingPage;
   mmsMerchantDetailsPage: MMSMerchantDetailsPage;
   mmsMerchantUsersPage: MMSMerchantUsersPage;
-  tempMailDropMailboxPage: tempMailDropMailboxPage;
+  tempMailDropMailboxPage: TempMailDropMailboxPage;
   cpResetPasswordPage: CPResetPasswordPage;
-  paymentsPage: paymentsPage;
+  paymentsPage: PaymentsPage;
 }

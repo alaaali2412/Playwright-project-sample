@@ -1,4 +1,4 @@
-import { Locator, Page, expect, test } from '@playwright/test';
+import { Locator, Page, expect } from '@playwright/test';
 import { t } from '../../../utils/translation';
 
 
@@ -10,11 +10,9 @@ export class OtpPage {
     readonly errorMessage: Locator;
     readonly updatePhoneNumberLink: Locator;
     readonly confirmUpdatePhoneNumberButton: Locator;
-    private locale: string;
 
     constructor(page: Page) {
         this.page = page;
-        this.locale = test.info().project.use.locale || 'en';
         this.otpPageTitle = page.getByTestId('otp-modal-title');
         this.OtpInput = page.locator('input[inputmode="numeric"]');
         this.errorMessage = page.locator('(//li[@class="fdx-error-messages__list-item"])[1]');

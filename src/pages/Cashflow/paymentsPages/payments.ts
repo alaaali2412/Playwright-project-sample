@@ -1,15 +1,13 @@
 import { Locator, Page, expect,test } from "@playwright/test";
 import { t } from "../../../utils/translation";
 
-export class paymentsPage {
+export class PaymentsPage {
     readonly page: Page;
-    readonly locale: string;
     readonly paymentsPageTitle: Locator;
     readonly sendMoneyButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
-        this.locale = test.info().project.use.locale || 'en';
         this.paymentsPageTitle = page.getByTestId('payments-heading-title');
         this.sendMoneyButton = page.getByTestId('payments-button-send-money');
     }

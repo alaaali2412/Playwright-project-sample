@@ -3,7 +3,6 @@ import { t } from "../../../utils/translation";
 
 export class PaymentDetailsPage {
     readonly page: Page;
-    private locale: string;
     readonly receiverBeneficiaryName: Locator;
     readonly listedBeneficiaries: Locator;
     readonly continueButton: Locator;
@@ -12,7 +11,6 @@ export class PaymentDetailsPage {
 
     constructor(page: Page) {
         this.page = page;
-        this.locale = process.env.LANGUAGE || 'en';
         this.receiverBeneficiaryName = page.getByTestId('move-money-beneficiary-name');
         this.listedBeneficiaries = page.locator('[data-testid*="move-money-item-beneficiary"]');
         this.continueButton = page.getByTestId('move-money-button-continue');
