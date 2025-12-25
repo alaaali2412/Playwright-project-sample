@@ -13,6 +13,7 @@ export class SidebarPage {
     readonly paymentsLink: Locator;
     readonly beneficiariesLink: Locator;
     readonly settingsLink: Locator;
+    readonly logoutButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
