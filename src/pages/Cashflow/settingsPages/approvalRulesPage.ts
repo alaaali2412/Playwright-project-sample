@@ -31,7 +31,7 @@ export class ApprovalRulesPage {
     }
 
     async verifyApprovalRulesPageIsDisplayed() {
-        await expect(this.approvalRulesPageTitle).toHaveText(t('settings.approvalRules.title'), { timeout: 15000 });
+        await expect(this.approvalRulesPageTitle).toHaveText(t('settings.approvalRules.approvalRulesTitle'), { timeout: 15000 });
         await this.page.waitForLoadState('networkidle');
     }
 
@@ -52,7 +52,7 @@ export class ApprovalRulesPage {
     }
 
     async verifyAmountErrorMessage() {
-        await expect(this.amountErrorMessage).toContainText(t('settings.approvalRules.amountErrorMessage'), { timeout: 15000 });
+        await expect(this.amountErrorMessage).toContainText(t('settings.approvalRules.approvalRulesAmountErrorMessage'), { timeout: 15000 });
     }
 
     async selectApproverForRule(){
@@ -64,7 +64,7 @@ export class ApprovalRulesPage {
     }
 
     async verifyApprovalRuleSavedSuccessfully() {
-        await expect(this.successMessage).toContainText(t('settings.approvalRules.ruleAddedMessage'));
+        await expect(this.successMessage).toContainText(t('settings.approvalRules.approvalRulesAddedMessage'));
     }
 
     async takeFirstApprovalRuleAmount(){

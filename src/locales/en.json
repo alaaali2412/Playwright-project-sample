@@ -1,39 +1,42 @@
 {
-  "dashboard":{
-    "title": "Dashboard",
+  "sidebar": {
+    "dashboardTitle": "Dashboard",
+    "transactionsTitle": "Transactions",
+    "settingsTitle": "Settings"
+  },
+  "otp": {
+    "invalidOtpError": "Incorrect"
+  },
+  "dashboard": {
     "welcomeMessage": "Good"
   },
-  "transactions":{
-    "title": "Transactions"
-  },
-  "otp":{
-    "invalidOtp": "Incorrect",
-    "lockedAccount": "Your account has been locked"
-  },
-  "forgotPassword": {
-    "title": "Forgot Password"
+  "login": {
+    "forgotPasswordTitle": "Forgot Password",
+    "lockedAccountError": "Your account has been locked"
   },
   "settings": {
+    "members": {
+      "membersButton": "Members",
+      "addNewMemberSendInviteButton": "Send Invite",
+      "addNewMemberAddedToastMessage": "has been invited"
+    },
     "approvalRules": {
-      "title": "Approval Rules",
-      "amountErrorMessage": "Threshold must be a positive integer",
-      "ruleAddedMessage": "Rule added successfully"
+      "approvalRulesTitle": "Approval Rules",
+      "approvalRulesAmountErrorMessage": "Threshold must be a positive integer",
+      "approvalRulesAddedMessage": "Rule added successfully"
+    },
+    "roles": {
+      "rolesButton": "Roles"
     }
   },
   "beneficiary": {
-    "error": {
-      "invalidName": "Beneficiary Name must contain only Arabic or English letters or spaces or numbers"
-      ,"invalidIban": "Please enter a valid saudi IBAN"
-    },
-    "message": {
-      "validIban": "Verified details for beneficiary",
-      "beneficiaryAdded": "Beneficiary added successfully",
-      "beneficiaryDeleted": "Beneficiary deleted successfully"
-    },
-    "button": {
-      "sendMoney": "Send Money",
-      "delete": "Delete Beneficiary"
-    }
+    "invalidNameError": "Beneficiary Name must contain only Arabic or English letters or spaces or numbers",
+    "invalidIbanError": "Please enter a valid Saudi IBAN",
+    "validIbanMessage": "Verified details for beneficiary",
+    "beneficiaryAddedToastMessage": "Beneficiary added successfully",
+    "sendMoneyButton": "Send Money",
+    "deleteBeneficiaryButton": "Delete Beneficiary",
+    "beneficiaryDeletedToastMessage": "Beneficiary deleted successfully"
   },
   "payments": {
     "title": "Payments",

@@ -1,5 +1,5 @@
 import { test } from '../src/pages/setup/setupTest';
-import testdata from '../src/testData/userCredentials';
+import testdata from '../src/testData/Cashflow/userCredentials';
 
 test.describe('Payments Approval Tests @paymentsApproval', () => {
     test.use({ storageState: 'auth/login.json' });
@@ -50,7 +50,6 @@ test.describe('Payments Approval Tests @paymentsApproval', () => {
         });
 
         await test.step('Complete Payment Details and Submit Payment for Approval', async () => {
-            await pom.paymentDetailsPage.selectWhenToSendOption();
             await pom.paymentDetailsPage.clickOnContinueButton();
         });
 

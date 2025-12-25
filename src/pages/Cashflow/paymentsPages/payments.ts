@@ -3,9 +3,9 @@ import { t } from "../../../utils/translation";
 
 export class paymentsPage {
     readonly page: Page;
-    private locale: string;
-    private paymentsPageTitle: Locator;
-    private sendMoneyButton: Locator;
+    readonly locale: string;
+    readonly paymentsPageTitle: Locator;
+    readonly sendMoneyButton: Locator;
 
     constructor(page: Page) {
         this.page = page;

@@ -1,7 +1,8 @@
 import { test } from '../src/pages/setup/setupTest';
 import { generateRandomSaudiIban } from '../src/utils/saudiIbanHelper';
 import { RandomDataGenerator } from '../src/utils/RandomDataGenerator';
-import testdata from '../src/testData/userCredentials';
+import beneficiarytestdata from '../src/testData/Cashflow/beneficiaryData';
+import usertestdata from '../src/testData/Cashflow/userCredentials';
 
 test.describe('Beneficiary Tests @BeneficiaryFeature', () => {
 
@@ -31,13 +32,13 @@ test.describe('Beneficiary Tests @BeneficiaryFeature', () => {
                 await pom.beneficiariesPage.addNewBeneficiary();
             });
             await test.step('Fill Invalid Beneficiary Name', async () => {
-                await pom.beneficiariesPage.fillBeneficiaryName(testdata.InvalidBeneficiaryName);
+                await pom.beneficiariesPage.fillBeneficiaryName(beneficiarytestdata.InvalidBeneficiaryName);
             });
             await test.step('Assert Wrong Name Error Message is Displayed', async () => {
                 await pom.beneficiariesPage.assertWrongNameErrorMessage();
             });
             await test.step('Fill Invalid Beneficiary IBAN', async () => {
-                await pom.beneficiariesPage.fillBeneficiaryIban(testdata.InvalidBeneficiaryIban);
+                await pom.beneficiariesPage.fillBeneficiaryIban(beneficiarytestdata.InvalidBeneficiaryIban);
             });
             await test.step('Assert Wrong IBAN Error Message is Displayed', async () => {
                 await pom.beneficiariesPage.assertWrongIbanErrorMessage();
@@ -53,7 +54,7 @@ test.describe('Beneficiary Tests @BeneficiaryFeature', () => {
             });
 
             await test.step('Success IBAN Validation Message is Displayed', async () => {
-                await pom.beneficiariesPage.successIbanValidation(testdata.ValidOTP);
+                await pom.beneficiariesPage.successIbanValidation(usertestdata.ValidOTP);
             });
 
             await test.step('Save Beneficiary', async () => {
@@ -62,7 +63,7 @@ test.describe('Beneficiary Tests @BeneficiaryFeature', () => {
 
             await test.step('Enter valid OTP to confirm adding beneficiary', async () => {
                 await pom.otpPage.verifyOtpWindowIsDisplayed();
-                await pom.otpPage.setOtp(testdata.ValidOTP);
+                await pom.otpPage.setOtp(usertestdata.ValidOTP);
             });
 
             await test.step('Verify Beneficiary Added Successfully', async () => {

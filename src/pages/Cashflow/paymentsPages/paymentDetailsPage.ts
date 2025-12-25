@@ -6,9 +6,8 @@ export class PaymentDetailsPage {
     private locale: string;
     readonly receiverBeneficiaryName: Locator;
     readonly listedBeneficiaries: Locator;
-    readonly continueButton: Locator; 3
+    readonly continueButton: Locator;
     readonly amountInput: Locator;
-    readonly scheduleLaterOption: Locator;
     readonly successMessage: Locator;
 
     constructor(page: Page) {
@@ -18,7 +17,6 @@ export class PaymentDetailsPage {
         this.listedBeneficiaries = page.locator('[data-testid*="move-money-item-beneficiary"]');
         this.continueButton = page.getByTestId('move-money-button-continue');
         this.amountInput = page.getByTestId('move-money-input-amount');
-        this.scheduleLaterOption = page.locator('input[value="schedule"]');
         this.successMessage = page.locator('p.the-toaster__title');
     }
 
@@ -35,24 +33,13 @@ export class PaymentDetailsPage {
         await this.amountInput.pressSequentially(amount+'00');
     }
 
-    async selectWhenToSendOption(option: string = 'Now') {
-        if (option === 'Now') {
-            return;
-        } else {
-            await this.scheduleLaterOption.click();
-            await this.page.waitForTimeout(500);
-            //To be implemented later
-        }
-        await this.page.waitForTimeout(500);
-    }
-
     async clickOnContinueButton() {
         await this.continueButton.click();
         await this.page.waitForLoadState('networkidle');
     }
 
     async verifyPaymentIsSubmittedForApproval() {
-        await expect(this.successMessage).toContainText(t('payments.successApprovalPayment', this.locale));
+        await expect(this.successMessage).toContainText(t('payments.successApprovalPayment'));
     }
 
 }

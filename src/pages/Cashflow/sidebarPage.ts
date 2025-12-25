@@ -31,7 +31,7 @@ export class SidebarPage {
     async switchPageLanguage() {
         await this.waitForOtpToBeRemoved(this.page);
         const currentLang = await this.page.evaluate(() => document.documentElement.lang);
-        if ((LANGUAGE === "en" && currentLang === "en") || (LANGUAGE === "ar" && currentLang === "ar"))
+        if ((LANGUAGE === currentLang))
             return;
         await this.avatarMenu.click();
         await this.languageOption.hover();

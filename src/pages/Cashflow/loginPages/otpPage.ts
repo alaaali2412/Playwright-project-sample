@@ -39,12 +39,12 @@ export class OtpPage {
 
     async checkInvalidOtpError() {
         await expect(this.errorMessage).toBeVisible();
-        await expect(this.errorMessage).toContainText(t('otp.invalidOtp'));
+        await expect(this.errorMessage).toContainText(t('otp.invalidOtpError'));
     }
 
     async checkLockedAccountError() {
         await expect(this.errorMessage).toBeVisible();
-        await expect(this.errorMessage).toContainText(t('otp.lockedAccount'));
+        await expect(this.errorMessage).toContainText(t('login.lockedAccountError'));
     }
 
     async clickOnUpdatePhoneNumberLink() {
