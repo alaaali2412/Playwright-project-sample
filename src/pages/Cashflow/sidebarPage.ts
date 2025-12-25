@@ -7,6 +7,7 @@ export class SidebarPage {
     readonly languageOption: Locator;
     readonly englishLanguageOption: Locator;
     readonly arabicLanguageOption: Locator;
+    readonly sidebar: Locator;
     readonly dashboardLink: Locator;
     readonly transactionsLink: Locator;
     readonly paymentsLink: Locator;
@@ -19,11 +20,12 @@ export class SidebarPage {
         this.languageOption = page.locator('li button[data-testid="fdx-button"]');
         this.englishLanguageOption = page.getByTestId('nav-button-language-en');
         this.arabicLanguageOption = page.getByTestId('nav-button-language-ar');
-        this.dashboardLink = page.locator(`[data-v-c2119697] a text=${t('dashboard.title')}`);
-        this.transactionsLink = page.locator(`[data-v-c2119697] a text=${t('transactions.title')}`);
-        this.paymentsLink = page.locator('[data-v-c2119697] a[href="/payments"], [data-testid="nav-link-payments"]');
-        this.beneficiariesLink = page.locator('[data-v-c2119697] a[href="/beneficiaries"], [data-testid="nav-link-beneficiaries"]');
-        this.settingsLink = page.locator('[data-v-c2119697] a[href="/settings"], [data-testid="nav-link-settings"], a[href="/settings"]');
+        this.sidebar = page.locator('aside div');
+        this.dashboardLink = this.sidebar.locator('a[href="/"]');
+        this.transactionsLink = this.sidebar.locator('a[href="/transactions"]');
+        this.paymentsLink = this.sidebar.locator('a[href="/payments"]');
+        this.beneficiariesLink = this.sidebar.locator('a[href="/beneficiaries"]');
+        this.settingsLink = this.sidebar.locator('a[href="/settings"]');
     }
 
     async switchPageLanguage() {
@@ -63,5 +65,4 @@ export class SidebarPage {
     await page.waitForFunction(() => !window.location.href.includes('otp'), { timeout });
     await page.waitForLoadState('networkidle');
     }
-    
 }

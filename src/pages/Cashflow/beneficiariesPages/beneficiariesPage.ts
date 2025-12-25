@@ -99,13 +99,13 @@ export class BeneficiariesPage {
     }
 
     async assertSearchResult(searchInput: string, searchType: 'iban' | 'name' | 'bankName' | 'accountTitle') {
-        const locatorMap = {
-            iban: this.BeneficiaryIban.filter({ hasText: searchInput }),
-            bankName: this.BeneficiaryIban.filter({ hasText: searchInput }),
-            name: this.BeneficiaryName.filter({ hasText: searchInput }),
-            accountTitle: this.BeneficiaryAccountTitle.filter({ hasText: searchInput }),
-        };
-        const locator = locatorMap[searchType];
+        const locatorBaseMap = {
+        iban: this.BeneficiaryIban,
+        bankName: this.BeneficiaryIban,
+        name: this.BeneficiaryName,
+        accountTitle: this.BeneficiaryAccountTitle,
+    };
+    const locator = locatorBaseMap[searchType].filter({ hasText: searchInput });
         if (searchType === 'iban') {
             await expect(locator).toHaveCount(1);
         } else {
