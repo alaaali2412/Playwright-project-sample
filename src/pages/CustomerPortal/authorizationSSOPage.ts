@@ -1,5 +1,6 @@
 import { Locator, Page } from "playwright";
 import { expect } from "playwright/test";
+import { ui, wait, assert } from '../../utils/reusables';
 
 export class AuthorizationSsoPage {
     readonly page: Page;
@@ -13,11 +14,11 @@ export class AuthorizationSsoPage {
     }
 
     async verifyAuthorizationPageIsDisplayed() {
-        await expect(this.authorizationTitle).toBeVisible();
+        await assert.assertVisible(this.authorizationTitle);
     }
 
     async clickOnAuthorizeButton() {
-        await this.authorizeButton.click();
+        await ui.click(this.page,this.authorizeButton);
     }
 
     async waitForAuthorizationToBeCompleted() {

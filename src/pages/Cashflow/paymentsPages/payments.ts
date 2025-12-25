@@ -1,5 +1,6 @@
 import { Locator, Page, expect,test } from "@playwright/test";
 import { t } from "../../../utils/translation";
+import { ui, wait, assert } from '../../../utils/reusables';
 
 export class PaymentsPage {
     readonly page: Page;
@@ -13,13 +14,13 @@ export class PaymentsPage {
     }
 
     async verifyPaymentsPageIsDisplayed() {
-        await this.page.waitForLoadState('networkidle')
-        await expect(this.paymentsPageTitle).toContainText(t('payments.title'),{ timeout: 15000 });
+        await wait.waitForNetworkIdle(this.page);
+        await assert.assertContainText(this.paymentsPageTitle, t('payments.title'));
     }
 
     async clickOnSendMoneyButton() {
-        await this.sendMoneyButton.click();
-        await this.page.waitForLoadState('networkidle');
+        await ui.click(this.page, this.sendMoneyButton);
+        await wait.waitForNetworkIdle(this.page);
     }
 
 }

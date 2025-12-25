@@ -1,4 +1,5 @@
 import { Locator, Page, test, expect } from "@playwright/test";
+import { ui, wait, assert } from '../../../utils/reusables';
 
 export class TeamPage {
     readonly page: Page;
@@ -22,22 +23,19 @@ export class TeamPage {
         });
         // Click on Actions button for the specific user
         const teamButton = row.locator('td div div button[data-testid="team-button-actions-toggle"]');
-        await teamButton.click();
-        // Click on Unlock User button
-        await this.unlockUserButton.click();
-        await this.confirmUnlockButton.click();
-        // Wait for the user to be unlocked
-        await this.page.waitForLoadState('networkidle');
+        await ui.click(this.page,teamButton);
+        await ui.click(this.page,this.unlockUserButton);
+        await ui.click(this.page,this.confirmUnlockButton);
+        await wait.waitForNetworkIdle(this.page);
     }
 
     async verifyOwnerHasOwnerAndAdminBadge(){
-        await expect(this.rolesBadge).toBeVisible();
-        await expect(this.rolesBadge).toContainText('Owner');
-        await expect(this.rolesBadge).toContainText('Admin');
+        await assert.assertContainText(this.rolesBadge, 'Owner');
+        await assert.assertContainText(this.rolesBadge, 'Admin');
     }
 
     async clickOnAddNewMemberButton(){
-        await this.addNewMemberButton.click();
+        await ui.click(this.page,this.addNewMemberButton);
     }
 
 }

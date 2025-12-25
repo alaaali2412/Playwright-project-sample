@@ -1,5 +1,6 @@
 import { Locator, Page, expect,test } from "@playwright/test";
 import { t } from "../../utils/translation";
+import { ui, wait, assert } from '../../utils/reusables';
 
 export class DashboardPage {
     readonly page: Page;
@@ -11,8 +12,8 @@ export class DashboardPage {
     }
 
     async verifyDashboardPageIsDisplayed() {
-        await this.page.waitForLoadState('networkidle')
-        await expect(this.dashboardTextTitle).toContainText(t('dashboard.welcomeMessage'),{ timeout: 15000 });
+        await wait.waitForNetworkIdle(this.page);
+        await assert.assertContainText(this.dashboardTextTitle, t('dashboard.welcomeMessage'));
     }
 
 }

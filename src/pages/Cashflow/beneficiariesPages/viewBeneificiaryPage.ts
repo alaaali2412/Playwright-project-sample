@@ -1,5 +1,6 @@
 import { Locator, Page, expect, test } from "@playwright/test";
 import { t } from "../../../utils/translation";
+import { ui, wait, assert } from '../../../utils/reusables';
 
 export class ViewBeneficiaryPage {
     readonly page: Page;
@@ -21,32 +22,29 @@ export class ViewBeneficiaryPage {
     }
 
     async verifyViewBeneficiaryPageIsDisplayed() {
-        await expect(this.beneficiaryDetailsSection).toBeVisible();
+        await assert.assertVisible(this.beneficiaryDetailsSection);
     }
 
     async clickSendMoneyButton() {
-        await expect(this.sendMoneyButton).toBeVisible();
-        await this.sendMoneyButton.click();
+        await ui.click(this.page,this.sendMoneyButton);
     }
 
     async deleteBeneficiary() {
-        await this.threeDotsButton.click();
-        await expect(this.deleteBeneficiaryButton).toBeVisible();
-        await this.deleteBeneficiaryButton.click();
+        await ui.click(this.page,this.threeDotsButton);
+        await ui.click(this.page,this.deleteBeneficiaryButton);
     }
 
     async confirmDeleteBeneficiary() {
-        await expect(this.confirmDeleteButton).toBeVisible();
-        await this.confirmDeleteButton.click();
-        await this.page.waitForLoadState('networkidle');
+        await ui.click(this.page,this.confirmDeleteButton);
+        await wait.waitForNetworkIdle(this.page);
     }
 
     async verifyBeneficiaryDeletedSuccessfully() {
-        await expect(this.successMessage).toContainText(t('beneficiary.beneficiaryDeletedToastMessage'));
+        await assert.assertContainText(this.successMessage, t('beneficiary.beneficiaryDeletedToastMessage'));
     }
 
     async verifyBeneficiaryNotDeleted() {
-        await expect(this.successMessage).toBeHidden();
+        await assert.assertHidden(this.successMessage);
     }
 
 }

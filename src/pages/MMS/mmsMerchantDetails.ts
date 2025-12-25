@@ -1,6 +1,7 @@
 import { expect, Locator, Page } from '@playwright/test';
 import { BasePage } from '../../utils/Web/BasePage';
-import mmsValidations from '../../testData/Pay/MMS/mmsValidations'
+import mmsValidations from '../../testData/Pay/MMS/mmsValidations';
+import { ui, wait, assert } from '../../utils/reusables';
 
 
 export class  MMSMerchantDetailsPage extends BasePage {
@@ -40,57 +41,56 @@ export class  MMSMerchantDetailsPage extends BasePage {
     }
 
     async verifyBusinessNameIsDisplayed(businessName) {
-        await this.merchantNameValue.waitFor({ state: 'visible' });
-        await expect(this.merchantNameValue).toHaveText(businessName);
+        await assert.assertContainText(this.merchantNameValue, businessName);
     }
 
     async clickOnUpdateMerchantInformationButton() {
-        await this.updateMerchcantInformationButton.click();
+        await ui.click(this.page,this.updateMerchcantInformationButton);
     }
 
     async setF5AccountNumber(f5AccountNumber: string) {
-        await this.f5AccountNumberInput.pressSequentially(f5AccountNumber);
+        await ui.pressSequentially(this.page,this.f5AccountNumberInput, f5AccountNumber);
     }
 
     async clickOnUpdatePersonalInformationButton() {
-        await this.updatePersonalInformationButton.click();
+        await ui.click(this.page,this.updatePersonalInformationButton);
     }
 
     async setOwnerFullName(ownerFullName: string) {
-        await this.ownerFullNameInput.fill(ownerFullName);
+        await ui.fillText(this.page,this.ownerFullNameInput, ownerFullName);
     }
 
     async setOwnerEmailAddress(ownerEmailAddress: string) {
-        await this.ownerEmailAddressInput.fill(ownerEmailAddress);
+        await ui.fillText(this.page,this.ownerEmailAddressInput, ownerEmailAddress);
     }
 
     async setOwnerMobileNumber(ownerMobileNumber: string) {
-        await this.ownerMobileNumberInput.fill(ownerMobileNumber);
+        await ui.fillText(this.page,this.ownerMobileNumberInput, ownerMobileNumber);
     }
 
     async setOwnerNationalID(ownerNationalID: string) {
-        await this.ownerNationalIDInput.fill(ownerNationalID);
+        await ui.fillText(this.page,this.ownerNationalIDInput, ownerNationalID);
     }
 
     async clickOnOwnerIsContactPerson() {
-        await this.ownerIsContactCheckbox.click();
+        await ui.click(this.page,this.ownerIsContactCheckbox);
     }
 
     async setContactName(contactName: string) {
-        await this.contactNameInput.fill(contactName);
+        await ui.fillText(this.page,this.contactNameInput, contactName);
     }
 
     async setContactEmail(contactEmail: string) {
-        await this.contactEmailInput.fill(contactEmail);
+        await ui.fillText(this.page,this.contactEmailInput, contactEmail);
     }
 
     async setContactMobileNumber(contactMobileNumber: string) {
         await this.mmsSelectValueFromDropdown(this.contactDialCodeDropdown, 'sa');
-        await this.contactMobileNumberInput.fill(contactMobileNumber);
+        await ui.fillText(this.page,this.contactMobileNumberInput, contactMobileNumber);
     }
 
     async setContactNationalID(contactNationalID: string) {
-        await this.contactNationalIDInput.fill(contactNationalID);
+        await ui.fillText(this.page,this.contactNationalIDInput, contactNationalID);
     }
 
     async verifyMerchantInformationIsUpdatedSuccessfully() {

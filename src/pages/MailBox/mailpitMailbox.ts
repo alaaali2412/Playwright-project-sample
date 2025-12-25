@@ -1,4 +1,5 @@
 import { Page, Locator, expect } from '@playwright/test';
+import { ui, wait, assert } from '../../utils/reusables';
 
 export class MailpitMailbox {
     readonly page: Page;
@@ -25,11 +26,11 @@ export class MailpitMailbox {
     }
 
     async navigateToMailpitMailbox() {
-        await this.page.goto(this.mailpitUrl);
+        await ui.goToURL(this.page, this.mailpitUrl);
     }
 
     async verifyMailpitMailboxPageIsDisplayed() {
-        await expect(this.page).toHaveURL(/.*mailpit/);
+        await assert.assertUrl(this.page, /.*mailpit/);
     }
 
     async reloadInboxUntilEmailIsReceived(email: string, maxTries = 40) {
@@ -38,33 +39,33 @@ export class MailpitMailbox {
             if (!(await this.page.locator(`text="${targetSentence}"`).isVisible())) {
                 return;
             }
-            await this.searchIconButton.click();
-            await this.page.waitForTimeout(1000);
+            await ui.click(this.page,this.searchIconButton);
+            await wait.waitForTimeout(this.page,1);
         }
         throw new Error(`Email not received after ${maxTries} refresh attempts.`);
     }
 
     async searchForEmailInMailpitMailbox(email: string) {
-        await this.searchBarInput.fill(email);
-        await this.searchIconButton.click();
+        await ui.fillText(this.page,this.searchBarInput, email);
+        await ui.click(this.page,this.searchIconButton);
         await this.waitForInvisibilityOfLoadingSpinner();
     }
 
     async verifyEmailIsReceivedInMailpitMailbox(expectedText: string) {
-        await expect(this.emailSubject).toContainText(expectedText);
+        await assert.assertContainText(this.emailSubject, expectedText);
     }
 
     async waitForInvisibilityOfLoadingSpinner() {
-        await this.loadingSpinner.waitFor({ state: 'hidden' });
+        await wait.waitForHidden(this.loadingSpinner);
     }
 
     async clickOnFirstEmailInMailbox() {
-        await this.firstEmailRow.click();
+        await ui.click(this.page,this.firstEmailRow);
         await this.waitForInvisibilityOfLoadingSpinner();
     }
 
     async clickOnEmailBodyButton() {
-        await this.emailBodybutton.click();
+        await ui.click(this.page,this.emailBodybutton);
     }
 
 

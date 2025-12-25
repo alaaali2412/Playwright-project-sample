@@ -1,5 +1,6 @@
 import {Page, expect, test, Locator} from "@playwright/test";
 import { t } from "../../../../utils/translation";
+import { ui, wait, assert } from '../../../../utils/reusables';
 
 export class AddMemberPage {
     readonly page: Page;
@@ -23,29 +24,27 @@ export class AddMemberPage {
     }
 
     async verifyAddMemberPageIsDisplayed() {
-        await expect(this.addMemberHeader).toBeVisible();
+        await assert.assertVisible(this.addMemberHeader);
     }
 
     async setEmailInputField(email: string) {
-        await this.emailInputField.fill(email);
+        await ui.fillText(this.page,this.emailInputField, email);
     }
 
     async setNameInputField(name: string) {
-        await this.nameInputField.fill(name);
+        await ui.fillText(this.page,this.nameInputField, name);
     }
 
     async selectFirstRoleCheckbox() {
-        await this.firstRoleCheckbox.click();
+        await ui.click(this.page,this.firstRoleCheckbox);
     }
     
     async clickOnSendInviteButton() {
-        await this.sendInviteButton.waitFor({ state: 'visible' });
-        await this.sendInviteButton.click();
-        await this.sendInviteButtonIconLoader.waitFor({ state: 'hidden' });
+        await ui.click(this.page,this.sendInviteButton);
+        await assert.assertHidden(this.sendInviteButtonIconLoader);
     }
 
     async verifyMemberInvitedSuccessfullyToastMessageIsDisplayed() {
-        await expect(this.successToastMessage).toBeVisible();
-        await expect(this.successToastMessage).toContainText(t('settings.members.addNewMemberAddedToastMessage'));
+        assert.assertContainText(this.successToastMessage, t('settings.members.addNewMemberAddedToastMessage'));
     }
 }

@@ -1,5 +1,6 @@
 import { Page, Locator, expect } from '@playwright/test';
 import cpTextContents from '../../testData/Pay/CP/cpTextContents'
+import { ui, wait, assert } from '../../utils/reusables';
 
 export class CPLoginPage {
   readonly page: Page;
@@ -22,20 +23,19 @@ export class CPLoginPage {
   }
 
   async verifyCPLoginPageIsDisplayed() {
-    await this.loginHeader.waitFor({ state: 'visible' });
-    await expect(this.loginHeader).toBeVisible();
+    await assert.assertVisible(this.loginHeader);
   }
 
   async setEmail(email: string) {
-    await this.emailInput.fill(email);
+    await ui.fillText(this.page,this.emailInput, email);
   }
 
   async setPassword(password: string) {
-    await this.passwordInput.fill(password);
+    await ui.fillText(this.page,this.passwordInput, password);
   }
 
   async clickOnLoginButton() {
-    await this.loginButton.click();
+    await ui.click(this.page,this.loginButton);
   }
 
   async login(email: string, password: string) {
@@ -45,7 +45,7 @@ export class CPLoginPage {
   }
 
   async logoutInCP() {
-    await this.page.goto(this.baseUrl + '/logout');
+    await ui.goToURL(this.page, this.baseUrl + '/logout');
   }
 
 }

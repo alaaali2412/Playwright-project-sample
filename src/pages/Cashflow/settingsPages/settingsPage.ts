@@ -1,5 +1,7 @@
 import { Locator, Page, expect, test } from "@playwright/test";
 import { t } from "../../../utils/translation";
+import { ui, wait, assert } from '../../../utils/reusables';
+
 
 export class SettingsPage {
     readonly page: Page;
@@ -18,20 +20,20 @@ export class SettingsPage {
     }
 
     async verifySettingsPageIsDisplayed() {
-        await expect(this.page).toHaveURL(/.*settings/);
+        await assert.assertUrl(this.page, /.*settings/);
     }
 
     async navigateToApprovalRulesPage() {
-        await this.approvalRulesButton.click();
-        await this.page.waitForTimeout(2000)
+        await ui.click(this.page,this.approvalRulesButton);
+        await wait.waitForTimeout(this.page,2);
     }
 
     async navigateToRolesPage() {
-        await this.rolesButton.click();
+        await ui.click(this.page,this.rolesButton);
     }
 
     async navigateToMembersPage() {
-        await this.membersButton.click();
+        await ui.click(this.page,this.membersButton);
     }
 
 }

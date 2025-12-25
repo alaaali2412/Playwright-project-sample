@@ -1,6 +1,7 @@
 import { expect, Locator, Page } from '@playwright/test';
 import { BasePage } from '../../utils/Web/BasePage';
-import mmsValidations from '../../testData/Pay/MMS/mmsValidations'
+import mmsValidations from '../../testData/Pay/MMS/mmsValidations';
+import { ui, wait, assert } from '../../utils/reusables';
 
 export class MMSMerchantListingPage extends BasePage {
     readonly addMerchantButton: Locator;
@@ -21,11 +22,11 @@ export class MMSMerchantListingPage extends BasePage {
     }
 
     async clickOnAddMerchantButton() {
-        await this.addMerchantButton.click();
+        await ui.click(this.page,this.addMerchantButton);
     }
 
     async setBusinessName(businessName: string) {
-        await this.businessNameInput.fill(businessName)
+        await ui.fillText(this.page,this.businessNameInput, businessName);
     }
 
     async selectBusinessType(businessType: string) {
@@ -33,15 +34,15 @@ export class MMSMerchantListingPage extends BasePage {
     }
 
     async setUNN(unn: string) {
-        await this.unnInput.fill(unn);
+        await ui.fillText(this.page,this.unnInput, unn);
     }
 
     async clickOnSaveButton() {
-        await this.page.waitForTimeout(1000);
-        await expect(this.saveButton).toBeEnabled();
-        await this.saveButton.click();
-        await this.page.waitForTimeout(2000);
-        await this.savebuttonLoading.waitFor({ state: 'detached' });
+        await wait.waitForTimeout(this.page,1);
+        await assert.assertEnabled(this.saveButton);
+        await ui.click(this.page,this.saveButton);
+        await wait.waitForTimeout(this.page,2);
+        await wait.waitForDetached(this.savebuttonLoading);
     }
 
     async verifyMerchantIsAddedSuccessfully() {
