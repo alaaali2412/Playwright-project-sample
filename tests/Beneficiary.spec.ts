@@ -1,6 +1,7 @@
-import { test, expect } from '../src/pages/Cashflow/pageObjectManager';
+import { test } from '../src/pages/Cashflow/pageObjectManager';
 import { generateRandomSaudiIban } from '../src/helpers/saudiIbanHelper';
-import testdata from '../src/testData/userCredentials';
+import testdata from '../src/testData/Cashflow/userCredentials';
+import beneficiaryData from '../src/testData/Cashflow/beneficiaryData';
 import { getRandomNumber } from '../src/helpers/randomDataHelper';
 
 test.describe('Beneficiary Tests @BeneficiaryFeature', () => {
@@ -31,13 +32,13 @@ test.describe('Beneficiary Tests @BeneficiaryFeature', () => {
                 await beneficiariesPage.addNewBeneficiary();
             });
             await test.step('Fill Invalid Beneficiary Name', async () => {
-                await beneficiariesPage.fillBeneficiaryName(testdata.InvalidBeneficiaryName);
+                await beneficiariesPage.fillBeneficiaryName(beneficiaryData.InvalidBeneficiaryName);
             });
             await test.step('Assert Wrong Name Error Message is Displayed', async () => {
                 await beneficiariesPage.assertWrongNameErrorMessage();
             });
             await test.step('Fill Invalid Beneficiary IBAN', async () => {
-                await beneficiariesPage.fillBeneficiaryIban(testdata.InvalidBeneficiaryIban);
+                await beneficiariesPage.fillBeneficiaryIban(beneficiaryData.InvalidBeneficiaryIban);
             });
             await test.step('Assert Wrong IBAN Error Message is Displayed', async () => {
                 await beneficiariesPage.assertWrongIbanErrorMessage();

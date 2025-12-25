@@ -1,5 +1,5 @@
 import { test } from '../src/pages/Cashflow/pageObjectManager';
-import userCredentials from '../src/testData/userCredentials';
+import userCredentials from '../src/testData/Cashflow/userCredentials';
 
 test.describe('Login Tests @LoginFeature', () => {
 

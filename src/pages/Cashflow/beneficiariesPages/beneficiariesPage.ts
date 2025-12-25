@@ -1,6 +1,6 @@
 import { Locator, Page, expect,test } from "@playwright/test";
 import { t } from "../../../translation";
-import Testdata from "../../../testData/userCredentials";
+import Testdata from "../../../testData/Cashflow/beneficiaryData";
 
 export class BeneficiariesPage {
     readonly page: Page;
@@ -23,9 +23,9 @@ export class BeneficiariesPage {
         this.benficiaryNameInput = page.locator('input[name="name"]');
         this.benficiaryIbanInput = page.locator('input[name="beneficiaryIBAN"]');
         this.saveButton = page.getByTestId('beneficiaries-button-save');
-        this.wrongNameErrorMessage = page.locator(`text=${t('beneficiary.error.invalidName', this.locale)}`);
-        this.wrongIbanErrorMessage = page.locator(`text=${t('beneficiary.error.invalidIban', this.locale)}`);
-        this.successIbanValidationMessage = page.locator(`text=${t('beneficiary.message.validIban', this.locale)}`);
+        this.wrongNameErrorMessage = page.locator(`text=${t('beneficiary.invalidNameError', this.locale)}`);
+        this.wrongIbanErrorMessage = page.locator(`text=${t('beneficiary.invalidIbanError', this.locale)}`);
+        this.successIbanValidationMessage = page.locator(`text=${t('beneficiary.validIbanMessage', this.locale)}`);
         this.viewedBeneficiary = page.getByTestId('beneficiaries-item-name').filter({ hasText: Testdata.BeneficiaryHasPendingPayment }).first();
         this.deletedBeneficiary = page.getByTestId('beneficiaries-item-name').filter({ hasNotText: Testdata.BeneficiaryHasPendingPayment }).first();
         this.successMessage= page.locator('p.the-toaster__title');
@@ -70,7 +70,7 @@ export class BeneficiariesPage {
     }   
 
     async verifyBeneficiaryAddedSuccessfully() {
-        await expect(this.successMessage).toContainText(t('beneficiary.message.beneficiaryAdded', this.locale));
+        await expect(this.successMessage).toContainText(t('beneficiary.beneficiaryAddedToastMessage', this.locale));
     }
 
     async openBeneficiaryDetails(beneficiary: Locator){

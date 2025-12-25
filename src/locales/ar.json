@@ -1,18 +1,41 @@
 {
-  "dashboard.title": "لوحة التحكم",
-  "transactions.title": "المعاملات",
-  "otp.invalidOtp": "غير صحيح",
-  "otp.lockedAccount": "تم قفل حسابك",
-  "dashboard.welcomeMessage": "الخير",
-  "forgotPassword.title": "هل نسيت كلمة المرور",
-  "settings.approvalRules.title": "قواعد الموافقة",
-  "settings.approvalRules.amountErrorMessage": "يجب أن يكون الحد الأدنى رقماً صحيحاً موجباً",
-  "settings.approvalRules.ruleAddedMessage": "تم إضافة القاعدة بنجاح",
-  "beneficiary.error.invalidName": "اسم المستفيد يجب أن يحتوي فقط على أحرف عربية أو إنجليزية أو مسافات أو أرقام",
-  "beneficiary.error.invalidIban": "يجب أن يكون رقم",
-  "beneficiary.message.validIban": "بيانات المستفيد التي تم التحقق منها",
-  "beneficiary.message.beneficiaryAdded": "تم إضافة المستفيد بنجاح",
-  "beneficiary.button.sendMoney": "إرسال أموال",
-  "beneficiary.button.delete": "حذف المستفيد",
-  "beneficiary.message.beneficiaryDeleted": "تم حذف المستفيد بنجاح"
+  "sidebar": {
+    "dashboardTitle": "لوحة التحكم",
+    "transactionsTitle": "المعاملات",
+    "settingsTitle": "الإعدادات"
+  },
+  "otp": {
+    "invalidOtpError": "غير صحيح"
+  },
+  "dashboard": {
+    "welcomeMessage": "الخير"
+  },
+  "login": {
+    "forgotPassword.title": "هل نسيت كلمة المرور",
+    "lockedAccountError": "تم قفل حسابك"
+  },
+  "settings": {
+    "members": {
+      "membersButton": "الأعضاء",
+      "addNewMemberSendInviteButton": "إرسال الدعوة",
+      "addNewMemberAddedToastMessage": "تم إرسال الدعوة إلى"
+    },
+    "approvalRules": {
+      "approvalRulesTitle": "قواعد الموافقة",
+      "approvalRulesAmountErrorMessage": "يجب أن يكون الحد الأدنى رقماً صحيحاً موجباً",
+      "approvalRulesAddedMessage": "تم إضافة القاعدة بنجاح"
+    },
+    "roles": {
+      "rolesButton": "الأدوار"
+    }
+  },
+  "beneficiary": {
+    "invalidNameError": "اسم المستفيد يجب أن يحتوي فقط على أحرف عربية أو إنجليزية أو مسافات أو أرقام",
+    "invalidIbanError": "يجب أن يكون رقم",
+    "validIbanMessage": "بيانات المستفيد التي تم التحقق منها",
+    "beneficiaryAddedToastMessage": "تم إضافة المستفيد بنجاح",
+    "sendMoneyButton": "إرسال أموال",
+    "deleteBeneficiaryButton": "حذف المستفيد",
+    "beneficiaryDeletedToastMessage": "تم حذف المستفيد بنجاح"
+  }
 }

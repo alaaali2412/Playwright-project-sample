@@ -2,7 +2,7 @@ import { Page, expect, Locator } from '@playwright/test';
 import 'dotenv/config';
 import { BasePage } from '../../utils/Web/BasePage';
 
-export class tempMailDropMailboxPage extends BasePage {
+export class TempMailDropMailboxPage extends BasePage {
   readonly emailIframe: Locator;
   readonly refreshMailboxButton: Locator;
   readonly emailbodyButton: Locator;

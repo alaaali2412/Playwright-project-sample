@@ -1,16 +1,18 @@
-import { Locator, Page, expect } from "@playwright/test";
+import { Locator, Page, test, expect } from "@playwright/test";
 
 export class TeamPage {
     readonly page: Page;
     readonly unlockUserButton: Locator;
     readonly confirmUnlockButton: Locator;
     readonly rolesBadge: Locator; 
+    readonly addNewMemberButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
         this.unlockUserButton = page.getByTestId('team-button-unlock');
         this.confirmUnlockButton = page.locator('(//button[@data-testid="fdx-button"])[2]');
         this.rolesBadge = page.getByTestId('team-cell-roles');
+        this.addNewMemberButton = page.getByTestId('team-button-add');
     }
 
     async unlockUser(email) {
@@ -32,6 +34,10 @@ export class TeamPage {
         await expect(this.rolesBadge).toBeVisible();
         await expect(this.rolesBadge).toContainText('Owner');
         await expect(this.rolesBadge).toContainText('Admin');
+    }
+
+    async clickOnAddNewMemberButton(){
+        await this.addNewMemberButton.click();
     }
 
 }

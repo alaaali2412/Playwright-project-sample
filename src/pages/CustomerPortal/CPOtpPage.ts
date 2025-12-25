@@ -30,10 +30,4 @@ export class CPOtpPage {
         await this.page.waitForLoadState('networkidle');
 
     }
-
-    async checkInvalidOtpError() {
-        await expect(this.errorMessage).toBeVisible();
-        await expect(this.errorMessage).toContainText(t('otp.invalidOtp', this.locale));
-    }
-
 }

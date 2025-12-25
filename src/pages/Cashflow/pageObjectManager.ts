@@ -17,8 +17,14 @@ import { MMSOtpPage } from '../MMS/mmsOtpPage';
 import { MMSMerchantListingPage } from '../MMS/mmsMerchantListing';
 import { MMSMerchantDetailsPage } from '../MMS/mmsMerchantDetails';
 import { MMSMerchantUsersPage } from '../MMS/mmsMerchantUsersListing';
-import { tempMailDropMailboxPage } from '../MailBox/tempMailDropMailbox';
+import { TempMailDropMailboxPage } from '../MailBox/tempMailDropMailbox';
 import { CPResetPasswordPage } from '../CustomerPortal/CPResetPasswordPage';
+import { AuthorizationSsoPage } from '../CustomerPortal/authorizationSSOPage.ts';
+import { CPMobileRegistrationPage } from '../CustomerPortal/CPMobileRegistrationPage.ts';
+import { RolesPage } from './settingsPages/rolesPage.ts';
+import { AddMemberPage } from './settingsPages/Members/addMemberPage.ts';
+import { MailpitMailbox } from '../MailBox/mailpitMailbox.ts';
+import { ActivationMemberPage } from './settingsPages/Members/activationMemberPage.ts';
 
 type PageObjects = {
     loginPage: LoginPage;
@@ -39,8 +45,14 @@ type PageObjects = {
     mmsMerchantListingPage: MMSMerchantListingPage;
     mmsMerchantDetailsPage: MMSMerchantDetailsPage;
     mmsMerchantUsersPage: MMSMerchantUsersPage;
-    tempMailDropMailboxPage: tempMailDropMailboxPage;
+    tempMailDropMailboxPage: TempMailDropMailboxPage;
     cpResetPasswordPage: CPResetPasswordPage;
+    authorizationSsoPage: AuthorizationSsoPage;
+    cpMobileRegistrationPage: CPMobileRegistrationPage;
+    rolesPage: RolesPage;
+    addMemberPage: AddMemberPage;
+    mailpitMailbox: MailpitMailbox;
+    activationMemberPage: ActivationMemberPage;
 };
 
 export const test = base.extend<PageObjects>({
@@ -73,50 +85,60 @@ export const test = base.extend<PageObjects>({
     },
     approvalRulesPage: async ({ page }, use) => {
         await use(new ApprovalRulesPage(page));
-    },  
+    },
     beneficiariesPage: async ({ page }, use) => {
         await use(new BeneficiariesPage(page));
     },
-
     viewBeneficiaryPage: async ({ page }, use) => {
         await use(new ViewBeneficiaryPage(page));
     },
-
     paymentDetailsPage: async ({ page }, use) => {
         await use(new PaymentDetailsPage(page));
     },
     mmsLoginPage: async ({ page }, use) => {
-        const mmsLoginPage = new MMSLoginPage(page);
-        await use(mmsLoginPage);
+        await use(new MMSLoginPage(page));
     },
     mmsOtpPage: async ({ page }, use) => {
-        const mmsOtpPage = new MMSOtpPage(page);
-        await use(mmsOtpPage);
+        await use(new MMSOtpPage(page));
     },
     mmsMerchantListingPage: async ({ page }, use) => {
-        const mmsMerchantListingPage = new MMSMerchantListingPage(page);
-        await use(mmsMerchantListingPage);
+        await use(new MMSMerchantListingPage(page));
     },
     mmsMerchantDetailsPage: async ({ page }, use) => {
-        const mmsMerchantDetailsPage = new MMSMerchantDetailsPage(page);
-        await use(mmsMerchantDetailsPage);
+        await use(new MMSMerchantDetailsPage(page));
     },
     mmsMerchantUsersPage: async ({ page }, use) => {
-        const mMSMerchantUsersPage = new MMSMerchantUsersPage(page);
-        await use(mMSMerchantUsersPage);
+        await use(new MMSMerchantUsersPage(page));
     },
     tempMailDropMailboxPage: async ({ page }, use) => {
-        const tempMailDropMailboxPageInstance = new tempMailDropMailboxPage(page);
-        await use(tempMailDropMailboxPageInstance);
+        await use(new TempMailDropMailboxPage(page));
     },
     cpResetPasswordPage: async ({ page }, use) => {
-        const cpResetPasswordPage = new CPResetPasswordPage(page);
-        await use(cpResetPasswordPage);
+        await use(new CPResetPasswordPage(page));
+    },
+    authorizationSsoPage: async ({ page }, use) => {
+        await use(new AuthorizationSsoPage(page));
+    },
+    cpMobileRegistrationPage: async ({ page }, use) => {
+        await use(new CPMobileRegistrationPage(page));
+    },
+    rolesPage: async ({ page }, use) => {
+        await use(new RolesPage(page));
+    },
+    addMemberPage: async ({ page }, use) => {
+        await use(new AddMemberPage(page));
+    },
+    mailpitMailbox: async ({ page }, use) => {
+        await use(new MailpitMailbox(page));
+    },
+    activationMemberPage: async ({ page }, use) => {
+        await use(new ActivationMemberPage(page));
     }
+
 });
 
 test.beforeEach(async ({ loginPage }, testInfo) => {
-    if (testInfo.file?.includes('SSO.spec.ts')) {
+    if (testInfo.file?.includes('SSO')) {
         return;
     }
     await test.step('Navigate to Login Page', async () => {
