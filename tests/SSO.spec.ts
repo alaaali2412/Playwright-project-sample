@@ -3,7 +3,6 @@ import userCredenials from '../src/testData/Cashflow/userCredentials'
 import mmsCredentials from '../src/testData/Pay/MMS/mmsCredentials';
 import cpCredentials from '../src/testData/Pay/CP/cpCredentials';
 import { RandomDataGenerator } from '../src/utils/RandomDataGenerator'
-import { CPResetPasswordPage } from '../src/pages/CustomerPortal/CPResetPasswordPage';
 import { ApiLogin } from '../src/API/apiLogin'
 import { addWhitelist } from '../src/API/addWhitelist';
 
