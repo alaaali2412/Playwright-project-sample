@@ -1,0 +1,70 @@
+import { Page } from '@playwright/test';
+import { LoginPage } from '../Cashflow/loginPages/loginPage';
+import { OtpPage } from '../Cashflow/loginPages/otpPage';
+import { SidebarPage } from '../Cashflow/sidebarPage';
+import { DashboardPage } from '../Cashflow/dashboardPage';
+import { ForgotPasswordPage } from '../Cashflow/loginPages/forgotPasswordPage';
+import { CPLoginPage } from '../CustomerPortal/CPLoginPage';
+import { CPOtpPage } from '../CustomerPortal/CPOtpPage';
+import { SettingsPage } from '../Cashflow/settingsPages/settingsPage';
+import { TeamPage } from '../Cashflow/settingsPages/teamPage';
+import { ApprovalRulesPage } from '../Cashflow/settingsPages/approvalRulesPage';
+import { BeneficiariesPage } from '../Cashflow/beneficiariesPages/beneficiariesPage';
+import { ViewBeneficiaryPage } from '../Cashflow/beneficiariesPages/viewBeneificiaryPage';
+import { PaymentDetailsPage } from '../Cashflow/paymentsPages/paymentDetailsPage';
+import { MMSLoginPage } from '../MMS/mmsLoginPage';
+import { MMSOtpPage } from '../MMS/mmsOtpPage';
+import { MMSMerchantListingPage } from '../MMS/mmsMerchantListing';
+import { MMSMerchantDetailsPage } from '../MMS/mmsMerchantDetails';
+import { MMSMerchantUsersPage } from '../MMS/mmsMerchantUsersListing';
+import { TempMailDropMailboxPage } from '../MailBox/tempMailDropMailbox';
+import { CPResetPasswordPage } from '../CustomerPortal/CPResetPasswordPage';
+import { PaymentsPage } from '../Cashflow/paymentsPages/payments';
+
+export class PageObjectManager {
+  constructor(public page: Page) {
+    this.loginPage = new LoginPage(page);
+    this.otpPage = new OtpPage(page);
+    this.sidebarPage = new SidebarPage(page);
+    this.dashboardPage = new DashboardPage(page);
+    this.settingsPage = new SettingsPage(page);
+    this.forgotPasswordPage = new ForgotPasswordPage(page);
+    this.cpLoginPage = new CPLoginPage(page);
+    this.cpOtpPage = new CPOtpPage(page);
+    this.teamPage = new TeamPage(page);
+    this.approvalRulesPage = new ApprovalRulesPage(page);
+    this.beneficiariesPage = new BeneficiariesPage(page);
+    this.viewBeneficiaryPage = new ViewBeneficiaryPage(page);
+    this.paymentDetailsPage = new PaymentDetailsPage(page);
+    this.mmsLoginPage = new MMSLoginPage(page);
+    this.mmsOtpPage = new MMSOtpPage(page);
+    this.mmsMerchantListingPage = new MMSMerchantListingPage(page);
+    this.mmsMerchantDetailsPage = new MMSMerchantDetailsPage(page);
+    this.mmsMerchantUsersPage = new MMSMerchantUsersPage(page);
+    this.tempMailDropMailboxPage = new TempMailDropMailboxPage(page);
+    this.cpResetPasswordPage = new CPResetPasswordPage(page);
+    this.paymentsPage = new PaymentsPage(page);
+  }
+
+  loginPage: LoginPage;
+  otpPage: OtpPage;
+  sidebarPage: SidebarPage;
+  dashboardPage: DashboardPage;
+  settingsPage: SettingsPage;
+  forgotPasswordPage: ForgotPasswordPage;
+  cpLoginPage: CPLoginPage;
+  cpOtpPage: CPOtpPage;
+  teamPage: TeamPage;
+  approvalRulesPage: ApprovalRulesPage;
+  beneficiariesPage: BeneficiariesPage;
+  viewBeneficiaryPage: ViewBeneficiaryPage;
+  paymentDetailsPage: PaymentDetailsPage;
+  mmsLoginPage: MMSLoginPage;
+  mmsOtpPage: MMSOtpPage;
+  mmsMerchantListingPage: MMSMerchantListingPage;
+  mmsMerchantDetailsPage: MMSMerchantDetailsPage;
+  mmsMerchantUsersPage: MMSMerchantUsersPage;
+  tempMailDropMailboxPage: TempMailDropMailboxPage;
+  cpResetPasswordPage: CPResetPasswordPage;
+  paymentsPage: PaymentsPage;
+}

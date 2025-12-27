@@ -11,7 +11,7 @@
     "welcomeMessage": "الخير"
   },
   "login": {
-    "forgotPassword.title": "هل نسيت كلمة المرور",
+    "forgotPasswordTitle": "هل نسيت كلمة المرور",
     "lockedAccountError": "تم قفل حسابك"
   },
   "settings": {
@@ -31,11 +31,15 @@
   },
   "beneficiary": {
     "invalidNameError": "اسم المستفيد يجب أن يحتوي فقط على أحرف عربية أو إنجليزية أو مسافات أو أرقام",
-    "invalidIbanError": "يجب أن يكون رقم",
+    "invalidIbanError": "يجب أن يكون رقم IBAN صالحًا",
     "validIbanMessage": "بيانات المستفيد التي تم التحقق منها",
     "beneficiaryAddedToastMessage": "تم إضافة المستفيد بنجاح",
     "sendMoneyButton": "إرسال أموال",
     "deleteBeneficiaryButton": "حذف المستفيد",
     "beneficiaryDeletedToastMessage": "تم حذف المستفيد بنجاح"
+  },
+  "payments": {
+    "title": "المدفوعات",
+    "successApprovalPayment": "تم تقديم الدفع للموافقة"
   }
 }

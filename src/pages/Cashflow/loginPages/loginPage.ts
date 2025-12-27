@@ -1,4 +1,5 @@
 import { Locator, Page, expect, test } from '@playwright/test';
+import { baseUrl } from '../../setup/setupTest';
 
 export class LoginPage {
     readonly page: Page;
@@ -21,16 +22,15 @@ export class LoginPage {
         this.loginWithPayButton = page.locator('button:has-text("Sign in with Pay"), button:has-text("تسجيل الدخول عبر فودكس Pay")');
     }
 
-    async navigateAndVerifyLoginPage() {
-        await test.step('Navigate and verify Login Page URL', async () => {
-            await this.page.goto('/');
-            await this.page.waitForLoadState('networkidle');
-            await this.verifyLoginPageIsDisplayed();
-        });
+    async navigate(){
+        await this.page.goto(baseUrl || '/');
+        await this.page.waitForLoadState('networkidle');
     }
 
     async verifyLoginPageIsDisplayed() {
-        await expect(this.page).toHaveURL(/.*login/);
+        await test.step('Navigate and verify Login Page URL', async () => {
+           await expect(this.page).toHaveURL(/.*login/);
+        });
     }
 
     async setEmail(email: string) {
