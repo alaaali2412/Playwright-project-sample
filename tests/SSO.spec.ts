@@ -9,7 +9,7 @@ import { addWhitelist } from '../src/API/addWhitelist';
 let businessName: string;
 let ownerEmail: string;
 let contactEmail: string;
-// let loginToken: string;
+let loginToken: string;
 let f5AccountNumber: string;
 f5AccountNumber = RandomDataGenerator.generateRandomNumber(6);
 
