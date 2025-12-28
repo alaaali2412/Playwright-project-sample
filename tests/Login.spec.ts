@@ -4,6 +4,10 @@ import userCredentials from '../src/testData/Cashflow/userCredentials';
 test.describe('@loginPage Login Tests @LoginFeature', () => {
 
     test('EE-321 EE-365 EE-390 Valid Login Test @ValidLogin', async ({ pom}) => {
+        await test.step('Verify navigation to Login Page', async () => {
+            await pom.loginPage.verifyLoginPageIsDisplayed();
+        });
+
         await test.step('Check Login Button is Disabled by default', async () => {
             await pom.loginPage.checkDimmedLoginButton();
         });
@@ -25,6 +29,11 @@ test.describe('@loginPage Login Tests @LoginFeature', () => {
         await test.step('Verify Dashboard Page is Displayed', async () => {
             await pom.dashboardPage.verifyDashboardPageIsDisplayed();
         });
+
+        await test.step('Save Storage State after successful login', async () => {
+            await pom.loginPage.saveStorageState();
+        });
+        
     });
 
     test('EE-386 Invalid Login Test @InvalidLogin', async ({ pom }) => {

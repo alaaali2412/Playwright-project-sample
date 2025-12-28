@@ -37,7 +37,9 @@ Ensure your `.env` file is located in the root directory. This file stores envir
 ```bash
 npm install dotenv --save-dev
 ```
+### 4. Choose Language
 
+Open your `.env` file and choose language of the running test 'en' for English and 'ar' for Arabic.
 
 ---
 
