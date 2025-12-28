@@ -4,7 +4,7 @@ export class BasePage {
     //MMS
     readonly mmsDropdownSearchInput: Locator;
     readonly mmsDropdownList: Locator;
-    readonly page: Page;
+    page: Page;
     readonly mmsDropdownFirstSearchResult: Locator;
     readonly mmsRefreshTableButton: Locator;
     readonly mmsCloseButtonInToastMessage: Locator;
@@ -42,7 +42,12 @@ export class BasePage {
         await this.mmsSuccessToastMessage.waitFor({ state: 'visible' });
         await expect(this.mmsSuccessToastMessage).toContainText(expectedMessage);
         await this.mmsClickOnCloseButtonInToastMessage();
-    } 
+    }
 
+    async waitForNewTabPageAfterAction(action: () => Promise<void>): Promise<Page> {
+        const newPagePromise = this.page.context().waitForEvent('page');
+        await action();
+        return await newPagePromise;
+    }
 }
 

@@ -23,3 +23,7 @@ export async function waitForURLToBeLoaded(page: Page, urlPart: string | RegExp)
 export async function waitForDetachedElement(locator: Locator, timeout: number = 30) {
     await locator.waitFor({ state: 'detached', timeout: (timeout * 1000)});
 }
+
+export async function waitForDomContentLoaded(page: Page) {
+    await page.waitForLoadState('domcontentloaded');
+}

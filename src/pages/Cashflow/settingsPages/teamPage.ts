@@ -5,8 +5,9 @@ export class TeamPage {
     readonly page: Page;
     readonly unlockUserButton: Locator;
     readonly confirmUnlockButton: Locator;
-    readonly rolesBadge: Locator; 
+    readonly rolesBadge: Locator;
     readonly addNewMemberButton: Locator;
+    readonly memberSkeletonLoader: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -14,6 +15,7 @@ export class TeamPage {
         this.confirmUnlockButton = page.locator('(//button[@data-testid="fdx-button"])[2]');
         this.rolesBadge = page.getByTestId('team-cell-roles');
         this.addNewMemberButton = page.getByTestId('team-button-add');
+        this.memberSkeletonLoader = page.getByTestId('team-loading-skeleton');
     }
 
     async unlockUser(email) {
@@ -30,12 +32,15 @@ export class TeamPage {
     }
 
     async verifyOwnerHasOwnerAndAdminBadge(){
+        await wait.waitForHiddenElement(this.memberSkeletonLoader);
         await assert.assertTextInElement(this.rolesBadge, 'Owner');
         await assert.assertTextInElement(this.rolesBadge, 'Admin');
     }
 
     async clickOnAddNewMemberButton(){
+        await wait.waitForHiddenElement(this.memberSkeletonLoader);
         await ui.click(this.page,this.addNewMemberButton);
     }
+
 
 }

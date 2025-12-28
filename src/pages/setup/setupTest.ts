@@ -9,7 +9,7 @@ export const test = base.extend<{ pom: PageObjectManager }>({
 });
 
 test.beforeEach(async ({ pom }, testInfo) => {
-  await pom.loginPage.navigate();
+  await pom.loginPage.navigateToLoginPage();
   const needsLoginPage = testInfo.annotations.some(a => a.type === 'loginPage');
   if (!needsLoginPage) return;
   await test.step('Navigate to Login Page', async () => {

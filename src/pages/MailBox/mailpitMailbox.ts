@@ -1,8 +1,8 @@
 import { Page, Locator, expect } from '@playwright/test';
 import { ui, wait, assert } from '../../utils/reusables';
+import { BasePage } from '../../utils/Web/BasePage';
 
-export class MailpitMailbox {
-    readonly page: Page;
+export class MailpitMailbox extends BasePage {
     readonly mailpitUrl: string;
     readonly searchBarInput: Locator;
     readonly searchIconButton: Locator;
@@ -12,7 +12,7 @@ export class MailpitMailbox {
     readonly emailBodybutton: Locator;
 
     constructor(page: Page) {
-        this.page = page;
+        super(page);
         this.mailpitUrl = process.env.CASHFLOW_MAIPIT_BASE_URL || '';
         if (!this.mailpitUrl) {
             throw new Error('CASHFLOW_MAIPIT_BASE_URL environment variable is not set');
@@ -30,7 +30,7 @@ export class MailpitMailbox {
     }
 
     async verifyMailpitMailboxPageIsDisplayed() {
-        await assert.assertUrl(this.page, /.*mailpit/);
+        await assert.assertUrlIncluded(this.page, /.*mailpit/);
     }
 
     async reloadInboxUntilEmailIsReceived(email: string, maxTries = 40) {
@@ -52,11 +52,11 @@ export class MailpitMailbox {
     }
 
     async verifyEmailIsReceivedInMailpitMailbox(expectedText: string) {
-        await assert.assertContainText(this.emailSubject, expectedText);
+        await assert.assertTextInElement(this.emailSubject, expectedText);
     }
 
     async waitForInvisibilityOfLoadingSpinner() {
-        await wait.waitForHidden(this.loadingSpinner);
+        await wait.waitForHiddenElement(this.loadingSpinner);
     }
 
     async clickOnFirstEmailInMailbox() {
@@ -67,6 +67,4 @@ export class MailpitMailbox {
     async clickOnEmailBodyButton() {
         await ui.click(this.page,this.emailBodybutton);
     }
-
-
 }

@@ -34,6 +34,7 @@ export class SettingsPage {
 
     async navigateToMembersPage() {
         await ui.click(this.page,this.membersButton);
+        await wait.waitForNetworkIdle(this.page);
     }
 
 }
