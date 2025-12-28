@@ -4,8 +4,9 @@ export class TeamPage {
     readonly page: Page;
     readonly unlockUserButton: Locator;
     readonly confirmUnlockButton: Locator;
-    readonly rolesBadge: Locator; 
+    readonly rolesBadge: Locator;
     readonly addNewMemberButton: Locator;
+    readonly memberSkeletonLoader: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -13,6 +14,7 @@ export class TeamPage {
         this.confirmUnlockButton = page.locator('(//button[@data-testid="fdx-button"])[2]');
         this.rolesBadge = page.getByTestId('team-cell-roles');
         this.addNewMemberButton = page.getByTestId('team-button-add');
+        this.memberSkeletonLoader = page.getByTestId('team-loading-skeleton');
     }
 
     async unlockUser(email) {
@@ -30,14 +32,20 @@ export class TeamPage {
         await this.page.waitForLoadState('networkidle');
     }
 
-    async verifyOwnerHasOwnerAndAdminBadge(){
+    async verifyOwnerHasOwnerAndAdminBadge() {
+        await this.waitInvisibilityOfMemberSkeletonLoader();
         await expect(this.rolesBadge).toBeVisible();
         await expect(this.rolesBadge).toContainText('Owner');
         await expect(this.rolesBadge).toContainText('Admin');
     }
 
-    async clickOnAddNewMemberButton(){
+    async clickOnAddNewMemberButton() {
+        await this.waitInvisibilityOfMemberSkeletonLoader()
         await this.addNewMemberButton.click();
+    }
+
+    async waitInvisibilityOfMemberSkeletonLoader() {
+        await this.memberSkeletonLoader.waitFor({ state: 'hidden' });
     }
 
 }

@@ -1,11 +1,11 @@
 import { Page, Locator, expect } from '@playwright/test';
+import { BasePage } from '../../../../utils/Web/BasePage';
 
-export class ActivationMemberPage {
-    readonly page: Page;
+export class ActivationMemberPage extends BasePage{
     readonly invitedEmailInHeader: Locator;
 
     constructor(page: Page) {
-        this.page = page;
+        super(page);
         this.invitedEmailInHeader = page.getByTestId('formBoxBody').locator('p').first();
     }
 

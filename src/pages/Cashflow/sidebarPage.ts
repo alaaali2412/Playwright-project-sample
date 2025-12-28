@@ -27,6 +27,7 @@ export class SidebarPage {
         this.paymentsLink = this.sidebar.locator('a[href="/payments"]');
         this.beneficiariesLink = this.sidebar.locator('a[href="/beneficiaries"]');
         this.settingsLink = this.sidebar.locator('a[href="/settings"]');
+        this.logoutButton = page.getByTestId('nav-button-logout');
     }
 
     async switchPageLanguage() {
@@ -65,5 +66,9 @@ export class SidebarPage {
     async waitForOtpToBeRemoved(page: Page, timeout = 15000) {
     await page.waitForFunction(() => !window.location.href.includes('otp'), { timeout });
     await page.waitForLoadState('networkidle');
+    }
+
+    async clickOnLogoutButton() {
+        await this.logoutButton.click();
     }
 }

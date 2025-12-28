@@ -10,7 +10,7 @@ export class LoginPage {
     readonly invalidCredentialsError: Locator;
     readonly errorLocator: Locator;
     readonly forgotPasswordLink: Locator;
-    loginWithPayButton: Locator;
+    readonly loginWithPayButton: Locator;
 
     constructor(page: Page) {
         this.page = page
@@ -22,9 +22,9 @@ export class LoginPage {
         this.loginWithPayButton = page.locator('button:has-text("Sign in with Pay"), button:has-text("تسجيل الدخول عبر فودكس Pay")');
     }
 
-    async navigate(){
+    async navigateToLoginPage(){
         await this.page.goto(baseUrl || '/');
-        await this.page.waitForLoadState('networkidle');
+        await this.page.waitForLoadState('domcontentloaded');
     }
 
     async verifyLoginPageIsDisplayed() {
@@ -46,11 +46,11 @@ export class LoginPage {
         await this.loginButton.click();
     }
 
-    loginWithCredentials = async (loginPage, email, password) => {
+    async loginWithCredentials(loginPage, email, password) {
         await loginPage.setEmail(email);
         await loginPage.setPassword(password);
         await loginPage.clickOnLoginButton();
-    };
+    }
 
     async checkDimmedLoginButton() {
         await expect(this.loginButton).toBeDisabled();

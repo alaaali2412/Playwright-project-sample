@@ -10,6 +10,7 @@ export class AddMemberPage {
     readonly sendInviteButton: Locator;
     readonly sendInviteButtonIconLoader: Locator;
     readonly successToastMessage: Locator;
+    readonly memberSkeletonLoader: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -20,6 +21,7 @@ export class AddMemberPage {
         this.sendInviteButton = page.getByRole('button', { name: t('settings.members.addNewMemberSendInviteButton') });
         this.sendInviteButtonIconLoader = page.getByTestId('icon-loader');
         this.successToastMessage = page.getByTestId('toast-item').locator('p');
+        this.memberSkeletonLoader = page.getByTestId('team-loading-skeleton');
     }
 
     async verifyAddMemberPageIsDisplayed() {
@@ -47,5 +49,9 @@ export class AddMemberPage {
     async verifyMemberInvitedSuccessfullyToastMessageIsDisplayed() {
         await expect(this.successToastMessage).toBeVisible();
         await expect(this.successToastMessage).toContainText(t('settings.members.addNewMemberAddedToastMessage'));
+    }
+
+    async waitInvisibilityOfMemberSkeletonLoader() {
+        await this.memberSkeletonLoader.waitFor({ state: 'hidden' });
     }
 }
