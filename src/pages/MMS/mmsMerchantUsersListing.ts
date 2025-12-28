@@ -1,6 +1,7 @@
 import { Locator, Page } from '@playwright/test';
 import { BasePage } from '../../utils/Web/BasePage';
 import mmsValidations from '../../testData/Pay/MMS/mmsValidations';
+import { ui, wait, assert } from '../../utils/reusables';
 
 export class MMSMerchantUsersPage extends BasePage {
 
@@ -28,47 +29,47 @@ export class MMSMerchantUsersPage extends BasePage {
     }
 
     async navigateToMerchantUsersPage() {
-        await this.merchantUsersSidebarLink.click();
-        await this.page.waitForURL('**/customer-portal-users');
+        await ui.click(this.page,this.merchantUsersSidebarLink);
+        await wait.waitForURLToBeLoaded(this.page,'**/customer-portal-users');
     }
 
     async clickOnFilterButton() {
-        await this.filterButton.click();
+        await ui.click(this.page,this.filterButton);
     }
 
     async setEmailFilter(email: string) {
-        await this.emailFilterInput.fill(email);
+        await ui.fillText(this.page,this.emailFilterInput,email);
     }
 
     async clickOnApplyButton() {
-        await this.applyButton.click();
-        await this.page.waitForTimeout(1000);
+        await ui.click(this.page,this.applyButton);
+        await wait.waitForTimeout(this.page,1);
     }
 
     async clickOnThreeDotsMenuButton(email: string) {
         await this.mmsWaitForTableRefreshButtonToBeEnabledAfterLoading();
-        await this.page.waitForTimeout(1000); 
+        await wait.waitForTimeout(this.page,1);
         const rowLocator = this.merchantUsersTableRow.filter({ hasText: email });
         const actionCellLocator = rowLocator.locator('td:last-child');
         await actionCellLocator.scrollIntoViewIfNeeded();
         const threeDotsButtonLocator = rowLocator.getByRole('button').locator('svg');
         if (await threeDotsButtonLocator.isVisible()) {
-            await threeDotsButtonLocator.click();
+            await ui.click(this.page,threeDotsButtonLocator);
         } else {
             throw new Error('Three dots button is not visible or not found.');
         }
     }
 
     async clickOnEnableButton() {
-        await this.threeDotsEnableButton.click();
+        await ui.click(this.page,this.threeDotsEnableButton);
     }
 
     async clickOnResetPasswordButton(){
-        await this.threeDotsResetPasswordButton.click();
+        await ui.click(this.page,this.threeDotsResetPasswordButton);
     }
 
     async clickOnYesConfirmationButton() {
-        await this.yesConfirmationButton.click();
+        await ui.click(this.page,this.yesConfirmationButton);
     }
 
     async verifyOwnerIsEnabled() {

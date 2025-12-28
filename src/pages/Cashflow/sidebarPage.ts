@@ -1,5 +1,6 @@
 import { Locator, Page } from "@playwright/test";
 import { t , LANGUAGE } from "../../utils/translation";
+import { ui, wait, assert } from '../../utils/reusables';
 
 export class SidebarPage {
     readonly page: Page;
@@ -35,32 +36,32 @@ export class SidebarPage {
         const currentLang = await this.page.evaluate(() => document.documentElement.lang);
         if ((LANGUAGE === currentLang))
             return;
-        await this.avatarMenu.click();
-        await this.languageOption.hover();
+        await ui.click(this.page,this.avatarMenu);
+        await ui.hoverOnElement(this.page,this.languageOption);
         if (LANGUAGE === "en")
-            await this.englishLanguageOption.click();
+            await ui.click(this.page,this.englishLanguageOption);
         else
-            await this.arabicLanguageOption.click();
+            await ui.click(this.page,this.arabicLanguageOption);
     }
 
     async navigateToDashboard() {
-        await this.dashboardLink.click();
+        await ui.click(this.page,this.dashboardLink);
     }
 
     async navigateToTransactions() {
-        await this.transactionsLink.click();
+        await ui.click(this.page,this.transactionsLink);
     }
 
     async navigateToPayments() {
-        await this.paymentsLink.click();
+        await ui.click(this.page,this.paymentsLink);
     }
 
     async navigateToBeneficiaries() {
-        await this.beneficiariesLink.click();
+        await ui.click(this.page,this.beneficiariesLink);
     }
 
     async navigateToSettings() {
-        await this.settingsLink.click();
+        await ui.click(this.page,this.settingsLink);
     }
 
     async waitForOtpToBeRemoved(page: Page, timeout = 15000) {

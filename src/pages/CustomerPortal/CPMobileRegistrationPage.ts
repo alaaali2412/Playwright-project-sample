@@ -1,5 +1,6 @@
 import { Locator, Page, expect } from '@playwright/test';
 import { BasePage } from '../../utils/Web/BasePage';
+import { ui, wait, assert } from '../../utils/reusables';
 
 export class CPMobileRegistrationPage extends BasePage {
 
@@ -18,18 +19,17 @@ export class CPMobileRegistrationPage extends BasePage {
     }
 
     async verifyMobileRegistrationPageIsDisplayed() {
-        await this.mobileRegistrationTitle.waitFor({ state: 'visible' });
-        await expect(this.mobileRegistrationTitle).toContainText('Please enter your phone number to receive a One-Time Password (OTP) for login.');
+        await assert.assertTextInElement(this.mobileRegistrationTitle, 'Please enter your phone number to receive a One-Time Password (OTP) for login.');
     }
 
     async setMobileNumber(mobileNumber: string) {
-        await this.mobileNumberInput.pressSequentially(mobileNumber);
-        await this.page.waitForTimeout(1000);
+        await ui.pressSequentiallyOnKeyboard(this.page,this.mobileNumberInput, mobileNumber);
+        await wait.waitForTimeout(this.page,1);
     }
 
     async clickOnSendOtpCodeButton() {
-        await this.inactiveSendOtpCodeButton.waitFor({ state: 'hidden', timeout: 1000 });
-        await this.activeSendOtpCodeButton.click();
+        await wait.waitForHiddenElement(this.inactiveSendOtpCodeButton, 1000);
+        await ui.click(this.page,this.activeSendOtpCodeButton);
     }
 
 }

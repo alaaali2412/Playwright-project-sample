@@ -1,5 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { BasePage } from '../../utils/Web/BasePage';
+import { ui, wait, assert } from '../../utils/reusables';
 
 export class MMSLoginPage extends BasePage{
     readonly emailInput: Locator;
@@ -20,19 +21,18 @@ export class MMSLoginPage extends BasePage{
     }
 
     async navigateToLoginPage() {
-
-        await this.page.goto(this.mmsBaseUrl);
+        await ui.goToURL(this.page, this.mmsBaseUrl);
     }
 
     async setEmail(email: string) {
-        await this.emailInput.fill(email);
+        await ui.fillText(this.page,this.emailInput, email);
     }
 
     async setPassword(password: string) {
-        await this.passwordInput.fill(password);
+        await ui.fillText(this.page,this.passwordInput, password);
     }
 
     async clickOnLoginButton() {
-        await this.loginButton.click();
+        await ui.click(this.page,this.loginButton);
     }
 }

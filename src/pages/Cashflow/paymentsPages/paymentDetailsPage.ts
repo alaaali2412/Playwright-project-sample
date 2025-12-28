@@ -1,5 +1,6 @@
 import { Locator, Page, expect, test } from "@playwright/test";
 import { t } from "../../../utils/translation";
+import { ui, wait, assert } from '../../../utils/reusables';
 
 export class PaymentDetailsPage {
     readonly page: Page;
@@ -19,25 +20,25 @@ export class PaymentDetailsPage {
     }
 
     async assertReceiverBeneficiaryNameAppearsInPaymentDetails() {
-        await expect(this.receiverBeneficiaryName).toBeVisible();
+        await assert.assertVisibleElement(this.receiverBeneficiaryName);
     }
 
     async selectFirstBeneficiaryFromList() {
-        await this.listedBeneficiaries.first().click();
+        await ui.click(this.page,this.listedBeneficiaries.first());
         await this.page.waitForTimeout(500);
     }
 
     async fillAmountInput(amount: string) {
-        await this.amountInput.pressSequentially(amount+'00');
+        await ui.pressSequentiallyOnKeyboard(this.page,this.amountInput, amount+'00');        
     }
 
     async clickOnContinueButton() {
-        await this.continueButton.click();
-        await this.page.waitForLoadState('networkidle');
+        await ui.click(this.page,this.continueButton);
+        await wait.waitForNetworkIdle(this.page);
     }
 
     async verifyPaymentIsSubmittedForApproval() {
-        await expect(this.successMessage).toContainText(t('payments.successApprovalPayment'));
+        await assert.assertTextInElement(this.successMessage, t('payments.successApprovalPayment'));  
     }
 
 }

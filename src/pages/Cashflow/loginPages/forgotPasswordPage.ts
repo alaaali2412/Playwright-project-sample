@@ -1,5 +1,7 @@
 import { Locator, Page, expect,test } from "@playwright/test";
 import { t } from '../../../utils/translation';
+import { ui, wait, assert } from '../../../utils/reusables';
+
 
 export class ForgotPasswordPage {
     readonly page: Page;
@@ -16,20 +18,20 @@ export class ForgotPasswordPage {
     }
 
     async verifyForgotPasswordPageIsDisplayed() {
-        await expect(this.pageTitle).toBeVisible();
-        await expect(this.pageTitle).toContainText(t('login.forgotPasswordTitle'));
+        await assert.assertVisibleElement(this.pageTitle);
+        await assert.assertTextInElement(this.pageTitle, t('login.forgotPasswordTitle'));
     }
 
     async setEmail(email: string) {
-        await this.emailInput.fill(email);
+        await ui.fillText(this.page,this.emailInput, email);
     }
 
     async clickOnSubmitButton() {
-        await this.submitButton.click();
+        await ui.click(this.page,this.submitButton);
     }
 
     async verifySuccessMessageIsDisplayed(email: string) {
-        await expect(this.successMessage).toHaveText(email);
+        await assert.assertTextInElement(this.successMessage, email);
     }
     
 }

@@ -1,5 +1,7 @@
 import { Locator, Page, expect } from '@playwright/test';
 import { t } from '../../../utils/translation';
+import { ui, wait, assert } from '../../../utils/reusables';
+
 
 
 export class OtpPage {
@@ -21,33 +23,32 @@ export class OtpPage {
     }
 
     async verifyOtpPageIsDisplayed() {
-        await this.page.waitForURL('**/verify-otp');
+        await wait.waitForURLToBeLoaded(this.page, /.*verify-otp/);
     }
 
     async verifyOtpWindowIsDisplayed() {
-        await expect(this.otpPageTitle).toBeVisible();
+        await assert.assertVisibleElement(this.otpPageTitle);
     }
 
     async setOtp(otp: string) {
         for (let i = 0; i < otp.length; i++) {
-            await this.OtpInput.nth(i).fill(otp[i]);
+            await ui.fillText(this.page,this.OtpInput.nth(i), otp[i]);
         }
-        await this.page.waitForLoadState('networkidle');
+        await wait.waitForNetworkIdle(this.page);
     }
 
     async checkInvalidOtpError() {
-        await expect(this.errorMessage).toBeVisible();
-        await expect(this.errorMessage).toContainText(t('otp.invalidOtpError'));
+        await assert.assertTextInElement(this.errorMessage, t('otp.invalidOtpError'));
     }
 
     async checkLockedAccountError() {
-        await expect(this.errorMessage).toBeVisible();
-        await expect(this.errorMessage).toContainText(t('login.lockedAccountError'));
+        await assert.assertTextInElement(this.errorMessage, t('login.lockedAccountError'));
     }
 
     async clickOnUpdatePhoneNumberLink() {
-        await this.updatePhoneNumberLink.click();
-        await this.confirmUpdatePhoneNumberButton.click();
+        await ui.click(this.page,this.updatePhoneNumberLink);
+        await wait.waitForNetworkIdle(this.page);
+        await ui.click(this.page,this.confirmUpdatePhoneNumberButton);
     }
 
 }

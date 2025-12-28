@@ -1,4 +1,6 @@
 import { Page, Locator, expect } from '@playwright/test';
+import { ui, wait, assert } from '../../../utils/reusables';
+
 
 export class NonWhitelistedBusinessPage {
     readonly page: Page;
@@ -10,8 +12,8 @@ export class NonWhitelistedBusinessPage {
     }
 
     async verifyNonWhitelistedPageIsDisplayed() {
-        await this.page.waitForURL(/.*thank-you-for-your-interest/);
-        await expect(this.thankYouImage).toBeVisible();
+        await wait.waitForURLToBeLoaded(this.page, /.*thank-you-for-your-interest/);
+        await assert.assertVisibleElement(this.thankYouImage);
     }
 
 }
