@@ -1,5 +1,5 @@
 import { Locator, Page, expect,test } from "@playwright/test";
-import { t } from '../../translation';
+import { t } from '../../../utils/translation';
 
 export class ForgotPasswordPage {
     readonly page: Page;
@@ -7,11 +7,8 @@ export class ForgotPasswordPage {
     readonly emailInput: Locator;
     readonly submitButton: Locator;
     readonly successMessage: Locator;
-    private locale: string;
-
     constructor(page: Page) {
         this.page = page;
-        this.locale = test.info().project.use.locale || 'en';
         this.pageTitle = page.locator('h1');
         this.emailInput = page.locator('[name="email"]')
         this.submitButton = page.locator('button[data-testid="fdx-button"]');
@@ -20,7 +17,7 @@ export class ForgotPasswordPage {
 
     async verifyForgotPasswordPageIsDisplayed() {
         await expect(this.pageTitle).toBeVisible();
-        await expect(this.pageTitle).toContainText(t('login.forgotPassword.title', this.locale));
+        await expect(this.pageTitle).toContainText(t('login.forgotPasswordTitle'));
     }
 
     async setEmail(email: string) {

@@ -1,5 +1,5 @@
 import { Locator, Page, expect, test } from "@playwright/test";
-import { t } from "../../../translation";
+import { t } from "../../../utils/translation";
 
 export class ApprovalRulesPage {
     readonly page: Page;
@@ -12,6 +12,8 @@ export class ApprovalRulesPage {
     readonly approverDropdown: Locator;
     readonly approverOption: Locator;
     readonly successMessage: Locator;
+    readonly listedApprovalRules: Locator;
+    readonly approvalRuleAmount: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -24,10 +26,12 @@ export class ApprovalRulesPage {
         this.approverDropdown = page.getByTestId('fdx-input-select-trigger');
         this.approverOption = page.locator('li[data-testid="fdx-input-select-option"]');
         this.successMessage= page.locator('p.the-toaster__title');
+        this.listedApprovalRules = page.locator('[data-testid*="approval-rule-card"]');
+        this.approvalRuleAmount = page.locator('span[data-v-1edb77b4]');
     }
 
     async verifyApprovalRulesPageIsDisplayed() {
-        await expect(this.approvalRulesPageTitle).toHaveText(t('settings.approvalRules.approvalRulesTitle', this.locale), { timeout: 15000 });
+        await expect(this.approvalRulesPageTitle).toHaveText(t('settings.approvalRules.approvalRulesTitle'), { timeout: 15000 });
         await this.page.waitForLoadState('networkidle');
     }
 
@@ -48,7 +52,7 @@ export class ApprovalRulesPage {
     }
 
     async verifyAmountErrorMessage() {
-        await expect(this.amountErrorMessage).toContainText(t('settings.approvalRules.approvalRulesAmountErrorMessage', this.locale), { timeout: 15000 });
+        await expect(this.amountErrorMessage).toContainText(t('settings.approvalRules.approvalRulesAmountErrorMessage'), { timeout: 15000 });
     }
 
     async selectApproverForRule(){
@@ -60,7 +64,26 @@ export class ApprovalRulesPage {
     }
 
     async verifyApprovalRuleSavedSuccessfully() {
-        await expect(this.successMessage).toContainText(t('settings.approvalRules.approvalRulesAddedMessage', this.locale));
+        await expect(this.successMessage).toContainText(t('settings.approvalRules.approvalRulesAddedMessage'));
+    }
+
+    async takeFirstApprovalRuleAmount(){
+        return await this.approvalRuleAmount.first().innerText();
+    }
+
+    async verifyAtLeastOneApprovalRuleExists() {
+        let approvalRuleAmount="1000";
+        if (await this.listedApprovalRules.count() === 0) {
+            await this.clickOnAddNewRuleButton();
+            await this.setAmountInput(approvalRuleAmount);
+            await this.selectApproverForRule();
+            await this.clickOnSaveRuleButton();
+            await this.verifyApprovalRuleSavedSuccessfully();
+        }
+        else {
+            approvalRuleAmount= await this.takeFirstApprovalRuleAmount();
+        }
+        return approvalRuleAmount;
     }
 
 }

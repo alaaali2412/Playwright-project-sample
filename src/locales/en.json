@@ -11,7 +11,7 @@
     "welcomeMessage": "Good"
   },
   "login": {
-    "forgotPassword.title": "Forgot Password",
+    "forgotPasswordTitle": "Forgot Password",
     "lockedAccountError": "Your account has been locked"
   },
   "settings": {
@@ -37,5 +37,9 @@
     "sendMoneyButton": "Send Money",
     "deleteBeneficiaryButton": "Delete Beneficiary",
     "beneficiaryDeletedToastMessage": "Beneficiary deleted successfully"
+  },
+  "payments": {
+    "title": "Payments",
+    "successApprovalPayment": "Payment has been submitted for approval"
   }
 }

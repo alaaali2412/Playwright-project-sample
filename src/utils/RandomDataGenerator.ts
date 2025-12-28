@@ -1,5 +1,4 @@
 import { faker } from '@faker-js/faker';
-//import { Page } from '@playwright/test';
 
 export class RandomDataGenerator {
 
@@ -23,4 +22,9 @@ export class RandomDataGenerator {
         return faker.company.name();
 
     }
+
+    static generateRandomValidAmount(min: number, max: number): string {
+        return faker.number.int({ min, max }).toString();
+    }
+
 }

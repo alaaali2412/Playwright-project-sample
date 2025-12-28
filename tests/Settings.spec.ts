@@ -1,9 +1,9 @@
-import { test } from '../src/pages/Cashflow/pageObjectManager';
+import { test } from '../src/pages/setup/setupTest';
 import userCredentials from '../src/testData/Cashflow/userCredentials';
 
 test.describe('Settings Tests @SettingsFeature', () => {
 
-    test('Unlock locked user @UnlockUser', async ({ pom }) => {
+    test('@loginPage Unlock locked user @UnlockUser', async ({ pom }) => {
 
         await test.step('Login via Pay button', async () => {
             await pom.loginPage.clickLoginWithPayButton();

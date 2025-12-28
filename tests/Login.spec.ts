@@ -1,9 +1,9 @@
-import { test } from '../src/pages/Cashflow/pageObjectManager';
+import { test } from '../src/pages/setup/setupTest';
 import userCredentials from '../src/testData/Cashflow/userCredentials';
 
-test.describe('Login Tests @LoginFeature', () => {
+test.describe('@loginPage Login Tests @LoginFeature', () => {
 
-    test('EE-321 EE-365 EE-390 Valid Login Test @ValidLogin', async ({ pom }) => {
+    test('EE-321 EE-365 EE-390 Valid Login Test @ValidLogin', async ({ pom}) => {
         await test.step('Check Login Button is Disabled by default', async () => {
             await pom.loginPage.checkDimmedLoginButton();
         });
@@ -54,7 +54,7 @@ test.describe('Login Tests @LoginFeature', () => {
         });
     });
 
-    test('EE-370 Wrong OTP input @WrongOTP', async ({ pom}) => {
+    test('EE-370 Wrong OTP input @WrongOTP', async ({ pom }) => {
         await test.step('Check Login Button is Disabled by default', async () => {
             await pom.loginPage.checkDimmedLoginButton();
         });

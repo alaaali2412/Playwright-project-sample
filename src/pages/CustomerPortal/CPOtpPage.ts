@@ -1,5 +1,5 @@
 import { Locator, Page, expect, test } from '@playwright/test';
-import { t } from '../../translation';
+import { t } from '../../utils/translation';
 
 export class CPOtpPage {
     readonly page: Page;
@@ -30,4 +30,5 @@ export class CPOtpPage {
         await this.page.waitForLoadState('networkidle');
 
     }
+
 }

@@ -1,9 +1,8 @@
 import { Locator, Page, expect, test } from "@playwright/test";
-import { t } from "../../../translation";
+import { t } from "../../../utils/translation";
 
 export class ViewBeneficiaryPage {
     readonly page: Page;
-    private locale: string;
     readonly beneficiaryDetailsSection: Locator;
     readonly sendMoneyButton: Locator;
     readonly threeDotsButton: Locator;
@@ -13,11 +12,10 @@ export class ViewBeneficiaryPage {
 
     constructor(page: Page) {
         this.page = page;
-        this.locale = test.info().project.use.locale || 'en';
         this.beneficiaryDetailsSection = page.getByTestId('beneficiaries-details-content');
-        this.sendMoneyButton = page.locator(`text=${t('beneficiary.sendMoneyButton', this.locale)}`);
+        this.sendMoneyButton = page.locator(`text=${t('beneficiary.sendMoneyButton')}`);
         this.threeDotsButton = page.locator('button[data-v-aa77eba5]');
-        this.deleteBeneficiaryButton = page.locator('button', {hasText: t('beneficiary.deleteBeneficiaryButton', this.locale),});
+        this.deleteBeneficiaryButton = page.locator('button', {hasText: t('beneficiary.deleteBeneficiaryButton')});
         this.confirmDeleteButton = page.getByTestId('beneficiaries-modal-button-confirm');
         this.successMessage = page.locator('p.the-toaster__title');
     }
@@ -44,7 +42,7 @@ export class ViewBeneficiaryPage {
     }
 
     async verifyBeneficiaryDeletedSuccessfully() {
-        await expect(this.successMessage).toContainText(t('beneficiary.beneficiaryDeletedToastMessage', this.locale));
+        await expect(this.successMessage).toContainText(t('beneficiary.beneficiaryDeletedToastMessage'));
     }
 
     async verifyBeneficiaryNotDeleted() {

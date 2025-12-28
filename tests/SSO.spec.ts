@@ -1,4 +1,4 @@
-import { test } from '../src/pages/Cashflow/pageObjectManager';
+import { test } from '../src/pages/setup/setupTest';
 import userCredenials from '../src/testData/Cashflow/userCredentials'
 import mmsCredentials from '../src/testData/Pay/MMS/mmsCredentials';
 import cpCredentials from '../src/testData/Pay/CP/cpCredentials';
@@ -178,7 +178,8 @@ test.describe('SSO login @SSOFeature', () => {
             });
 
             await test.step('Navigate to cashflow login Page URL and click on sign in with pay', async () => {
-                await pom.loginPage.navigateAndVerifyLoginPage();
+                await pom.loginPage.navigateToLoginPage();
+                await pom.loginPage.verifyLoginPageIsDisplayed();
                 await pom.loginPage.clickLoginWithPayButton();
             });
 
@@ -302,7 +303,7 @@ test.describe('SSO login @SSOFeature', () => {
             });
         });
 
-    test.only('EE-1362, Verify user is directed to a holding page when f5 account number is not whitelisted', async ({ pom }) => {
+    test('EE-1362, Verify user is directed to a holding page when f5 account number is not whitelisted', async ({ pom }) => {
         businessName = 'NonWhitelisted Cashflow Auto ' + RandomDataGenerator.generateRandomFirstName() + RandomDataGenerator.generateRandomNumber(4);
         ownerEmail = RandomDataGenerator.generateRandomFirstName().toLowerCase() + RandomDataGenerator.generateRandomNumber(5) + '@maildrop.cc';
 
@@ -376,7 +377,8 @@ test.describe('SSO login @SSOFeature', () => {
         });
 
         await test.step('Navigate to cashflow login Page URL and click on sign in with pay', async () => {
-            await pom.loginPage.navigateAndVerifyLoginPage();
+            await pom.loginPage.navigateToLoginPage();
+            await pom.loginPage.verifyLoginPageIsDisplayed();
             await pom.loginPage.clickLoginWithPayButton();
         });
 

@@ -1,9 +1,8 @@
 import {Page, expect, test, Locator} from "@playwright/test";
-import { t } from "../../../../translation";
+import { t } from "../../../../utils/translation";
 
 export class AddMemberPage {
     readonly page: Page;
-    readonly locale:string;
     readonly addMemberHeader: Locator;
     readonly emailInputField: Locator
     readonly nameInputField: Locator
@@ -15,13 +14,12 @@ export class AddMemberPage {
 
     constructor(page: Page) {
         this.page = page;
-        this.locale = test.info().project.use.locale || 'en';
         this.addMemberHeader = page.getByTestId('formBoxBody').locator('h3');
         this.emailInputField = page.getByRole('textbox', { name: 'name@business.com' })
         this.nameInputField = page.locator('input[name="name"]')
         this.firstRoleCheckbox = page.locator('.text-primary-300').first();
-        this.sendInviteButton = page.getByRole('button', { name: t('settings.members.addNewMemberSendInviteButton', this.locale)});
-        this.sendInviteButtonIconLoader = page.getByTestId('icon-loader');  
+        this.sendInviteButton = page.getByRole('button', { name: t('settings.members.addNewMemberSendInviteButton') });
+        this.sendInviteButtonIconLoader = page.getByTestId('icon-loader');
         this.successToastMessage = page.getByTestId('toast-item').locator('p');
         this.memberSkeletonLoader = page.getByTestId('team-loading-skeleton');
     }
@@ -50,7 +48,7 @@ export class AddMemberPage {
 
     async verifyMemberInvitedSuccessfullyToastMessageIsDisplayed() {
         await expect(this.successToastMessage).toBeVisible();
-        await expect(this.successToastMessage).toContainText(t('settings.members.addNewMemberAddedToastMessage', this.locale));
+        await expect(this.successToastMessage).toContainText(t('settings.members.addNewMemberAddedToastMessage'));
     }
 
     async waitInvisibilityOfMemberSkeletonLoader() {
