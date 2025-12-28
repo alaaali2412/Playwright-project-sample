@@ -14,12 +14,12 @@ export class MMSOtpPage {
     }
 
     async verifyMMSOtpPageIsDisplayed() {
-        await wait.waitForURL(this.page, /.*\/otp\/.*/);
-        await wait.waitForVisible(this.otpTitle);
+        await wait.waitForURLToBeLoaded(this.page, /.*\/otp\/.*/);
+        await wait.waitForVisibleElement(this.otpTitle);
     }
 
     async enterOtpCode(otpCode: string) {
-        await ui.pressSequentially(this.page,this.otpInputBoxes, otpCode);
+        await ui.pressSequentiallyOnKeyboard(this.page,this.otpInputBoxes, otpCode);
     }
 
 }

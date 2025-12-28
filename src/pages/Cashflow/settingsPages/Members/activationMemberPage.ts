@@ -11,11 +11,11 @@ export class ActivationMemberPage {
     }
 
     async verifyActivationMemberPageIsDisplayed() {
-        await assert.assertUrl(this.page, /\/invitations\//);
+        await assert.assertUrlIncluded(this.page, /\/invitations\//);
         await wait.waitForNetworkIdle(this.page);
     }
 
     async verifyInvitedEmailIsDisplayedInHeader(email: string) {
-        await assert.assertContainText(this.invitedEmailInHeader, email);
+        await assert.assertTextInElement(this.invitedEmailInHeader, email);
     }
 }

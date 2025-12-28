@@ -19,16 +19,16 @@ export class CPMobileRegistrationPage extends BasePage {
     }
 
     async verifyMobileRegistrationPageIsDisplayed() {
-        await assert.assertContainText(this.mobileRegistrationTitle, 'Please enter your phone number to receive a One-Time Password (OTP) for login.');
+        await assert.assertTextInElement(this.mobileRegistrationTitle, 'Please enter your phone number to receive a One-Time Password (OTP) for login.');
     }
 
     async setMobileNumber(mobileNumber: string) {
-        await ui.pressSequentially(this.page,this.mobileNumberInput, mobileNumber);
+        await ui.pressSequentiallyOnKeyboard(this.page,this.mobileNumberInput, mobileNumber);
         await wait.waitForTimeout(this.page,1);
     }
 
     async clickOnSendOtpCodeButton() {
-        await wait.waitForHidden(this.inactiveSendOtpCodeButton, 1000);
+        await wait.waitForHiddenElement(this.inactiveSendOtpCodeButton, 1000);
         await ui.click(this.page,this.activeSendOtpCodeButton);
     }
 

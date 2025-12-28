@@ -15,7 +15,7 @@ export class PaymentsPage {
 
     async verifyPaymentsPageIsDisplayed() {
         await wait.waitForNetworkIdle(this.page);
-        await assert.assertContainText(this.paymentsPageTitle, t('payments.title'));
+        await assert.assertTextInElement(this.paymentsPageTitle, t('payments.title'));
     }
 
     async clickOnSendMoneyButton() {

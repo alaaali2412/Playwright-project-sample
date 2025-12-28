@@ -36,7 +36,7 @@ export class SidebarPage {
         if ((LANGUAGE === currentLang))
             return;
         await ui.click(this.page,this.avatarMenu);
-        await ui.hover(this.page,this.languageOption);
+        await ui.hoverOnElement(this.page,this.languageOption);
         if (LANGUAGE === "en")
             await ui.click(this.page,this.englishLanguageOption);
         else

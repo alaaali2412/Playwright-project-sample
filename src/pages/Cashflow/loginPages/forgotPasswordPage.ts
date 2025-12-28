@@ -18,8 +18,8 @@ export class ForgotPasswordPage {
     }
 
     async verifyForgotPasswordPageIsDisplayed() {
-        await assert.assertVisible(this.pageTitle);
-        await assert.assertContainText(this.pageTitle, t('login.forgotPasswordTitle'));
+        await assert.assertVisibleElement(this.pageTitle);
+        await assert.assertTextInElement(this.pageTitle, t('login.forgotPasswordTitle'));
     }
 
     async setEmail(email: string) {
@@ -31,7 +31,7 @@ export class ForgotPasswordPage {
     }
 
     async verifySuccessMessageIsDisplayed(email: string) {
-        await assert.assertContainText(this.successMessage, email);
+        await assert.assertTextInElement(this.successMessage, email);
     }
     
 }

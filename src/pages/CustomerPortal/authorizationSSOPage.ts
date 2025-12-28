@@ -14,7 +14,7 @@ export class AuthorizationSsoPage {
     }
 
     async verifyAuthorizationPageIsDisplayed() {
-        await assert.assertVisible(this.authorizationTitle);
+        await assert.assertVisibleElement(this.authorizationTitle);
     }
 
     async clickOnAuthorizeButton() {

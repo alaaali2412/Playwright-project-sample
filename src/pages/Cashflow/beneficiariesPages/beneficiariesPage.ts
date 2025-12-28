@@ -39,7 +39,7 @@ export class BeneficiariesPage {
     }
 
     async verifyBeneficiaryPageIsDisplayed() {
-        await assert.assertUrl(this.page, /.*beneficiaries/);
+        await assert.assertUrlIncluded(this.page, /.*beneficiaries/);
     }
 
     async addNewBeneficiary() {
@@ -61,23 +61,23 @@ export class BeneficiariesPage {
     }
 
     async assertWrongNameErrorMessage() {
-        await assert.assertVisible(this.wrongNameErrorMessage);
+        await assert.assertVisibleElement(this.wrongNameErrorMessage);
     }
 
     async assertWrongIbanErrorMessage() {
-        await assert.assertVisible(this.wrongIbanErrorMessage);
+        await assert.assertVisibleElement(this.wrongIbanErrorMessage);
     }
 
     async assertDimmedSaveButton() {
-        await assert.assertDisabled(this.saveButton);
+        await assert.assertDisabledElement(this.saveButton);
     }
 
     async successIbanValidation(beneficiaryIban: string) {
-        await assert.assertVisible(this.successIbanValidationMessage);
+        await assert.assertVisibleElement(this.successIbanValidationMessage);
     }
 
     async verifyBeneficiaryAddedSuccessfully() {
-        await assert.assertContainText(this.successMessage, t('beneficiary.beneficiaryAddedToastMessage'));
+        await assert.assertTextInElement(this.successMessage, t('beneficiary.beneficiaryAddedToastMessage'));
     }
 
     async openBeneficiaryDetails(beneficiary: Locator) {
@@ -85,16 +85,16 @@ export class BeneficiariesPage {
         await wait.waitForNetworkIdle(this.page);}
 
     async getFirstBeneficiaryData(): Promise<string[]> {
-        let name = await ui.getInnerText(this.BeneficiaryName.first());
-        let accountTitle = await ui.getInnerText(this.BeneficiaryAccountTitle.first());
-        let accountData = await ui.getInnerText(this.BeneficiaryIban.first());
+        let name = await ui.getTextFromElement(this.BeneficiaryName.first());
+        let accountTitle = await ui.getTextFromElement(this.BeneficiaryAccountTitle.first());
+        let accountData = await ui.getTextFromElement(this.BeneficiaryIban.first());
         const [bankName, iban] = accountData.split('•').map(part => part.trim());
         return [name, accountTitle, bankName, iban];
     }
 
     async searchBeneficiary(searchInput: string) {
         await ui.fillText(this.page,this.searchBeneficiaryInput, searchInput);
-        await ui.pressKey(this.page,this.searchBeneficiaryInput, 'Enter');
+        await ui.pressKeyOnKeyboard(this.page,this.searchBeneficiaryInput, 'Enter');
         await wait.waitForTimeout(this.page, 5);
     }
 

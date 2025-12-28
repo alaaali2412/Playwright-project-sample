@@ -23,7 +23,7 @@ export class CPLoginPage {
   }
 
   async verifyCPLoginPageIsDisplayed() {
-    await assert.assertVisible(this.loginHeader);
+    await assert.assertVisibleElement(this.loginHeader);
   }
 
   async setEmail(email: string) {

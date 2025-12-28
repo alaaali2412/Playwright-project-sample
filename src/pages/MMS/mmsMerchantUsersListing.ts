@@ -30,7 +30,7 @@ export class MMSMerchantUsersPage extends BasePage {
 
     async navigateToMerchantUsersPage() {
         await ui.click(this.page,this.merchantUsersSidebarLink);
-        await wait.waitForURL(this.page,'**/customer-portal-users');
+        await wait.waitForURLToBeLoaded(this.page,'**/customer-portal-users');
     }
 
     async clickOnFilterButton() {

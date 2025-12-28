@@ -36,7 +36,7 @@ export class CPResetPasswordPage extends BasePage {
     }
 
     async verifyResetPasswordPageIsDisplayed() {
-        await assert.assertContainText(this.passwordChangedMessage, 'Your password has been changed successfully');
+        await assert.assertTextInElement(this.passwordChangedMessage, 'Your password has been changed successfully');
     }
 
 }

@@ -30,7 +30,7 @@ export class LoginPage {
 
     async verifyLoginPageIsDisplayed() {
         await test.step('Navigate and verify Login Page URL', async () => {
-           await assert.assertUrl(this.page, /.*login/);
+           await assert.assertUrlIncluded(this.page, /.*login/);
         });
     }
 
@@ -43,7 +43,7 @@ export class LoginPage {
     }
 
     async clickOnLoginButton() {
-        await assert.assertEnabled(this.loginButton);
+        await assert.assertEnabledElement(this.loginButton);
         await ui.click(this.page,this.loginButton);
     }
 
@@ -68,12 +68,12 @@ export class LoginPage {
         // Assert that the response status is 401 Unauthorized
         expect(response.status()).toBe(401);
         // Assert that the error message is displayed
-        await assert.assertVisible(this.errorLocator);
-        await assert.assertUrl(this.page, /login/);
+        await assert.assertVisibleElement(this.errorLocator);
+        await assert.assertUrlIncluded(this.page, /login/);
     }
 
     async verifyForgotPasswordLinkIsVisible() {
-        await assert.assertVisible(this.forgotPasswordLink);
+        await assert.assertVisibleElement(this.forgotPasswordLink);
     }
 
     async clickOnForgotPasswordLink() {

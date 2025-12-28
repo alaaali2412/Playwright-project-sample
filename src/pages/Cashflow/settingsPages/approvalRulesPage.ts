@@ -32,7 +32,7 @@ export class ApprovalRulesPage {
     }
 
     async verifyApprovalRulesPageIsDisplayed() {
-        await assert.assertContainText(this.approvalRulesPageTitle, t('settings.approvalRules.approvalRulesTitle'));
+        await assert.assertTextInElement(this.approvalRulesPageTitle, t('settings.approvalRules.approvalRulesTitle'));
         await wait.waitForNetworkIdle(this.page);
     }
 
@@ -41,7 +41,7 @@ export class ApprovalRulesPage {
     }
 
     async checkDimmedSaveRuleButton() {
-        await assert.assertDisabled(this.saveRuleButton);
+        await assert.assertDisabledElement(this.saveRuleButton);
     }
 
     async setAmountInput(amount: string) {
@@ -53,7 +53,7 @@ export class ApprovalRulesPage {
     }
 
     async verifyAmountErrorMessage() {
-        await assert.assertContainText(this.amountErrorMessage, t('settings.approvalRules.approvalRulesAmountErrorMessage'));
+        await assert.assertTextInElement(this.amountErrorMessage, t('settings.approvalRules.approvalRulesAmountErrorMessage'));
     }
 
     async selectApproverForRule(){
@@ -65,11 +65,11 @@ export class ApprovalRulesPage {
     }
 
     async verifyApprovalRuleSavedSuccessfully() {
-        await assert.assertContainText(this.successMessage, t('settings.approvalRules.approvalRulesAddedMessage'));
+        await assert.assertTextInElement(this.successMessage, t('settings.approvalRules.approvalRulesAddedMessage'));
     }
 
     async takeFirstApprovalRuleAmount(){
-        return await ui.getInnerText(this.approvalRuleAmount.first());
+        return await ui.getTextFromElement(this.approvalRuleAmount.first());
     }
 
     async verifyAtLeastOneApprovalRuleExists() {

@@ -12,8 +12,8 @@ export class NonWhitelistedBusinessPage {
     }
 
     async verifyNonWhitelistedPageIsDisplayed() {
-        await wait.waitForURL(this.page, /.*thank-you-for-your-interest/);
-        await assert.assertVisible(this.thankYouImage);
+        await wait.waitForURLToBeLoaded(this.page, /.*thank-you-for-your-interest/);
+        await assert.assertVisibleElement(this.thankYouImage);
     }
 
 }

@@ -23,11 +23,11 @@ export class OtpPage {
     }
 
     async verifyOtpPageIsDisplayed() {
-        await wait.waitForURL(this.page, /.*verify-otp/);
+        await wait.waitForURLToBeLoaded(this.page, /.*verify-otp/);
     }
 
     async verifyOtpWindowIsDisplayed() {
-        await assert.assertVisible(this.otpPageTitle);
+        await assert.assertVisibleElement(this.otpPageTitle);
     }
 
     async setOtp(otp: string) {
@@ -38,11 +38,11 @@ export class OtpPage {
     }
 
     async checkInvalidOtpError() {
-        await assert.assertContainText(this.errorMessage, t('otp.invalidOtpError'));
+        await assert.assertTextInElement(this.errorMessage, t('otp.invalidOtpError'));
     }
 
     async checkLockedAccountError() {
-        await assert.assertContainText(this.errorMessage, t('login.lockedAccountError'));
+        await assert.assertTextInElement(this.errorMessage, t('login.lockedAccountError'));
     }
 
     async clickOnUpdatePhoneNumberLink() {

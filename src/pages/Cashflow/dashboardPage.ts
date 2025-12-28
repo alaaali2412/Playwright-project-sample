@@ -13,7 +13,7 @@ export class DashboardPage {
 
     async verifyDashboardPageIsDisplayed() {
         await wait.waitForNetworkIdle(this.page);
-        await assert.assertContainText(this.dashboardTextTitle, t('dashboard.welcomeMessage'));
+        await assert.assertTextInElement(this.dashboardTextTitle, t('dashboard.welcomeMessage'));
     }
 
 }

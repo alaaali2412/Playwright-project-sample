@@ -49,11 +49,11 @@ export class TempMailDropMailboxPage extends BasePage {
   }
 
   async verifyResetPasswordEmailIsReceived(expectedText: string) {
-    await assert.assertContainText(this.emailIframe, expectedText);     
+    await assert.assertTextInElement(this.emailIframe, expectedText);     
   }
 
   async clickOnEmailBodyButton() {
-    await wait.waitForVisible(this.iframe);
+    await wait.waitForVisibleElement(this.iframe);
     await ui.click(this.page,this.emailbodyButton);
   }
 }

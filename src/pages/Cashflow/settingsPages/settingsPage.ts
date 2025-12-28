@@ -20,7 +20,7 @@ export class SettingsPage {
     }
 
     async verifySettingsPageIsDisplayed() {
-        await assert.assertUrl(this.page, /.*settings/);
+        await assert.assertUrlIncluded(this.page, /.*settings/);
     }
 
     async navigateToApprovalRulesPage() {

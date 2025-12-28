@@ -22,7 +22,7 @@ export class ViewBeneficiaryPage {
     }
 
     async verifyViewBeneficiaryPageIsDisplayed() {
-        await assert.assertVisible(this.beneficiaryDetailsSection);
+        await assert.assertVisibleElement(this.beneficiaryDetailsSection);
     }
 
     async clickSendMoneyButton() {
@@ -40,11 +40,11 @@ export class ViewBeneficiaryPage {
     }
 
     async verifyBeneficiaryDeletedSuccessfully() {
-        await assert.assertContainText(this.successMessage, t('beneficiary.beneficiaryDeletedToastMessage'));
+        await assert.assertTextInElement(this.successMessage, t('beneficiary.beneficiaryDeletedToastMessage'));
     }
 
     async verifyBeneficiaryNotDeleted() {
-        await assert.assertHidden(this.successMessage);
+        await assert.assertHiddenElement(this.successMessage);
     }
 
 }

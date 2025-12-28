@@ -20,7 +20,7 @@ export class PaymentDetailsPage {
     }
 
     async assertReceiverBeneficiaryNameAppearsInPaymentDetails() {
-        await assert.assertVisible(this.receiverBeneficiaryName);
+        await assert.assertVisibleElement(this.receiverBeneficiaryName);
     }
 
     async selectFirstBeneficiaryFromList() {
@@ -29,7 +29,7 @@ export class PaymentDetailsPage {
     }
 
     async fillAmountInput(amount: string) {
-        await ui.pressSequentially(this.page,this.amountInput, amount+'00');        
+        await ui.pressSequentiallyOnKeyboard(this.page,this.amountInput, amount+'00');        
     }
 
     async clickOnContinueButton() {
@@ -38,7 +38,7 @@ export class PaymentDetailsPage {
     }
 
     async verifyPaymentIsSubmittedForApproval() {
-        await assert.assertContainText(this.successMessage, t('payments.successApprovalPayment'));  
+        await assert.assertTextInElement(this.successMessage, t('payments.successApprovalPayment'));  
     }
 
 }

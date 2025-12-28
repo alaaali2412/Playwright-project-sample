@@ -39,10 +39,10 @@ export class MMSMerchantListingPage extends BasePage {
 
     async clickOnSaveButton() {
         await wait.waitForTimeout(this.page,1);
-        await assert.assertEnabled(this.saveButton);
+        await assert.assertEnabledElement(this.saveButton);
         await ui.click(this.page,this.saveButton);
         await wait.waitForTimeout(this.page,2);
-        await wait.waitForDetached(this.savebuttonLoading);
+        await wait.waitForDetachedElement(this.savebuttonLoading);
     }
 
     async verifyMerchantIsAddedSuccessfully() {

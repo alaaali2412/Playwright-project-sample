@@ -16,11 +16,11 @@ export class RolesPage {
     }
 
     async waitInvisibilityOfRolesSkeletonLoading() {
-        await wait.waitForDetached(this.rolesSkeletonLoading, 60);
+        await wait.waitForDetachedElement(this.rolesSkeletonLoading, 60);
     }
 
     async verifyAdminRoleIsAdded() {
-        await assert.assertContainText(this.roleCardName, 'Admin');
-        await assert.assertContainText(this.roleCardType, 'Default');
+        await assert.assertTextInElement(this.roleCardName, 'Admin');
+        await assert.assertTextInElement(this.roleCardType, 'Default');
     }
 }

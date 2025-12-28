@@ -30,8 +30,8 @@ export class TeamPage {
     }
 
     async verifyOwnerHasOwnerAndAdminBadge(){
-        await assert.assertContainText(this.rolesBadge, 'Owner');
-        await assert.assertContainText(this.rolesBadge, 'Admin');
+        await assert.assertTextInElement(this.rolesBadge, 'Owner');
+        await assert.assertTextInElement(this.rolesBadge, 'Admin');
     }
 
     async clickOnAddNewMemberButton(){

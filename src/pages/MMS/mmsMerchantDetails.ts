@@ -41,7 +41,7 @@ export class  MMSMerchantDetailsPage extends BasePage {
     }
 
     async verifyBusinessNameIsDisplayed(businessName) {
-        await assert.assertContainText(this.merchantNameValue, businessName);
+        await assert.assertTextInElement(this.merchantNameValue, businessName);
     }
 
     async clickOnUpdateMerchantInformationButton() {
@@ -49,7 +49,7 @@ export class  MMSMerchantDetailsPage extends BasePage {
     }
 
     async setF5AccountNumber(f5AccountNumber: string) {
-        await ui.pressSequentially(this.page,this.f5AccountNumberInput, f5AccountNumber);
+        await ui.pressSequentiallyOnKeyboard(this.page,this.f5AccountNumberInput, f5AccountNumber);
     }
 
     async clickOnUpdatePersonalInformationButton() {

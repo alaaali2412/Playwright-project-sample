@@ -18,16 +18,16 @@ export class CPOtpPage {
 
     async verifyOtpTextTitleIsDisplayed() {
         await expect(this.otpTextTitle).toContainText('Enter your 6-digit verification code');
-        await assert.assertContainText(this.otpTextTitle, 'Enter your 6-digit verification code');
+        await assert.assertTextInElement(this.otpTextTitle, 'Enter your 6-digit verification code');
     }
 
     async verifyOtpPageIsDisplayed() {
-        await assert.assertUrl(this.page, /otp?\//);
+        await assert.assertUrlIncluded(this.page, /otp?\//);
         await wait.waitForNetworkIdle(this.page);
     }
 
     async setOtp(otp: string) {
-        await ui.pressSequentially(this.page,this.OtpInput, otp);
+        await ui.pressSequentiallyOnKeyboard(this.page,this.OtpInput, otp);
         await wait.waitForNetworkIdle(this.page);
     }
 
