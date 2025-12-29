@@ -1,6 +1,7 @@
 import { Locator, Page, expect, test } from "@playwright/test";
 import { t } from "../../../utils/translation";
 import { ui, wait, assert } from '../../../utils/reusables';
+import userCredentials from "../../../testData/Cashflow/userCredentials";
 
 export class ApprovalRulesPage {
     readonly page: Page;
@@ -59,7 +60,7 @@ export class ApprovalRulesPage {
     async selectApproverForRule(){
         await ui.click(this.page,this.approverDropdown);
         await wait.waitForTimeout(this.page,0.5);
-        await ui.click(this.page,this.approverOption.first());
+        await ui.click(this.page,this.approverOption.filter({ hasText: userCredentials.validMemberName}).first());
         await wait.waitForTimeout(this.page,0.5);
         await ui.click(this.page,this.approverDropdown);
     }

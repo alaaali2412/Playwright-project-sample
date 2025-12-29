@@ -6,6 +6,8 @@ test.describe('Payments Approval Tests @paymentsApproval', () => {
 
     test.beforeEach(async ({ pom }) => {
 
+        let approvalRuleAmount;
+
         await test.step('change language on Dashboard page', async () => {
             await pom.sidebarPage.switchPageLanguage();
         });
@@ -13,12 +15,6 @@ test.describe('Payments Approval Tests @paymentsApproval', () => {
         await test.step('Verify Dashboard Page is Displayed', async () => {
             await pom.dashboardPage.verifyDashboardPageIsDisplayed();
         });
-
-    });
-
-    test('create pending approval payment @createPendingApprovalPayment', async ({ pom }) => {
-
-        let approvalRuleAmount;
 
         await test.step('navigate and verify settings page', async () => {
             await pom.sidebarPage.navigateToSettings();
@@ -40,7 +36,7 @@ test.describe('Payments Approval Tests @paymentsApproval', () => {
         });
 
         await test.step('Click on Send Money Button', async () => {
-            await pom.paymentsPage.goToPage('Send Money');
+            await pom.paymentsPage.goToPaymentTab('Send Money');
         });
 
         await test.step('Select First Beneficiary', async () => {
@@ -68,15 +64,11 @@ test.describe('Payments Approval Tests @paymentsApproval', () => {
 
     });
 
-    test('EE-213 EE-221 approve pending payment @approvePendingPayment', async ({ pom }) => {
+    test('EE-213 EE-221 Create and approve pending payment @approvePendingPayment', async ({ pom }) => {
 
-        await test.step('Navigate to Payments Page', async () => {
-            await pom.sidebarPage.navigateToPayments();
-            await pom.paymentsPage.verifyPaymentsPageIsDisplayed();
-        });
 
         await test.step('Go To Pending Approval Tab', async () => {
-            await pom.paymentsPage.goToPage('Pending Approval');
+            await pom.paymentsPage.goToPaymentTab('Pending Approval');
         });
 
         await test.step('Approve the Pending Payment', async () => {
@@ -85,20 +77,16 @@ test.describe('Payments Approval Tests @paymentsApproval', () => {
 
         await test.step('Verify Payment is Approved Successfully', async () => {
             await pom.pendingApprovalTab.verifyApprovalSuccessMessage();
-            await pom.paymentsPage.verifyTabIsDisplayed('Processing');
+            await pom.paymentsPage.verifyPaymentTabIsDisplayed('Processing');
         });
 
     });
 
-    test('EE-36 EE-221 reject pending payment @rejectPendingPayment', async ({ pom }) => {
+    test('EE-36 EE-221 Create and reject pending payment @rejectPendingPayment', async ({ pom }) => {
 
-        await test.step('Navigate to Payments Page', async () => {
-            await pom.sidebarPage.navigateToPayments();
-            await pom.paymentsPage.verifyPaymentsPageIsDisplayed();
-        });
 
         await test.step('Go To Pending Approval Tab', async () => {
-            await pom.paymentsPage.goToPage('Pending Approval');
+            await pom.paymentsPage.goToPaymentTab('Pending Approval');
         });
 
         await test.step('Reject the Pending Payment', async () => {
@@ -115,7 +103,7 @@ test.describe('Payments Approval Tests @paymentsApproval', () => {
 
         await test.step('Verify Payment is Rejected Successfully', async () => {
             await pom.pendingApprovalTab.verifyRejectionSuccessMessage();
-            await pom.paymentsPage.verifyTabIsDisplayed('History');
+            await pom.paymentsPage.verifyPaymentTabIsDisplayed('History');
         });
 
     });

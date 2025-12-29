@@ -43,3 +43,8 @@ export async function hoverOnElement(page: Page, locator: Locator) {
     await locator.hover();
     await wait.waitForNetworkIdle(page);
 }
+
+export async function refreshPage(page: Page) {
+    await page.reload();
+    await wait.waitForDomContentLoaded(page);
+}
