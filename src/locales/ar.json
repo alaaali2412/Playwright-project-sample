@@ -18,7 +18,8 @@
     "members": {
       "membersButton": "الأعضاء",
       "addNewMemberSendInviteButton": "إرسال الدعوة",
-      "addNewMemberAddedToastMessage": "تم إرسال الدعوة إلى"
+      "addNewMemberAddedToastMessage": "تم إرسال الدعوة إلى",
+      "activationPageCreateAccountButton": "إنشاء حساب"
     },
     "approvalRules": {
       "approvalRulesTitle": "قواعد الموافقة",

@@ -18,7 +18,8 @@
     "members": {
       "membersButton": "Members",
       "addNewMemberSendInviteButton": "Send Invite",
-      "addNewMemberAddedToastMessage": "has been invited"
+      "addNewMemberAddedToastMessage": "has been invited",
+      "activationPageCreateAccountButton": "Create Account"
     },
     "approvalRules": {
       "approvalRulesTitle": "Approval Rules",

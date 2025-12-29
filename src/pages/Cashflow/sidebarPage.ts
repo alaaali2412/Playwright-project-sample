@@ -69,6 +69,7 @@ export class SidebarPage {
     }
 
     async clickOnLogoutButton() {
+        await this.avatarMenu.click();
         await this.logoutButton.click();
     }
 }
