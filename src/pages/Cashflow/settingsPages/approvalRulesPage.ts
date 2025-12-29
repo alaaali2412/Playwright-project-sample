@@ -1,5 +1,6 @@
 import { Locator, Page, expect, test } from "@playwright/test";
 import { t } from "../../../utils/translation";
+import { ui, wait, assert } from '../../../utils/reusables';
 
 export class ApprovalRulesPage {
     readonly page: Page;
@@ -31,44 +32,44 @@ export class ApprovalRulesPage {
     }
 
     async verifyApprovalRulesPageIsDisplayed() {
-        await expect(this.approvalRulesPageTitle).toHaveText(t('settings.approvalRules.approvalRulesTitle'), { timeout: 15000 });
-        await this.page.waitForLoadState('networkidle');
+        await assert.assertTextInElement(this.approvalRulesPageTitle, t('settings.approvalRules.approvalRulesTitle'));
+        await wait.waitForNetworkIdle(this.page);
     }
 
     async clickOnAddNewRuleButton() {
-        await this.addNewRuleButton.click();
+        await ui.click(this.page,this.addNewRuleButton);
     }
 
     async checkDimmedSaveRuleButton() {
-        await expect(this.saveRuleButton).toBeDisabled();
+        await assert.assertDisabledElement(this.saveRuleButton);
     }
 
     async setAmountInput(amount: string) {
-        await this.amountInput.fill(amount);
+        await ui.fillText(this.page,this.amountInput, amount);
     }
 
     async clickOnSaveRuleButton() {
-        await this.saveRuleButton.click();
+        await ui.click(this.page,this.saveRuleButton);
     }
 
     async verifyAmountErrorMessage() {
-        await expect(this.amountErrorMessage).toContainText(t('settings.approvalRules.approvalRulesAmountErrorMessage'), { timeout: 15000 });
+        await assert.assertTextInElement(this.amountErrorMessage, t('settings.approvalRules.approvalRulesAmountErrorMessage'));
     }
 
     async selectApproverForRule(){
-        await this.approverDropdown.click();
-        await this.page.waitForTimeout(500);
-        await this.approverOption.first().click();
-        await this.page.waitForTimeout(500);
-        await this.approverDropdown.click();
+        await ui.click(this.page,this.approverDropdown);
+        await wait.waitForTimeout(this.page,0.5);
+        await ui.click(this.page,this.approverOption.first());
+        await wait.waitForTimeout(this.page,0.5);
+        await ui.click(this.page,this.approverDropdown);
     }
 
     async verifyApprovalRuleSavedSuccessfully() {
-        await expect(this.successMessage).toContainText(t('settings.approvalRules.approvalRulesAddedMessage'));
+        await assert.assertTextInElement(this.successMessage, t('settings.approvalRules.approvalRulesAddedMessage'));
     }
 
     async takeFirstApprovalRuleAmount(){
-        return await this.approvalRuleAmount.first().innerText();
+        return await ui.getTextFromElement(this.approvalRuleAmount.first());
     }
 
     async verifyAtLeastOneApprovalRuleExists() {

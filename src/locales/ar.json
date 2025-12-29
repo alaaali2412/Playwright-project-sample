@@ -41,6 +41,11 @@
   },
   "payments": {
     "title": "المدفوعات",
-    "successApprovalPayment": "تم تقديم الدفع للموافقة"
+    "successApprovalPayment": "تم تقديم الدفع للموافقة",
+    "approvalSuccessMessage": "تمت الموافقة على الدفع وسيتم إرساله إلى المستفيد",
+    "approveButton": "موافقة",
+    "rejectButton": "رفض",
+    "successRejectionPayment": "تم رفض الدفع وإضافته إلى سجل المعاملات"
+
   }
 }

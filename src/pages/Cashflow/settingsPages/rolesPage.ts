@@ -1,4 +1,6 @@
 import { Page, expect, Locator } from "@playwright/test";
+import { ui, wait, assert } from '../../../utils/reusables';
+
 
 export class RolesPage {
     readonly page: Page
@@ -14,11 +16,11 @@ export class RolesPage {
     }
 
     async waitInvisibilityOfRolesSkeletonLoading() {
-        await this.rolesSkeletonLoading.waitFor({ state: 'detached', timeout: 60000 });
+        await wait.waitForDetachedElement(this.rolesSkeletonLoading, 60);
     }
 
     async verifyAdminRoleIsAdded() {
-        await expect(this.roleCardName).toContainText('Admin');
-        await expect(this.roleCardType).toContainText('Default');
+        await assert.assertTextInElement(this.roleCardName, 'Admin');
+        await assert.assertTextInElement(this.roleCardType, 'Default');
     }
 }

@@ -1,5 +1,6 @@
 import { Locator, Page, expect, test } from '@playwright/test';
 import { baseUrl } from '../../setup/setupTest';
+import { ui, wait, assert } from '../../../utils/reusables';
 
 export class LoginPage {
     readonly page: Page;
@@ -23,27 +24,27 @@ export class LoginPage {
     }
 
     async navigateToLoginPage(){
-        await this.page.goto(baseUrl || '/');
-        await this.page.waitForLoadState('domcontentloaded');
+        await ui.goToURL(this.page, baseUrl || '/');
+        await wait.waitForDomContentLoaded(this.page);
     }
 
     async verifyLoginPageIsDisplayed() {
         await test.step('Navigate and verify Login Page URL', async () => {
-           await expect(this.page).toHaveURL(/.*login/);
+           await assert.assertUrlIncluded(this.page, /.*login/);
         });
     }
 
     async setEmail(email: string) {
-        await this.emailInput.fill(email);
+        await ui.fillText(this.page,this.emailInput, email);
     }
 
     async setPassword(password: string) {
-        await this.passwordInput.fill(password);
+        await ui.fillText(this.page,this.passwordInput, password);
     }
 
     async clickOnLoginButton() {
-        await expect(this.loginButton).toBeEnabled({ timeout: 5000 });
-        await this.loginButton.click();
+        await assert.assertEnabledElement(this.loginButton);
+        await ui.click(this.page,this.loginButton);
     }
 
     async loginWithCredentials(loginPage, email, password) {
@@ -67,22 +68,26 @@ export class LoginPage {
         // Assert that the response status is 401 Unauthorized
         expect(response.status()).toBe(401);
         // Assert that the error message is displayed
-        await expect(this.errorLocator).toBeVisible({ timeout: 10000 });
-        await expect(this.page).toHaveURL(/login/);
+        await assert.assertVisibleElement(this.errorLocator);
+        await assert.assertUrlIncluded(this.page, /login/);
     }
 
     async verifyForgotPasswordLinkIsVisible() {
-        await expect(this.forgotPasswordLink).toBeVisible();
+        await assert.assertVisibleElement(this.forgotPasswordLink);
     }
 
     async clickOnForgotPasswordLink() {
-        await this.forgotPasswordLink.click();
-        await this.page.waitForLoadState('networkidle');
+        await ui.click(this.page,this.forgotPasswordLink);
+        await wait.waitForNetworkIdle(this.page);
     }
 
     async clickLoginWithPayButton() {
-        await this.loginWithPayButton.click();
-        await this.page.waitForLoadState('networkidle');
+        await ui.click(this.page,this.loginWithPayButton);
+        await wait.waitForNetworkIdle(this.page);
     }
 
+    /// Save the current browser context's storage state to a file
+    async saveStorageState() {
+        await this.page.context().storageState({ path: 'auth/login.json' });
+    }
 }

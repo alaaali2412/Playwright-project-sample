@@ -1,4 +1,5 @@
 import { Locator, Page } from '@playwright/test';
+import { ui, wait, assert } from '../../utils/reusables';
 
 export class MMSOtpPage {
 
@@ -13,12 +14,12 @@ export class MMSOtpPage {
     }
 
     async verifyMMSOtpPageIsDisplayed() {
-        await this.page.waitForURL(/.*\/otp\/.*/);
-        await this.otpTitle.waitFor({ state: 'visible' });
+        await wait.waitForURLToBeLoaded(this.page, /.*\/otp\/.*/);
+        await wait.waitForVisibleElement(this.otpTitle);
     }
 
     async enterOtpCode(otpCode: string) {
-        await this.otpInputBoxes.pressSequentially(otpCode);
+        await ui.pressSequentiallyOnKeyboard(this.page,this.otpInputBoxes, otpCode);
     }
 
 }

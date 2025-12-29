@@ -28,6 +28,7 @@ import { MailpitMailbox } from '../MailBox/mailpitMailbox';
 import { ActivationMemberPage } from '../Cashflow/settingsPages/Members/activationMemberPage';
 import { NonWhitelistedBusinessPage } from '../Cashflow/illustrationPages/nonWhitelistedBusinessPage';
 import { PaymentsPage } from '../Cashflow/paymentsPages/payments';
+import { pendingApprovalTab } from '../Cashflow/paymentsPages/pendingApprovalTab';
 
 //Page Object Manager manages all page objects with lazy initialization without unneeded upfront creation
 
@@ -62,6 +63,7 @@ export class PageObjectManager {
   private _activationMemberPage?: ActivationMemberPage;
   private _nonWhitelistedBusinessPage?: NonWhitelistedBusinessPage;
   private _paymentsPage?: PaymentsPage;
+  private _pendingApprovalTab?: pendingApprovalTab;
 
   constructor(page: Page) {
     this.page = page;
@@ -212,6 +214,10 @@ export class PageObjectManager {
 
   get paymentsPage() {
     return this._paymentsPage ??= new PaymentsPage(this.page);
+  }
+
+  get pendingApprovalTab() {
+    return this._pendingApprovalTab ??= new pendingApprovalTab(this.page);
   }
 
 }

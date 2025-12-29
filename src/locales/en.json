@@ -41,6 +41,10 @@
   },
   "payments": {
     "title": "Payments",
-    "successApprovalPayment": "Payment has been submitted for approval"
+    "successApprovalPayment": "Payment has been submitted for approval",
+    "approvalSuccessMessage": "Payment approved and on way to recipient",
+    "approveButton": "Approve",
+    "rejectButton": "Reject",
+    "successRejectionPayment": "Payment rejected and moved to history"
   }
 }

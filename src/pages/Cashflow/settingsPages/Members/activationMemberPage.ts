@@ -1,4 +1,5 @@
 import { Page, Locator, expect } from '@playwright/test';
+import { ui, wait, assert } from '../../../../utils/reusables';
 import { BasePage } from '../../../../utils/Web/BasePage';
 
 export class ActivationMemberPage extends BasePage{
@@ -37,11 +38,11 @@ export class ActivationMemberPage extends BasePage{
     }
 
     async verifyActivationMemberPageIsDisplayed() {
-        await expect(this.page).toHaveURL(/\/invitations\//);
-        await this.page.waitForLoadState('networkidle');
+        await assert.assertUrlIncluded(this.page, /\/invitations\//);
+        await wait.waitForNetworkIdle(this.page);
     }
 
     async verifyInvitedEmailIsDisplayedInHeader(email: string) {
-        await expect(this.invitedEmailInHeader).toContainText(email)
+        await assert.assertTextInElement(this.invitedEmailInHeader, email);
     }
 }

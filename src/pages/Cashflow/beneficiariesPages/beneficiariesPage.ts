@@ -1,6 +1,7 @@
 import { Locator, Page, expect, test } from "@playwright/test";
 import { t } from "../../../utils/translation";
 import Testdata from "../../../testData/Cashflow/beneficiaryData";
+import { ui, wait, assert } from '../../../utils/reusables';
 
 export class BeneficiariesPage {
     readonly page: Page;
@@ -38,64 +39,63 @@ export class BeneficiariesPage {
     }
 
     async verifyBeneficiaryPageIsDisplayed() {
-        await expect(this.page).toHaveURL(/.*beneficiaries/);
+        await assert.assertUrlIncluded(this.page, /.*beneficiaries/);
     }
 
     async addNewBeneficiary() {
-        await this.addBeneficiary.click();
-        await this.page.waitForLoadState('networkidle');
+        await ui.click(this.page,this.addBeneficiary);
+        await wait.waitForNetworkIdle(this.page);
     }
 
     async fillBeneficiaryName(beneficiaryName: string) {
-        await this.benficiaryNameInput.fill(beneficiaryName);
+        await ui.fillText(this.page,this.benficiaryNameInput, beneficiaryName);
     }
 
     async fillBeneficiaryIban(beneficiaryIban: string) {
-        await this.benficiaryIbanInput.fill(beneficiaryIban);
+        await ui.fillText(this.page,this.benficiaryIbanInput, beneficiaryIban);
     }
 
     async saveBeneficiary() {
-        await this.saveButton.click();
-        await this.page.waitForLoadState('networkidle');
+        await ui.click(this.page,this.saveButton);
+        await wait.waitForNetworkIdle(this.page);
     }
 
     async assertWrongNameErrorMessage() {
-        await expect(this.wrongNameErrorMessage).toBeVisible();
+        await assert.assertVisibleElement(this.wrongNameErrorMessage);
     }
 
     async assertWrongIbanErrorMessage() {
-        await expect(this.wrongIbanErrorMessage).toBeVisible();
+        await assert.assertVisibleElement(this.wrongIbanErrorMessage);
     }
 
     async assertDimmedSaveButton() {
-        await expect(this.saveButton).toBeDisabled();
+        await assert.assertDisabledElement(this.saveButton);
     }
 
     async successIbanValidation(beneficiaryIban: string) {
-        await expect(this.successIbanValidationMessage).toBeVisible({ timeout: 10000 });
+        await assert.assertVisibleElement(this.successIbanValidationMessage);
     }
 
     async verifyBeneficiaryAddedSuccessfully() {
-        await expect(this.successMessage).toContainText(t('beneficiary.beneficiaryAddedToastMessage'));
+        await assert.assertTextInElement(this.successMessage, t('beneficiary.beneficiaryAddedToastMessage'));
     }
 
     async openBeneficiaryDetails(beneficiary: Locator) {
-        await beneficiary.click();
-        await this.page.waitForLoadState('networkidle');
-    }
+        await ui.click(this.page,beneficiary);
+        await wait.waitForNetworkIdle(this.page);}
 
     async getFirstBeneficiaryData(): Promise<string[]> {
-        let name = await this.BeneficiaryName.first().innerText();
-        let accountTitle = await this.BeneficiaryAccountTitle.first().innerText();
-        let accountData = await this.BeneficiaryIban.first().innerText();
+        let name = await ui.getTextFromElement(this.BeneficiaryName.first());
+        let accountTitle = await ui.getTextFromElement(this.BeneficiaryAccountTitle.first());
+        let accountData = await ui.getTextFromElement(this.BeneficiaryIban.first());
         const [bankName, iban] = accountData.split('•').map(part => part.trim());
         return [name, accountTitle, bankName, iban];
     }
 
     async searchBeneficiary(searchInput: string) {
-        await this.searchBeneficiaryInput.fill(searchInput);
-        await this.searchBeneficiaryInput.press('Enter');
-        await this.page.waitForTimeout(5000);
+        await ui.fillText(this.page,this.searchBeneficiaryInput, searchInput);
+        await ui.pressKeyOnKeyboard(this.page,this.searchBeneficiaryInput, 'Enter');
+        await wait.waitForTimeout(this.page, 5);
     }
 
     async assertSearchResult(searchInput: string, searchType: 'iban' | 'name' | 'bankName' | 'accountTitle') {

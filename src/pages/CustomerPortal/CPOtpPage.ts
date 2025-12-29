@@ -1,5 +1,5 @@
 import { Locator, Page, expect, test } from '@playwright/test';
-import { t } from '../../utils/translation';
+import { ui, wait, assert } from '../../utils/reusables';
 
 export class CPOtpPage {
     readonly page: Page;
@@ -18,17 +18,17 @@ export class CPOtpPage {
 
     async verifyOtpTextTitleIsDisplayed() {
         await expect(this.otpTextTitle).toContainText('Enter your 6-digit verification code');
+        await assert.assertTextInElement(this.otpTextTitle, 'Enter your 6-digit verification code');
     }
 
     async verifyOtpPageIsDisplayed() {
-        await expect(this.page).toHaveURL(/otp?\//);
-        await this.page.waitForLoadState('networkidle');
+        await assert.assertUrlIncluded(this.page, /otp?\//);
+        await wait.waitForNetworkIdle(this.page);
     }
 
     async setOtp(otp: string) {
-        await this.OtpInput.pressSequentially(otp);
-        await this.page.waitForLoadState('networkidle');
-
+        await ui.pressSequentiallyOnKeyboard(this.page,this.OtpInput, otp);
+        await wait.waitForNetworkIdle(this.page);
     }
 
 }

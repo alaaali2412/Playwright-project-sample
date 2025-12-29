@@ -1,6 +1,6 @@
 import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from '../../utils/Web/BasePage';
-
+import { ui, wait, assert } from '../../utils/reusables';
 
 export class CPResetPasswordPage extends BasePage {
     readonly emailInput: Locator;
@@ -19,25 +19,24 @@ export class CPResetPasswordPage extends BasePage {
     }
 
     async setEmail(email: string) {
-        await this.emailInput.fill(email);
+        await ui.fillText(this.page,this.emailInput, email);
     }
 
     async setNewPassword(newPassword: string) {
-        await this.newPasswordInput.fill(newPassword);
+        await ui.fillText(this.page,this.newPasswordInput, newPassword);
     }
 
     async setConfirmNewPassword(confirmNewPassword: string) {
-        await this.confirmNewPasswordInput.fill(confirmNewPassword);
-        await this.page.waitForLoadState('networkidle');
-    }
+        await ui.fillText(this.page,this.confirmNewPasswordInput, confirmNewPassword);
+        await wait.waitForNetworkIdle(this.page);
+ }
 
     async clickOnSubmitButton() {
-        await this.submitButton.click();
+        await ui.click(this.page,this.submitButton);
     }
 
     async verifyResetPasswordPageIsDisplayed() {
-        await this.passwordChangedMessage.waitFor({ state: 'visible' });
-        await expect(this.passwordChangedMessage).toContainText('Your password has been changed successfully');
+        await assert.assertTextInElement(this.passwordChangedMessage, 'Your password has been changed successfully');
     }
 
 }
