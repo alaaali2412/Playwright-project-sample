@@ -86,4 +86,8 @@ export class LoginPage {
         await wait.waitForNetworkIdle(this.page);
     }
 
+    /// Save the current browser context's storage state to a file
+    async saveStorageState() {
+        await this.page.context().storageState({ path: 'auth/login.json' });
+    }
 }

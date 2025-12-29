@@ -5,6 +5,10 @@ test.describe('Settings Tests @SettingsFeature', () => {
 
     test('@loginPage Unlock locked user @UnlockUser', async ({ pom }) => {
 
+        await test.step('Verify navigation to Login Page', async () => {
+            await pom.loginPage.verifyLoginPageIsDisplayed();
+        });
+
         await test.step('Login via Pay button', async () => {
             await pom.loginPage.clickLoginWithPayButton();
         });
