@@ -60,7 +60,7 @@ export class ApprovalRulesPage {
     async selectApproverForRule(){
         await ui.click(this.page,this.approverDropdown);
         await wait.waitForTimeout(this.page,0.5);
-        await ui.click(this.page,this.approverOption.filter({ hasText: userCredentials.validName }).first());
+        await ui.click(this.page,this.approverOption.filter({ hasText: userCredentials.validMemberName}).first());
         await wait.waitForTimeout(this.page,0.5);
         await ui.click(this.page,this.approverDropdown);
     }

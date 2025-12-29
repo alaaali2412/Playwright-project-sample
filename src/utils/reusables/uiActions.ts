@@ -46,5 +46,5 @@ export async function hoverOnElement(page: Page, locator: Locator) {
 
 export async function refreshPage(page: Page) {
     await page.reload();
-    await wait.waitForNetworkIdle(page);
+    await wait.waitForDomContentLoaded(page);
 }
