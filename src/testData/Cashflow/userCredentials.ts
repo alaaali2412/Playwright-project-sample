@@ -5,6 +5,7 @@ export default {
 
     "ValidEmail": "automationadmin@test.com",
     "ValidPassword": "Test12345@@",
+    "validName": "Automation Admin",
 
     "OwnerEmail": "automation@test.com",
     "OwnerPassword": "123456",
