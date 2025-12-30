@@ -19,7 +19,12 @@
       "membersButton": "الأعضاء",
       "addNewMemberSendInviteButton": "إرسال الدعوة",
       "addNewMemberAddedToastMessage": "تم إرسال الدعوة إلى",
-      "activationPageCreateAccountButton": "إنشاء حساب"
+      "roleSubText":"اختر دوراً موجوداً أو أنشئ دوراً جديداً.",
+      "memberActivationPage": {
+        "createAccountButton": "إنشاء حساب",
+        "otpPopupTitle": "تحقق من رقم هاتفك",
+        "accountCreatedTitle":"تم إنشاء الحساب"
+      }
     },
     "approvalRules": {
       "approvalRulesTitle": "قواعد الموافقة",
@@ -46,6 +51,5 @@
     "approveButton": "موافقة",
     "rejectButton": "رفض",
     "successRejectionPayment": "تم رفض الدفع وإضافته إلى سجل المعاملات"
-
   }
 }

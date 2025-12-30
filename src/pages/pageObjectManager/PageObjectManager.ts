@@ -29,6 +29,7 @@ import { ActivationMemberPage } from '../Cashflow/settingsPages/Members/activati
 import { NonWhitelistedBusinessPage } from '../Cashflow/illustrationPages/nonWhitelistedBusinessPage';
 import { PaymentsPage } from '../Cashflow/paymentsPages/payments';
 import { pendingApprovalTab } from '../Cashflow/paymentsPages/pendingApprovalTab';
+import { AccountCreatedPage } from '../Cashflow/illustrationPages/accountCreatedPage';
 
 //Page Object Manager manages all page objects with lazy initialization without unneeded upfront creation
 
@@ -64,6 +65,7 @@ export class PageObjectManager {
   private _nonWhitelistedBusinessPage?: NonWhitelistedBusinessPage;
   private _paymentsPage?: PaymentsPage;
   private _pendingApprovalTab?: pendingApprovalTab;
+  private _accountCreatedPage?: AccountCreatedPage;
 
   constructor(page: Page) {
     this.page = page;
@@ -220,6 +222,9 @@ export class PageObjectManager {
     return this._pendingApprovalTab ??= new pendingApprovalTab(this.page);
   }
 
+  get accountCreatedPage() {
+    return this._accountCreatedPage ??= new AccountCreatedPage(this.page);
+  }
 }
 type TestFixtures = {
   pom: PageObjectManager;

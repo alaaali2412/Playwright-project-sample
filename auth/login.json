@@ -2,26 +2,35 @@
   "cookies": [
     {
       "name": "XSRF-TOKEN",
-      "value": "eyJpdiI6InRkOEttcHMweTM0Y2pCVEM5VTdFVVE9PSIsInZhbHVlIjoiNkM0azZwRkJGQzJ5THNTeUh2cS9jbFQyUGNnV1U5czNaZTE2c0pvaEtOc080M3BBNktXQ1F5RlVaUnVDd1hxeXkwUkFZVDNHMUdRQjdhRVBVRjBSbWpmWVphWEVHbVFUQTExUGcwU0RwTXhWWFh6RjluMWkvSUQ4YmYwR0lMYnUiLCJtYWMiOiIxYmQzZDM5MTkzZWIyM2EwY2E2MTExMjc1MGNhNzU4ZTM0OGNhMDkxNTcwMWMxN2JiM2U0NzE4NWJmZTU2NjE2IiwidGFnIjoiIn0%3D",
+      "value": "eyJpdiI6IkxXWWlQSHJNbi81Ui9lRklmbjBLbVE9PSIsInZhbHVlIjoibEg1U3ZXY0xVbFFtS1Q1M00zUFlxUjJkZkJ2WTZJZHNzOVBOUW1HQmFka3o5YldaaUs2STNXMTdtWnZNNUtWV3lKcTNmSFFsZFI3NEx0TVRpa2d0WjFBTVE1Tkh6UU52VGhXdVJia3h1Rm5KZyttOEFqTnVrTUZJT2YzaTR3ZmUiLCJtYWMiOiIwNDc5ZTM2ZjZjNDI3MDNlZGY0MWQ2N2ZlMTlmM2E2ZjE2MTFhNjUzODAzOTQ1NzEyMDczOWFjZGQxMGQxYmEyIiwidGFnIjoiIn0%3D",
       "domain": "cashflow-console-stg-01.foodics.dev",
       "path": "/",
-      "expires": 1766953007.007357,
+      "expires": 1767109081.677473,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
     },
     {
       "name": "cashflow_console_session",
-      "value": "eyJpdiI6ImFFYmtNdmRkcitGQURlRFNUQ3pGU0E9PSIsInZhbHVlIjoiZTVsTm1NUlZwUlMxbCtHckhscFdtZnVtaGowZFJKb2ppcXdtUHVPWnMrMjJsZldhTnVPM2prRVFNNGprS0NBMGpTMHBvTzVKZVRYbW1CdGhJZ0p4Qnd3dnA5bjRZdVR5WVRCRGNybERjWnAxdWNWL1VPK3NMa2Q3Zkk0cDdCbWYiLCJtYWMiOiI4YjBlOTYyMzBhYTBkMzlkZTBjOTQ4MzQxMzU5MWRmNmJhMGFmODJhZjg3MWFmNTc2NjU2ZDY1OGRmY2Q2NWRjIiwidGFnIjoiIn0%3D",
+      "value": "eyJpdiI6IjZNVFZwMVhQQnhBSE5pd1QzVDFlYXc9PSIsInZhbHVlIjoiRUZQbUpBZU0vU3hVWEhaOHFubFVuRGNQWDU2NzA2VDZiYXl1WGRubmduMExtSzJUTVdoOGF0SXdXMkF0eFE0QkphbUxYL0htWjUxdTZTMG85S2d1ejNuMEpYZmxzVFJncFpwNUxHWVFaQzVSZjRSSVJveVdidXBZUkY2eFNxTkIiLCJtYWMiOiI3Zjk5ZmI4NGEwNTcxMzkzNDk1NGE5MGU4MzdmOTJmM2U2OTkzNGI3N2M3NmU0MTIzMDRiNDkxNzRhYjMzMzY1IiwidGFnIjoiIn0%3D",
       "domain": "cashflow-console-stg-01.foodics.dev",
       "path": "/",
-      "expires": 1766953007.007424,
+      "expires": 1767109081.677513,
       "httpOnly": true,
       "secure": false,
       "sameSite": "Lax"
     }
   ],
   "origins": [
+    {
+      "origin": "https://cashflow-api-stg-01.foodics.dev",
+      "localStorage": [
+        {
+          "name": "html-check-platforms",
+          "value": "[\"windows\",\"windows-mail\",\"outlook-com\",\"macos\",\"ios\",\"android\",\"desktop-webmail\",\"mobile-webmail\"]"
+        }
+      ]
+    },
     {
       "origin": "https://cashflow-console-stg-01.foodics.dev",
       "localStorage": [
@@ -31,11 +40,11 @@
         },
         {
           "name": "userToken",
-          "value": "5641|T6D8pTC6D1bdvKmAeL2oQxhqFw8ZOgJCk3g6FM2Q01606a20"
+          "value": "5701|o77cEGNlx9I4KLipFkUKf4YagalLFZopyFtfCeR683725db9"
         },
         {
           "name": "__v-i18n-loc__",
-          "value": "ar"
+          "value": "en"
         }
       ]
     }

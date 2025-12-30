@@ -23,28 +23,26 @@ export class LoginPage {
         this.loginWithPayButton = page.locator('button:has-text("Sign in with Pay"), button:has-text("تسجيل الدخول عبر فودكس Pay")');
     }
 
-    async navigateToLoginPage(){
+    async navigateToLoginPage() {
         await ui.goToURL(this.page, baseUrl || '/');
         await wait.waitForDomContentLoaded(this.page);
     }
 
     async verifyLoginPageIsDisplayed() {
-        await test.step('Navigate and verify Login Page URL', async () => {
-           await assert.assertUrlIncluded(this.page, /.*login/);
-        });
+        await assert.assertUrlIncluded(this.page, /.*login/);
     }
 
     async setEmail(email: string) {
-        await ui.fillText(this.page,this.emailInput, email);
+        await ui.fillText(this.page, this.emailInput, email);
     }
 
     async setPassword(password: string) {
-        await ui.fillText(this.page,this.passwordInput, password);
+        await ui.fillText(this.page, this.passwordInput, password);
     }
 
     async clickOnLoginButton() {
         await assert.assertEnabledElement(this.loginButton);
-        await ui.click(this.page,this.loginButton);
+        await ui.click(this.page, this.loginButton);
     }
 
     async loginWithCredentials(loginPage, email, password) {
@@ -77,12 +75,12 @@ export class LoginPage {
     }
 
     async clickOnForgotPasswordLink() {
-        await ui.click(this.page,this.forgotPasswordLink);
+        await ui.click(this.page, this.forgotPasswordLink);
         await wait.waitForNetworkIdle(this.page);
     }
 
     async clickLoginWithPayButton() {
-        await ui.click(this.page,this.loginWithPayButton);
+        await ui.click(this.page, this.loginWithPayButton);
         await wait.waitForNetworkIdle(this.page);
     }
 

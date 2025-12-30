@@ -19,7 +19,12 @@
       "membersButton": "Members",
       "addNewMemberSendInviteButton": "Send Invite",
       "addNewMemberAddedToastMessage": "has been invited",
-      "activationPageCreateAccountButton": "Create Account"
+      "roleSubText":"Select an existing role or create a new one.",
+      "memberActivationPage": {
+        "createAccountButton":"Create Account",
+        "otpPopupTitle":"Verify Your OTP Phone Number",
+        "accountCreatedTitle":"Account Created"
+      }
     },
     "approvalRules": {
       "approvalRulesTitle": "Approval Rules",

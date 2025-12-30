@@ -18,7 +18,6 @@ test.describe('@loginPage Login Tests @LoginFeature', () => {
         });
 
         await test.step('Enter Valid OTP on OTP page', async () => {
-
             await pom.otpPage.setOtp(userCredentials.ValidOTP);
         });
 
