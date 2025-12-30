@@ -39,6 +39,7 @@ export class PaymentDetailsPage {
 
     async verifyPaymentIsSubmittedForApproval() {
         await assert.assertTextInElement(this.successMessage, t('payments.successApprovalPayment'));  
+        await ui.refreshPage(this.page);
     }
 
 }

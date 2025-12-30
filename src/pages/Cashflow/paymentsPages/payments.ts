@@ -41,13 +41,13 @@ export class PaymentsPage {
         };
     }
 
-    async goToPage(page: Tab) {
+    async goToPaymentTab(page: Tab) {
         const { locator } = this.tabMap()[page];
         await ui.click(this.page, locator);
         await wait.waitForNetworkIdle(this.page);
     }
 
-    async verifyTabIsDisplayed(page: Tab) {
+    async verifyPaymentTabIsDisplayed(page: Tab) {
         const { hash } = this.tabMap()[page];
         await assert.assertUrlIncluded(this.page, new RegExp(`.*${hash}`));
     }
