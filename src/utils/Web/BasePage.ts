@@ -4,7 +4,7 @@ export class BasePage {
     //MMS
     readonly mmsDropdownSearchInput: Locator;
     readonly mmsDropdownList: Locator;
-    page: Page;
+    readonly page: Page;
     readonly mmsDropdownFirstSearchResult: Locator;
     readonly mmsRefreshTableButton: Locator;
     readonly mmsCloseButtonInToastMessage: Locator;

@@ -1,6 +1,7 @@
-import {Page, expect, test, Locator} from "@playwright/test";
-import { t } from "../../../../utils/translation";
-import { ui, wait, assert } from '../../../../utils/reusables';
+import { Page, expect, test, Locator } from "@playwright/test";
+import { t } from "../../../../../utils/translation";
+import { ui, wait, assert } from '../../../../../utils/reusables';
+import { BasePage } from "../../../../../utils/Web/BasePage";
 
 export class AddMemberPage {
     readonly page: Page;
@@ -11,7 +12,6 @@ export class AddMemberPage {
     readonly sendInviteButton: Locator;
     readonly sendInviteButtonIconLoader: Locator;
     readonly successToastMessage: Locator;
-    readonly memberSkeletonLoader: Locator;
     readonly roleSubText: Locator;
     readonly firstRoleInfoButton: Locator;
     readonly adminRoleNameTitleSidePanel: Locator;
@@ -25,7 +25,6 @@ export class AddMemberPage {
         this.sendInviteButton = page.getByRole('button', { name: t('settings.members.addNewMemberSendInviteButton') });
         this.sendInviteButtonIconLoader = page.getByTestId('icon-loader');
         this.successToastMessage = page.getByTestId('toast-item').locator('p');
-        this.memberSkeletonLoader = page.getByTestId('team-loading-skeleton');
         this.roleSubText = page.getByText(t('settings.members.roleSubText'));
         this.firstRoleInfoButton = page.getByTestId('fdx-radio-group-options').getByRole('button').first();
         this.adminRoleNameTitleSidePanel = page.getByRole('heading', { name: 'Admin' }).first();
@@ -36,32 +35,28 @@ export class AddMemberPage {
     }
 
     async setEmailInputField(email: string) {
-        await ui.fillText(this.page,this.emailInputField, email);
+        await ui.fillText(this.page, this.emailInputField, email);
     }
 
     async setNameInputField(name: string) {
-        await ui.fillText(this.page,this.nameInputField, name);
+        await ui.fillText(this.page, this.nameInputField, name);
     }
 
     async selectFirstRoleCheckbox() {
-        await ui.click(this.page,this.firstRoleCheckbox);
+        await ui.click(this.page, this.firstRoleCheckbox);
     }
-    
+
     async clickOnSendInviteButton() {
-        await ui.click(this.page,this.sendInviteButton);
+        await ui.click(this.page, this.sendInviteButton);
         await assert.assertHiddenElement(this.sendInviteButtonIconLoader);
     }
 
     async clickOnFirstRoleInfoButton() {
-        await ui.click(this.page,this.firstRoleInfoButton);
+        await ui.click(this.page, this.firstRoleInfoButton);
     }
 
     async verifyMemberInvitedSuccessfullyToastMessageIsDisplayed() {
         assert.assertTextInElement(this.successToastMessage, t('settings.members.addNewMemberAddedToastMessage'));
-    }
-
-    async waitInvisibilityOfMemberSkeletonLoader() {
-        await this.memberSkeletonLoader.waitFor({ state: 'hidden' });
     }
 
     async verifyRoleSubTextIsDisplayed() {

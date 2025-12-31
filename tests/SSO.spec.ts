@@ -215,17 +215,17 @@ test.describe('SSO login @SSOFeature', () => {
             });
 
             await test.step('Verify created user has admin and owner badge', async () => {
-                await pom.teamPage.verifyOwnerHasOwnerAndAdminBadge();
+                await pom.membersListingPage.verifyOwnerHasOwnerAndAdminBadge();
             });
 
             await test.step('Navigate to Roles page and verify admin role is added', async () => {
-                await pom.settingsPage.navigateToRolesPage();
+                await pom.teamMenu.navigateToRolesPage();
                 await pom.rolesPage.verifyAdminRoleIsAdded();
             });
 
             await test.step('Click on add new member button', async () => {
-                await pom.settingsPage.navigateToMembersPage();
-                await pom.teamPage.clickOnAddNewMemberButton();
+                await pom.teamMenu.navigateToMembersPage();
+                await pom.membersListingPage.clickOnAddNewMemberButton();
             });
 
             await test.step('Add pay contact user information and invite him', async () => {
