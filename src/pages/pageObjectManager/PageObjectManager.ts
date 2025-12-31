@@ -66,7 +66,6 @@ export class PageObjectManager {
   private _paymentsPage?: PaymentsPage;
   private _pendingApprovalTab?: pendingApprovalTab;
   private _accountCreatedPage?: AccountCreatedPage;
-
   constructor(page: Page) {
     this.page = page;
   }
@@ -225,6 +224,8 @@ export class PageObjectManager {
   get accountCreatedPage() {
     return this._accountCreatedPage ??= new AccountCreatedPage(this.page);
   }
+
+
 }
 type TestFixtures = {
   pom: PageObjectManager;

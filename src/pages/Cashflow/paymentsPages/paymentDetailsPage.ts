@@ -9,6 +9,8 @@ export class PaymentDetailsPage {
     readonly continueButton: Locator;
     readonly amountInput: Locator;
     readonly successMessage: Locator;
+    readonly paymentDoneMessage: Locator;
+    readonly confirmPaymentButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -17,6 +19,8 @@ export class PaymentDetailsPage {
         this.continueButton = page.getByTestId('move-money-button-continue');
         this.amountInput = page.getByTestId('move-money-input-amount');
         this.successMessage = page.locator('p.the-toaster__title');
+        this.paymentDoneMessage = page.getByTestId('move-money-pending-title');
+        this.confirmPaymentButton = page.locator('button').filter({ hasText: t('payments.confirmPaymentButton') });
     }
 
     async assertReceiverBeneficiaryNameAppearsInPaymentDetails() {
@@ -40,6 +44,11 @@ export class PaymentDetailsPage {
     async verifyPaymentIsSubmittedForApproval() {
         await assert.assertTextInElement(this.successMessage, t('payments.successApprovalPayment'));  
         await ui.refreshPage(this.page);
+    }
+
+    async verifyPaymentIsOnWayToRecipient() {
+        await assert.assertTextInElement(this.paymentDoneMessage, t('payments.paymentDoneMessage'));  
+        await ui.click(this.page,this.confirmPaymentButton);
     }
 
 }
