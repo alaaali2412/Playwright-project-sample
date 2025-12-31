@@ -9,6 +9,7 @@ export const test = base.extend<{ pom: PageObjectManager }>({
 });
 
 test.beforeEach(async ({ pom }, testInfo) => {
+  if (testInfo.title.includes('SSO')) return;
   await pom.loginPage.navigateToLoginPage();
 });
 

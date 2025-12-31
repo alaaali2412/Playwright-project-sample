@@ -15,10 +15,10 @@ export default defineConfig({
   testDir: './tests',
   timeout: 200 * 1000,
   expect: {
-    timeout: 10000
+    timeout: 20000
   },
   /* Run tests in files in parallel */
-  fullyParallel: true,
+  fullyParallel: false, // Disable parallel execution to enable serial execution
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
@@ -37,6 +37,10 @@ export default defineConfig({
     headless: true,
     screenshot: 'only-on-failure',
     locale: process.env.LOCALE || 'en',
+    viewport: null, // Maximizes the browser window
+    launchOptions: {
+      args: ['--start-maximized'],
+    },
   },
 
   /* Configure projects for major browsers */

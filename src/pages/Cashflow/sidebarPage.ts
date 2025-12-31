@@ -1,5 +1,5 @@
 import { Locator, Page } from "@playwright/test";
-import { t , LANGUAGE } from "../../utils/translation";
+import { t, LANGUAGE } from "../../utils/translation";
 import { ui, wait, assert } from '../../utils/reusables';
 
 export class SidebarPage {
@@ -36,40 +36,41 @@ export class SidebarPage {
         const currentLang = await this.page.evaluate(() => document.documentElement.lang);
         if ((LANGUAGE === currentLang))
             return;
-        await ui.click(this.page,this.avatarMenu);
-        await ui.hoverOnElement(this.page,this.languageOption);
+        await ui.click(this.page, this.avatarMenu);
+        await ui.hoverOnElement(this.page, this.languageOption);
         if (LANGUAGE === "en")
-            await ui.click(this.page,this.englishLanguageOption);
+            await ui.click(this.page, this.englishLanguageOption);
         else
-            await ui.click(this.page,this.arabicLanguageOption);
+            await ui.click(this.page, this.arabicLanguageOption);
     }
 
     async navigateToDashboard() {
-        await ui.click(this.page,this.dashboardLink);
+        await ui.click(this.page, this.dashboardLink);
     }
 
     async navigateToTransactions() {
-        await ui.click(this.page,this.transactionsLink);
+        await ui.click(this.page, this.transactionsLink);
     }
 
     async navigateToPayments() {
-        await ui.click(this.page,this.paymentsLink);
+        await ui.click(this.page, this.paymentsLink);
     }
 
     async navigateToBeneficiaries() {
-        await ui.click(this.page,this.beneficiariesLink);
+        await ui.click(this.page, this.beneficiariesLink);
     }
 
     async navigateToSettings() {
-        await ui.click(this.page,this.settingsLink);
+        await ui.click(this.page, this.settingsLink);
     }
 
     async waitForOtpToBeRemoved(page: Page, timeout = 15000) {
-    await page.waitForFunction(() => !window.location.href.includes('otp'), { timeout });
-    await page.waitForLoadState('networkidle');
+        await page.waitForFunction(() => !window.location.href.includes('otp'), { timeout });
+        await page.waitForLoadState('networkidle');
     }
 
     async clickOnLogoutButton() {
+        await this.avatarMenu.click();
         await this.logoutButton.click();
     }
 }

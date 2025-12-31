@@ -12,6 +12,9 @@ export class AddMemberPage {
     readonly sendInviteButtonIconLoader: Locator;
     readonly successToastMessage: Locator;
     readonly memberSkeletonLoader: Locator;
+    readonly roleSubText: Locator;
+    readonly firstRoleInfoButton: Locator;
+    readonly adminRoleNameTitleSidePanel: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -23,10 +26,13 @@ export class AddMemberPage {
         this.sendInviteButtonIconLoader = page.getByTestId('icon-loader');
         this.successToastMessage = page.getByTestId('toast-item').locator('p');
         this.memberSkeletonLoader = page.getByTestId('team-loading-skeleton');
+        this.roleSubText = page.getByText(t('settings.members.roleSubText'));
+        this.firstRoleInfoButton = page.getByTestId('fdx-radio-group-options').getByRole('button').first();
+        this.adminRoleNameTitleSidePanel = page.getByRole('heading', { name: 'Admin' }).first();
     }
 
     async verifyAddMemberPageIsDisplayed() {
-        await assert.assertVisible(this.addMemberHeader);
+        await assert.assertVisibleElement(this.addMemberHeader);
     }
 
     async setEmailInputField(email: string) {
@@ -43,14 +49,26 @@ export class AddMemberPage {
     
     async clickOnSendInviteButton() {
         await ui.click(this.page,this.sendInviteButton);
-        await assert.assertHidden(this.sendInviteButtonIconLoader);
+        await assert.assertHiddenElement(this.sendInviteButtonIconLoader);
+    }
+
+    async clickOnFirstRoleInfoButton() {
+        await ui.click(this.page,this.firstRoleInfoButton);
     }
 
     async verifyMemberInvitedSuccessfullyToastMessageIsDisplayed() {
-        assert.assertContainText(this.successToastMessage, t('settings.members.addNewMemberAddedToastMessage'));
+        assert.assertTextInElement(this.successToastMessage, t('settings.members.addNewMemberAddedToastMessage'));
     }
 
     async waitInvisibilityOfMemberSkeletonLoader() {
         await this.memberSkeletonLoader.waitFor({ state: 'hidden' });
+    }
+
+    async verifyRoleSubTextIsDisplayed() {
+        await assert.assertVisibleElement(this.roleSubText);
+    }
+
+    async verifyAdminRoleNameTitleIsDisplayedInSidePanel() {
+        await assert.assertVisibleElement(this.adminRoleNameTitleSidePanel);
     }
 }
