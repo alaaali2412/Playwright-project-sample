@@ -1,7 +1,7 @@
 import { Locator, Page, expect, test } from "@playwright/test";
-import { t } from "../../../utils/translation";
-import { ui, wait, assert } from '../../../utils/reusables';
-import userCredentials from "../../../testData/Cashflow/userCredentials";
+import { t } from "../../../../utils/translation";
+import { ui, wait, assert } from '../../../../utils/reusables';
+import userCredentials from "../../../../testData/Cashflow/userCredentials";
 
 export class ApprovalRulesPage {
     readonly page: Page;

@@ -29,11 +29,11 @@ test.describe('Settings Tests @SettingsFeature', () => {
 
         await test.step('Navigate to Settings Page and verify it is displayed', async () => {
             await pom.sidebarPage.navigateToSettings();
-            await pom.settingsPage.verifySettingsPageIsDisplayed();
+            await pom.settingsSideBarMenu.verifySettingsPageIsDisplayed();
         });
 
         await test.step('Unlock locked user by email', async () => {
-            await pom.teamPage.unlockUser(userCredentials.lockedEmail);
+            await pom.membersListingPage.unlockUser(userCredentials.lockedEmail);
         });
     });
 

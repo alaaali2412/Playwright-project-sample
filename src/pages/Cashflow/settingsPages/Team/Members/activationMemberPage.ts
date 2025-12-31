@@ -1,7 +1,7 @@
 import { Page, Locator, expect } from '@playwright/test';
-import { ui, wait, assert } from '../../../../utils/reusables';
-import { BasePage } from '../../../../utils/Web/BasePage';
-import { t } from '../../../../utils/translation';
+import { ui, wait, assert } from '../../../../../utils/reusables';
+import { BasePage } from '../../../../../utils/Web/BasePage';
+import { t } from '../../../../../utils/translation';
 
 export class ActivationMemberPage extends BasePage {
     readonly invitedEmailInHeader: Locator;

@@ -23,7 +23,7 @@ test.describe('Members Tests @MembersFeature', () => {
             await pom.sidebarPage.navigateToSettings();
         });
         await test.step('Verify Settings Page is Displayed', async () => {
-            await pom.settingsPage.verifySettingsPageIsDisplayed();
+            await pom.settingsSideBarMenu.verifySettingsPageIsDisplayed();
         });
     });
 
@@ -33,7 +33,7 @@ test.describe('Members Tests @MembersFeature', () => {
         memberName = RandomDataGenerator.generateRandomFirstName() + ' ' + RandomDataGenerator.generateRandomLastName();
 
         await test.step('Click on add new member button', async () => {
-            await pom.teamPage.clickOnAddNewMemberButton();
+            await pom.membersListingPage.clickOnAddNewMemberButton();
         });
 
         await test.step('Add new member details and invite him', async () => {
@@ -103,7 +103,7 @@ test.describe('Members Tests @MembersFeature', () => {
     test('EE-413, EE-439, Verify role details inside add member page', async ({ pom }) => {
 
         await test.step('Click on add new member button', async () => {
-            await pom.teamPage.clickOnAddNewMemberButton();
+            await pom.membersListingPage.clickOnAddNewMemberButton();
         });
 
         await test.step('Verify role sub text is displayed on add member page', async () => {
@@ -115,8 +115,10 @@ test.describe('Members Tests @MembersFeature', () => {
             await pom.addMemberPage.clickOnFirstRoleInfoButton();
             await pom.addMemberPage.verifyAdminRoleNameTitleIsDisplayedInSidePanel();
         });
+    });
+
+    test('EE2411, Verify that view profile option appears for all members status', async ({ pom }) => {
 
         
-
-    });
+        });
 });

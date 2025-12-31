@@ -7,9 +7,9 @@ import { DashboardPage } from '../Cashflow/dashboardPage';
 import { ForgotPasswordPage } from '../Cashflow/loginPages/forgotPasswordPage';
 import { CPLoginPage } from '../CustomerPortal/CPLoginPage';
 import { CPOtpPage } from '../CustomerPortal/CPOtpPage';
-import { SettingsPage } from '../Cashflow/settingsPages/settingsPage';
-import { TeamPage } from '../Cashflow/settingsPages/teamPage';
-import { ApprovalRulesPage } from '../Cashflow/settingsPages/approvalRulesPage';
+import { SettingsSideBarMenu } from '../Cashflow/settingsPages/settingsSideBarMenu';
+import { MembersListingPage } from '../Cashflow/settingsPages/Team/Members/membersListingPage';
+import { ApprovalRulesPage } from '../Cashflow/settingsPages/ApprovalRules/approvalRulesPage';
 import { BeneficiariesPage } from '../Cashflow/beneficiariesPages/beneficiariesPage';
 import { ViewBeneficiaryPage } from '../Cashflow/beneficiariesPages/viewBeneificiaryPage';
 import { PaymentDetailsPage } from '../Cashflow/paymentsPages/paymentDetailsPage';
@@ -22,14 +22,15 @@ import { TempMailDropMailboxPage } from '../MailBox/tempMailDropMailbox';
 import { CPResetPasswordPage } from '../CustomerPortal/CPResetPasswordPage';
 import { AuthorizationSsoPage } from '../CustomerPortal/authorizationSSOPage';
 import { CPMobileRegistrationPage } from '../CustomerPortal/CPMobileRegistrationPage';
-import { RolesPage } from '../Cashflow/settingsPages/rolesPage';
-import { AddMemberPage } from '../Cashflow/settingsPages/Members/addMemberPage';
+import { RolesPage } from '../Cashflow/settingsPages/Team/Roles/rolesPage';
+import { AddMemberPage } from '../Cashflow/settingsPages/Team/Members/addMemberPage';
 import { MailpitMailbox } from '../MailBox/mailpitMailbox';
-import { ActivationMemberPage } from '../Cashflow/settingsPages/Members/activationMemberPage';
+import { ActivationMemberPage } from '../Cashflow/settingsPages/Team/Members/activationMemberPage';
 import { NonWhitelistedBusinessPage } from '../Cashflow/illustrationPages/nonWhitelistedBusinessPage';
 import { PaymentsPage } from '../Cashflow/paymentsPages/payments';
 import { pendingApprovalTab } from '../Cashflow/paymentsPages/pendingApprovalTab';
 import { AccountCreatedPage } from '../Cashflow/illustrationPages/accountCreatedPage';
+import { TeamMenu } from '../Cashflow/settingsPages/Team/teamMenu';
 
 //Page Object Manager manages all page objects with lazy initialization without unneeded upfront creation
 
@@ -40,11 +41,11 @@ export class PageObjectManager {
   private _otpPage?: OtpPage;
   private _sidebarPage?: SidebarPage;
   private _dashboardPage?: DashboardPage;
-  private _settingsPage?: SettingsPage;
+  private _settingsSideBarMenu?: SettingsSideBarMenu;
   private _forgotPasswordPage?: ForgotPasswordPage;
   private _cpLoginPage?: CPLoginPage;
   private _cpOtpPage?: CPOtpPage;
-  private _teamPage?: TeamPage;
+  private _membersListingPage?: MembersListingPage;
   private _approvalRulesPage?: ApprovalRulesPage;
   private _beneficiariesPage?: BeneficiariesPage;
   private _viewBeneficiaryPage?: ViewBeneficiaryPage;
@@ -66,6 +67,11 @@ export class PageObjectManager {
   private _paymentsPage?: PaymentsPage;
   private _pendingApprovalTab?: pendingApprovalTab;
   private _accountCreatedPage?: AccountCreatedPage;
+<<<<<<< HEAD
+=======
+  private _teamMenu?: TeamMenu;
+
+>>>>>>> main
   constructor(page: Page) {
     this.page = page;
   }
@@ -121,8 +127,8 @@ export class PageObjectManager {
     return this._dashboardPage ??= new DashboardPage(this.page);
   }
 
-  get settingsPage() {
-    return this._settingsPage ??= new SettingsPage(this.page);
+  get settingsSideBarMenu() {
+    return this._settingsSideBarMenu ??= new SettingsSideBarMenu(this.page);
   }
 
   get forgotPasswordPage() {
@@ -137,8 +143,8 @@ export class PageObjectManager {
     return this._cpOtpPage ??= new CPOtpPage(this.page);
   }
 
-  get teamPage() {
-    return this._teamPage ??= new TeamPage(this.page);
+  get membersListingPage() {
+    return this._membersListingPage ??= new MembersListingPage(this.page);
   }
 
   get approvalRulesPage() {
@@ -225,7 +231,13 @@ export class PageObjectManager {
     return this._accountCreatedPage ??= new AccountCreatedPage(this.page);
   }
 
+<<<<<<< HEAD
 
+=======
+  get teamMenu() {
+    return this._teamMenu ??= new TeamMenu(this.page);
+  }
+>>>>>>> main
 }
 type TestFixtures = {
   pom: PageObjectManager;
