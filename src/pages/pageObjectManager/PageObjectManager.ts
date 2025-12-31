@@ -67,11 +67,7 @@ export class PageObjectManager {
   private _paymentsPage?: PaymentsPage;
   private _pendingApprovalTab?: pendingApprovalTab;
   private _accountCreatedPage?: AccountCreatedPage;
-<<<<<<< HEAD
-=======
   private _teamMenu?: TeamMenu;
-
->>>>>>> main
   constructor(page: Page) {
     this.page = page;
   }
@@ -231,13 +227,9 @@ export class PageObjectManager {
     return this._accountCreatedPage ??= new AccountCreatedPage(this.page);
   }
 
-<<<<<<< HEAD
-
-=======
   get teamMenu() {
     return this._teamMenu ??= new TeamMenu(this.page);
   }
->>>>>>> main
 }
 type TestFixtures = {
   pom: PageObjectManager;
