@@ -1,7 +1,6 @@
 import { Page, expect, test, Locator } from "@playwright/test";
 import { t } from "../../../../../utils/translation";
-import { ui, wait, assert } from '../../../../../utils/reusables';
-import { BasePage } from "../../../../../utils/Web/BasePage";
+import { ui, assert } from '../../../../../utils/reusables';
 
 export class AddMemberPage {
     readonly page: Page;
@@ -25,7 +24,7 @@ export class AddMemberPage {
         this.sendInviteButton = page.getByRole('button', { name: t('settings.members.addNewMemberSendInviteButton') });
         this.sendInviteButtonIconLoader = page.getByTestId('icon-loader');
         this.successToastMessage = page.getByTestId('toast-item').locator('p');
-        this.roleSubText = page.getByText(t('settings.members.roleSubText'));
+        this.roleSubText = page.getByText(t('settings.members.addNewMemberRoleSubText'));
         this.firstRoleInfoButton = page.getByTestId('fdx-radio-group-options').getByRole('button').first();
         this.adminRoleNameTitleSidePanel = page.getByRole('heading', { name: 'Admin' }).first();
     }

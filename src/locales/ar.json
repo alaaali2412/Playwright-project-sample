@@ -16,10 +16,15 @@
   },
   "settings": {
     "members": {
+      "filterButtonText": "الكل",
+      "activeFitlerOption":"نشط",
+      "inactiveFilterOption":"غير نشط",
+      "invitedFilterOption":"مدعو",
+      "lockedFilterOption":"مقفل",
       "membersButton": "الأعضاء",
       "addNewMemberSendInviteButton": "إرسال الدعوة",
       "addNewMemberAddedToastMessage": "تم إرسال الدعوة إلى",
-      "roleSubText":"اختر دوراً موجوداً أو أنشئ دوراً جديداً.",
+      "addNewMemberRoleSubText":"اختر دوراً موجوداً أو أنشئ دوراً جديداً.",
       "memberActivationPage": {
         "createAccountButton": "إنشاء حساب",
         "otpPopupTitle": "تحقق من رقم هاتفك",

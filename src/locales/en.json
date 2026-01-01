@@ -16,10 +16,15 @@
   },
   "settings": {
     "members": {
+      "filterButtonText": "All",
+      "activeFitlerOption":"Active",
+      "inactiveFilterOption":"Inactive",
+      "invitedFilterOption":"Invited",
+      "lockedFilterOption":"Locked",
       "membersButton": "Members",
       "addNewMemberSendInviteButton": "Send Invite",
       "addNewMemberAddedToastMessage": "has been invited",
-      "roleSubText":"Select an existing role or create a new one.",
+      "addNewMemberRoleSubText":"Select an existing role or create a new one.",
       "memberActivationPage": {
         "createAccountButton":"Create Account",
         "otpPopupTitle":"Verify Your OTP Phone Number",

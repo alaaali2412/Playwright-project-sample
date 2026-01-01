@@ -1,8 +1,10 @@
 import { Locator, Page, test, expect } from "@playwright/test";
 import { ui, wait, assert } from '../../../../../utils/reusables';
+import { t } from "../../../../../utils/translation";
 
 export class MembersListingPage {
     readonly page: Page;
+    readonly filterButton: Locator;
     readonly memberSkeletonLoader: Locator;
     readonly addNewMemberButton: Locator;
     readonly unlockMemberButton: Locator;
@@ -11,6 +13,8 @@ export class MembersListingPage {
 
     constructor(page: Page) {
         this.page = page;
+        this.filterButton= page.locator('div.flex.px-4.py-2.cursor-pointer.items-center.justify-between.rounded-lg.border.border-gray-500');
+        //this.filterButton = page.getByText(t('settings.members.filterButtonText'), { exact: true })
         this.memberSkeletonLoader = page.getByTestId('team-loading-skeleton');
         this.addNewMemberButton = page.getByTestId('team-button-add');
         this.unlockMemberButton = page.getByTestId('team-button-unlock');
@@ -20,7 +24,6 @@ export class MembersListingPage {
     //UI Actions
 
     async clickOnAddNewMemberButton() {
-        await wait.waitForHiddenElement(this.memberSkeletonLoader);
         await ui.click(this.page, this.addNewMemberButton);
     }
 
@@ -37,6 +40,30 @@ export class MembersListingPage {
         await wait.waitForNetworkIdle(this.page);
     }
 
+    async clickOnFilterButton() {
+        await this.page.pause();
+        await ui.click(this.page, this.filterButton);
+    }
+
+    async selectMemberFilterOptionByText(text: string) {
+        const listLocator = this.page.locator('ul.flex.flex-col.gap-y-2');
+        await wait.waitForVisibleElement(listLocator);
+        const listItemLocator = listLocator.locator('li');
+
+        const count = await listItemLocator.count();
+        for (let i = 0; i < count; i++) {
+            const listItem =  listItemLocator.nth(i);
+            const listItemText = await listItem.textContent();
+
+            if (listItemText?.trim() === text) {
+                const checkbox = listItem.locator("//*[name()='svg']");
+                await checkbox.click();
+                break;
+            }
+        }
+        await this.page.pause();
+    }
+
     //Assertions
 
     async verifyOwnerHasOwnerAndAdminBadge() {
@@ -45,7 +72,7 @@ export class MembersListingPage {
         await assert.assertTextInElement(this.memberRowRolesBadge, 'Admin');
     }
 
-    async waitInvisibilityOfMemberSkeletonLoader() {
+    async waitInvisibilityOfMemberSkeletonLoading() {
         await wait.waitForHiddenElement(this.memberSkeletonLoader);
     }
 

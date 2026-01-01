@@ -2,20 +2,20 @@
   "cookies": [
     {
       "name": "XSRF-TOKEN",
-      "value": "eyJpdiI6IkxXWWlQSHJNbi81Ui9lRklmbjBLbVE9PSIsInZhbHVlIjoibEg1U3ZXY0xVbFFtS1Q1M00zUFlxUjJkZkJ2WTZJZHNzOVBOUW1HQmFka3o5YldaaUs2STNXMTdtWnZNNUtWV3lKcTNmSFFsZFI3NEx0TVRpa2d0WjFBTVE1Tkh6UU52VGhXdVJia3h1Rm5KZyttOEFqTnVrTUZJT2YzaTR3ZmUiLCJtYWMiOiIwNDc5ZTM2ZjZjNDI3MDNlZGY0MWQ2N2ZlMTlmM2E2ZjE2MTFhNjUzODAzOTQ1NzEyMDczOWFjZGQxMGQxYmEyIiwidGFnIjoiIn0%3D",
+      "value": "eyJpdiI6ImkwMnEzVVB2RU5YdTB3aDJvVHFIdlE9PSIsInZhbHVlIjoidkQ1R1R6NFp2Ym5Pc21aeTlXbml0NUxJUFNrTmxTTVZwOUVOdEkvTzJkYlBVV0NPYUR5SmZHWUJUTG1iTnIvN3BXYmVOMG84bktpOXJNa3h5Si92bUVuQkEyMlpxcEF5MUZ2SDlRSzlkaGt4eU1WREFUb3dhVUQxTXAwdUtrbDkiLCJtYWMiOiI5NDQ0YWI4MzEwY2QwNDE2NDI0MTBmZWVkNTc2ODllNWRjZDUwNTBiMTAyZmMxZjE2NTNmYzNhYjcxOGYzMTVlIiwidGFnIjoiIn0%3D",
       "domain": "cashflow-console-stg-01.foodics.dev",
       "path": "/",
-      "expires": 1767109081.677473,
+      "expires": 1767284419.420302,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
     },
     {
       "name": "cashflow_console_session",
-      "value": "eyJpdiI6IjZNVFZwMVhQQnhBSE5pd1QzVDFlYXc9PSIsInZhbHVlIjoiRUZQbUpBZU0vU3hVWEhaOHFubFVuRGNQWDU2NzA2VDZiYXl1WGRubmduMExtSzJUTVdoOGF0SXdXMkF0eFE0QkphbUxYL0htWjUxdTZTMG85S2d1ejNuMEpYZmxzVFJncFpwNUxHWVFaQzVSZjRSSVJveVdidXBZUkY2eFNxTkIiLCJtYWMiOiI3Zjk5ZmI4NGEwNTcxMzkzNDk1NGE5MGU4MzdmOTJmM2U2OTkzNGI3N2M3NmU0MTIzMDRiNDkxNzRhYjMzMzY1IiwidGFnIjoiIn0%3D",
+      "value": "eyJpdiI6ImxBMklHaDUzYUJuOTFpSzhDMmNXU3c9PSIsInZhbHVlIjoiU1gvYWdXbzg4WUdCZDYyb2xSN1FnaFNKUThSTE5taGRtdWprUEowTXBTdEtnOGxxV2h6MW4rQVRFRHh5bW50dWFzdTY4Tkc3bGxSK0xCeWlTdUs4SlRRZ3l6SWk0bHJLdmF3Y0FJQitiNDYvWDZmWE1ibjFHRTNudlI0SUtzcmoiLCJtYWMiOiJlM2I0NTk5MzhhYTdmMzczZWM5MWQ0Y2ZiMWVmNDgwMGU3N2Q2ZDY2YjlhN2VmZTY5YWQ5Zjg2NDMxODExM2VlIiwidGFnIjoiIn0%3D",
       "domain": "cashflow-console-stg-01.foodics.dev",
       "path": "/",
-      "expires": 1767109081.677513,
+      "expires": 1767284419.420344,
       "httpOnly": true,
       "secure": false,
       "sameSite": "Lax"
@@ -40,7 +40,7 @@
         },
         {
           "name": "userToken",
-          "value": "5701|o77cEGNlx9I4KLipFkUKf4YagalLFZopyFtfCeR683725db9"
+          "value": "5786|KJlM6OmQLxRnmIgC7NhstsCqcwgSOuQMR2xLf3Ia1184950e"
         },
         {
           "name": "__v-i18n-loc__",

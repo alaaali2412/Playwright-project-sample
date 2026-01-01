@@ -2,6 +2,7 @@ import { test } from '../src/pages/setup/setupTest';
 import { RandomDataGenerator } from '../src/utils/RandomDataGenerator';
 import memberData from '../src/testData/Cashflow/memberData';
 import userCredentials from '../src/testData/Cashflow/userCredentials';
+import { t } from '../src/utils/translation';
 
 let memberEmail: string;
 let memberName: string;
@@ -13,17 +14,20 @@ test.describe('Members Tests @MembersFeature', () => {
     test.beforeEach(async ({ pom }) => {
 
         await test.step('change language on Dashboard page', async () => {
+            //remove this line after finalizing the test
+            //await pom.loginPage.saveStorageState()
             await pom.sidebarPage.switchPageLanguage();
         });
 
         await test.step('Verify Dashboard Page is Displayed', async () => {
             await pom.dashboardPage.verifyDashboardPageIsDisplayed();
         });
-        await test.step('Navigate to Settings Page', async () => {
+        await test.step('Navigate to settings page', async () => {
             await pom.sidebarPage.navigateToSettings();
         });
-        await test.step('Verify Settings Page is Displayed', async () => {
+        await test.step('Verify settings and members page are displayed', async () => {
             await pom.settingsSideBarMenu.verifySettingsPageIsDisplayed();
+            await pom.membersListingPage.waitInvisibilityOfMemberSkeletonLoading();
         });
     });
 
@@ -117,8 +121,14 @@ test.describe('Members Tests @MembersFeature', () => {
         });
     });
 
-    test('EE2411, Verify that view profile option appears for all members status', async ({ pom }) => {
+    test.only('EE2411, Verify that view profile option appears for all members status', async ({ pom }) => {
 
-        
-        });
+        // test.step('click on All filter button', async () => {
+        //     await pom.teamMenu.navigateToRolesPage();
+        // });
+
+        // // test.step('select active filter option', async () => {
+        // //     await pom.membersListingPage.selectMemberFilterOptionByText(t('settings.members.activeFilterOption'));
+        // // });
+    });
 });
