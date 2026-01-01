@@ -1,12 +1,14 @@
 import { test } from '../../src/pages/setup/setupTest';
 import userCredentials from '../../src/testData/Cashflow/userCredentials';
 import { d360Webhooks } from '../../src/API/d360Webhooks';
-import { ui, assert } from '../../src/utils/reusables'; 
+import { assert } from '../../src/utils/reusables';
 
-let loginToken: string;
 let senderReference: string;
+let startId: string;
 let processingPaymentsCountBefore: number;
 let processingPaymentsCountAfter: number;
+let actionRequiredCountBefore: number;
+let actionRequiredCountAfter: number;
 
 test.describe('Immediate Payments Tests @immediatePayments', () => {
     test.use({ storageState: 'auth/login.json' });
@@ -72,7 +74,7 @@ test.describe('Immediate Payments Tests @immediatePayments', () => {
 
     });
 
-    test('EE-29 EE-31 Create immediate payment @createImmediatePayment', async ({ pom }) => {
+    test('EE-29 EE-31 Create successful immediate payment @immediatePaymentSuccess', async ({ pom }) => {
 
         await test.step('Go To Processing Tab', async () => {
             await pom.paymentsPage.goToPaymentTab('Processing');
@@ -83,19 +85,113 @@ test.describe('Immediate Payments Tests @immediatePayments', () => {
             console.log('processingPaymentsCountBefore', processingPaymentsCountBefore);
         });
 
-        await test.step('Get payment reference number', async () => {
-            senderReference = await pom.paymentsPage.getPaymentReference(pom.paymentsPage.initiatedPaymentsRows.first());
+        await test.step('Get payment details', async () => {
+            const { reference, id } = await pom.paymentsPage.getPaymentDetails(pom.paymentsPage.getPaymentRows('Processing')!.first());
+            senderReference = reference;
+            startId = id;
         });
 
         await test.step('Change payment status to processed via D360 webhook', async () => {
             const d360WebhooksInstance = new d360Webhooks(pom.paymentsPage.page.request);
-            await d360WebhooksInstance.sendOutgoingTransferReceived(senderReference);
+            await d360WebhooksInstance.sendD360Webhook("OutgoingTransferReceived", { senderReference });
         });
 
         await test.step('Verify number of processed payments decreased by 1', async () => {
-            await ui.refreshPage(pom.paymentsPage.page);
             processingPaymentsCountAfter = await pom.paymentsPage.getPaymentsCount('Processing');
             assert.assertDecrementedByOne(processingPaymentsCountBefore, processingPaymentsCountAfter);
+        });
+
+        await test.step('Verify payment exists in history tab', async () => {
+            await pom.paymentsPage.goToPaymentTab('History');
+            const { id: endId } = await pom.paymentsPage.getPaymentDetails(pom.paymentsPage.processedStatus.first());
+            assert.assertEquals(startId, endId);
+        });
+    });
+
+    test(' EE-30 Create failed immediate payment @immediatePaymentFailed', async ({ pom }) => {
+
+        await test.step('Go To Processing Tab', async () => {
+            await pom.paymentsPage.goToPaymentTab('Processing');
+        });
+
+        await test.step('get number of processing payments', async () => {
+            processingPaymentsCountBefore = await pom.paymentsPage.getPaymentsCount('Processing');
+            console.log('processingPaymentsCountBefore', processingPaymentsCountBefore);
+        });
+
+        await test.step('Get payment details', async () => {
+            const { reference, id } = await pom.paymentsPage.getPaymentDetails(pom.paymentsPage.getPaymentRows('Processing')!.first());
+            senderReference = reference;
+            startId = id;
+        });
+
+        await test.step('Change payment status to failed via D360 webhook', async () => {
+            const d360WebhooksInstance = new d360Webhooks(pom.paymentsPage.page.request);
+            await d360WebhooksInstance.sendD360Webhook("OutgoingTransferFailed", { senderReference });
+        });
+
+        await test.step('Verify number of processed payments decreased by 1', async () => {
+            processingPaymentsCountAfter = await pom.paymentsPage.getPaymentsCount('Processing');
+            assert.assertDecrementedByOne(processingPaymentsCountBefore, processingPaymentsCountAfter);
+        });
+
+        await test.step('Verify payment exists in action required tab', async () => {
+            await pom.paymentsPage.goToPaymentTab('Action Required');
+            const { id: endId } = await pom.paymentsPage.getPaymentDetails(pom.paymentsPage.failedStatus.first());
+            assert.assertEquals(startId, endId);
+        });
+
+
+    });
+
+    test('EE-35 revert successful immediate payment @revertSubmittedPayment', async ({ pom }) => {
+
+        await test.step('Go To Processing Tab', async () => {
+            await pom.paymentsPage.goToPaymentTab('Processing');
+        });
+
+        await test.step('get number of processing payments', async () => {
+            processingPaymentsCountBefore = await pom.paymentsPage.getPaymentsCount('Processing');
+            console.log('processingPaymentsCountBefore', processingPaymentsCountBefore);
+        });
+
+        await test.step('Get payment details', async () => {
+            const { reference, id } = await pom.paymentsPage.getPaymentDetails(pom.paymentsPage.getPaymentRows('Processing')!.first());
+            senderReference = reference;
+            startId = id;
+        });
+
+        await test.step('Change payment status to processed via D360 webhook', async () => {
+            const d360WebhooksInstance = new d360Webhooks(pom.paymentsPage.page.request);
+            await d360WebhooksInstance.sendD360Webhook("OutgoingTransferReceived", { senderReference });
+        });
+
+        await test.step('Verify number of processed payments decreased by 1', async () => {
+            processingPaymentsCountAfter = await pom.paymentsPage.getPaymentsCount('Processing');
+            assert.assertDecrementedByOne(processingPaymentsCountBefore, processingPaymentsCountAfter);
+        });
+
+        await test.step('Verify payment exists in history tab', async () => {
+            await pom.paymentsPage.goToPaymentTab('History');
+            const { id: endId } = await pom.paymentsPage.getPaymentDetails(pom.paymentsPage.processedStatus.first());
+            assert.assertEquals(startId, endId);
+        });
+
+        await test.step('Revert the submitted payment', async () => {
+            actionRequiredCountBefore = await pom.paymentsPage.getPaymentsCount('Action Required');
+            const d360WebhooksInstance = new d360Webhooks(pom.paymentsPage.page.request);
+            await d360WebhooksInstance.sendD360Webhook("OutgoingTransferReversed", { senderReference });
+        });
+
+        await test.step('Verify action required tab payments count increased', async () => {
+            actionRequiredCountAfter = await pom.paymentsPage.getPaymentsCount('Action Required');
+            assert.assertIncreasedByOne(actionRequiredCountBefore, actionRequiredCountAfter);
+        });
+
+        await test.step('Verify payment exists in action required tab', async () => {
+            await pom.paymentsPage.goToPaymentTab('Action Required');
+            const { id: thirdId } = await pom.paymentsPage.getPaymentDetails(pom.paymentsPage.returnedStatus.first());
+            assert.assertEquals(startId, thirdId);
         });
 
     });

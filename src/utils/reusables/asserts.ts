@@ -32,3 +32,14 @@ export function assertDecrementedByOne(first: number, second: number): void {
         throw new Error(`Expected ${second} to be ${first - 1}`);
     }
 }
+export function assertIncreasedByOne(first: number, second: number): void {
+    if (second !== first + 1) {
+        throw new Error(`Expected ${second} to be ${first + 1}`);
+    }
+  }
+
+export function assertEquals<T>(first: T, second: T) {
+    if (first !== second) {
+        throw new Error(`Expected ${second} to be equal to ${first}`);
+    }
+}

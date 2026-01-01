@@ -53,6 +53,12 @@
     "successRejectionPayment": "Payment rejected and moved to history",
     "paymentDoneMessage": "Your payment is on its way",
     "confirmPaymentButton": "Okay",
-    "initiatedStatus": "Initiated"
+    "initiatedStatus": "Initiated",
+    "failedStatus": "Failed",
+    "returnedStatus": "Returned",
+    "pendingApprovalStatus": "approvals",
+    "scheduledStatus": "Scheduled",
+    "processedStatus": "Processed",
+    "rejectedStatus": "Rejected"
   }
 }

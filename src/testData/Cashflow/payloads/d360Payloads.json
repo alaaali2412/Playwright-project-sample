@@ -1,11 +1,30 @@
 {
-    "OutgoingTransferReceived": {
-        "type": "OutgoingTransferReceived",
-        "payload": {
-            "senderReference": "",
-            "paymentId": "1fdd5f0d-123b-4930-bfea-b2d9ae67058b",
-            "status": "PAID",
-            "createdAt": "2025-06-29T09:12:06.176Z"
-        }
+  "OutgoingTransferReceived": {
+    "type": "OutgoingTransferReceived",
+    "payload": {
+      "senderReference": "",
+      "paymentId": "1fdd5f0d-123b-4930-bfea-b2d9ae67058b",
+      "status": "PAID",
+      "createdAt": "2025-06-29T09:12:06.176Z"
     }
+  },
+  "OutgoingTransferFailed": {
+    "type": "OutgoingTransferFailed",
+    "payload": {
+      "senderReference": "",
+      "paymentId": "1fdd5f0d-123b-4930-bfea-b2d9ae67058b",
+      "status": "FAILED",
+      "reasonOfFailure": "Money laundering is not supported at the moment",
+      "createdAt": "2025-06-29T09:12:06.176Z"
+    }
+  },
+  "OutgoingTransferReversed": {
+    "type": "OutgoingTransferReversed",
+    "payload": {
+      "senderReference": "",
+      "paymentId": "1fdd5f0d-123b-4930-bfea-b2d9ae67058b",
+      "status": "REVERSED",
+      "reversedAt": "2025-06-29T09:12:06.176Z"
+    }
+  }
 }
