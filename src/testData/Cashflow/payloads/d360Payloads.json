@@ -1,0 +1,11 @@
+{
+    "OutgoingTransferReceived": {
+        "type": "OutgoingTransferReceived",
+        "payload": {
+            "senderReference": "",
+            "paymentId": "1fdd5f0d-123b-4930-bfea-b2d9ae67058b",
+            "status": "PAID",
+            "createdAt": "2025-06-29T09:12:06.176Z"
+        }
+    }
+}

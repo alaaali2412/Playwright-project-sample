@@ -16,7 +16,4 @@ export default {
     "InvalidEmail": "test@foodics.com",
     "InvalidPassword": "test1234",
 
-    "basicAuthUsername" : "foodics-cashflow",
-    "basicAuthPassword" : "password"
-
 }

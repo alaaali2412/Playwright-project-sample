@@ -1,6 +1,5 @@
 import { test } from '../../src/pages/setup/setupTest';
 import userCredentials from '../../src/testData/Cashflow/userCredentials';
-import { ApiLogin } from '../../src/API/apiLogin'
 import { d360Webhooks } from '../../src/API/d360Webhooks';
 import { ui, assert } from '../../src/utils/reusables'; 
 
@@ -73,7 +72,7 @@ test.describe('Immediate Payments Tests @immediatePayments', () => {
 
     });
 
-    test('EE-29 Create immediate payment @createImmediatePayment', async ({ pom }) => {
+    test('EE-29 EE-31 Create immediate payment @createImmediatePayment', async ({ pom }) => {
 
         await test.step('Go To Processing Tab', async () => {
             await pom.paymentsPage.goToPaymentTab('Processing');

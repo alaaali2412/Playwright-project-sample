@@ -84,6 +84,7 @@ export class PaymentsPage {
     }
 
     async getPaymentsCount(tab: Tab): Promise<number> {
+        await ui.refreshPage(this.page);
         const { countLocator } = this.tabMap()[tab];
         if (!countLocator) throw new Error(`No count locator for tab: ${tab}`);
         const text = await ui.getTextFromElement(countLocator);
