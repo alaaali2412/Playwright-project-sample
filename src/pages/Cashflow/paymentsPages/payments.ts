@@ -16,6 +16,10 @@ export class PaymentsPage {
     readonly historyTab: Locator;
     readonly closePaymentdetailsDrawerButton: Locator;
     readonly initiatedPaymentsRows: Locator;
+    readonly actionRequiredCountLocator: Locator;
+    readonly pendingApprovalCountLocator: Locator;
+    readonly scheduledCountLocator: Locator;
+    readonly processingCountLocator: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -28,6 +32,11 @@ export class PaymentsPage {
         this.historyTab = page.locator('a[href="#history"]');
         this.closePaymentdetailsDrawerButton = page.locator("[data-testid='payments-drawer-details'] [data-testid='close-button-container']");
         this.initiatedPaymentsRows = page.locator("tr").filter({ hasText: t("payments.initiatedStatus") });
+        this.actionRequiredCountLocator = page.getByTestId('payments-badge-count-action-required');
+        this.pendingApprovalCountLocator = page.getByTestId('payments-badge-count-pending-approval');
+        this.scheduledCountLocator = page.getByTestId('payments-badge-count-scheduled');
+        this.processingCountLocator = page.getByTestId('payments-badge-count-processing');
+
     }
 
     async verifyPaymentsPageIsDisplayed() {
@@ -38,10 +47,10 @@ export class PaymentsPage {
     private tabMap(): Record<Tab, { locator: Locator; hash: string | null; countLocator?: Locator }> {
         return {
             'Send Money': { locator: this.sendMoneyButton, hash: null },
-            'Action Required': { locator: this.actionRequiredTab, hash: '#action-required', countLocator: this.page.getByTestId('payments-badge-count-action-required') },
-            'Pending Approval': { locator: this.pendingApprovalTab, hash: '#pending-approval', countLocator: this.page.getByTestId('payments-badge-count-pending-approval') },
-            'Scheduled': { locator: this.scheduledTab, hash: '#scheduled', countLocator: this.page.getByTestId('payments-badge-count-scheduled') },
-            'Processing': { locator: this.processingTab, hash: '#processing', countLocator: this.page.getByTestId('payments-badge-count-processing') },
+            'Action Required': { locator: this.actionRequiredTab, hash: '#action-required', countLocator: this.actionRequiredCountLocator },
+            'Pending Approval': { locator: this.pendingApprovalTab, hash: '#pending-approval', countLocator: this.pendingApprovalCountLocator },
+            'Scheduled': { locator: this.scheduledTab, hash: '#scheduled', countLocator: this.scheduledCountLocator },
+            'Processing': { locator: this.processingTab, hash: '#processing', countLocator: this.processingCountLocator },
             'History': { locator: this.historyTab, hash: '#history' }
         };
     }

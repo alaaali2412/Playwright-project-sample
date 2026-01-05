@@ -95,7 +95,7 @@ test.describe('Immediate Payments Tests @immediatePayments', () => {
         await test.step('Verify number of processed payments decreased by 1', async () => {
             await ui.refreshPage(pom.paymentsPage.page);
             processingPaymentsCountAfter = await pom.paymentsPage.getPaymentsCount('Processing');
-            assert.assertDecrementedByOne(processingPaymentsCountBefore, processingPaymentsCountAfter);
+            assert.assertValueDecreasedByOne(processingPaymentsCountBefore, processingPaymentsCountAfter);
         });
 
     });

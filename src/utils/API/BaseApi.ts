@@ -25,9 +25,4 @@ export class BaseAPI {
         return await response.json();
     }
 
-        generateD360Signature(method: string, host: string, path: string, body: string,hmac: string, secret: string): string {
-        const payload = [method, host, path, body].join('|');
-        return crypto.createHmac(hmac, secret).update(payload).digest('hex');
-    }
-
 }
