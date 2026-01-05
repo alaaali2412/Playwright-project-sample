@@ -2,25 +2,83 @@ import { test } from '../src/pages/setup/setupTest';
 import { RandomDataGenerator } from '../src/utils/RandomDataGenerator';
 import memberData from '../src/testData/Cashflow/memberData';
 import userCredentials from '../src/testData/Cashflow/userCredentials';
-import { t } from '../src/utils/translation';
+import { PageObjectManager } from '../src/pages/pageObjectManager/PageObjectManager';
+import { click } from '../src/utils/reusables/uiActions';
 
 let memberEmail: string;
 let memberName: string;
+let memberStatus: string;
+let memberRole: string;
+
+//comman members steps
+
+export const clickOnFilterButtonStep = async (pom: PageObjectManager) => {
+    await test.step('Click on filter button', async () => {
+        await pom.membersListingPage.clickOnFilterButton();
+    });
+};
+
+export const filterMembersByStatusStep = async (pom: PageObjectManager,
+    status: 'active' | 'inactive' | 'invited' | 'locked',
+) => {
+    await test.step(`Filter by ${status} status`, async () => {
+        await pom.membersListingPage.selectMemberFilterStatusByText(status);
+        await pom.membersListingPage.waitInvisibilityOfMemberSkeletonLoading();
+    });
+};
+
+export const uncheckFilterMembersByStatusStep = async (pom: PageObjectManager,
+    status: 'active' | 'inactive' | 'invited' | 'locked',
+) => {
+    await test.step(`Uncheck Filter by ${status} status`, async () => {
+        await pom.membersListingPage.selectMemberFilterStatusByText(status);
+        await pom.membersListingPage.waitInvisibilityOfMemberSkeletonLoading();
+    });
+};
+
+export const clickOnFirstMemberRowWithStatusStep = async (pom: PageObjectManager,
+    status: 'active' | 'inactive' | 'expired' | 'locked' | 'pending',
+) => {
+    await test.step(`Click on first member row with ${status} status`, async () => {
+        await pom.membersListingPage.clickFirstMemberRowWithStatus(status);
+    });
+}
+
+export const verifyMemberProfileButtonIsDisplayedStep = async (pom: PageObjectManager) => {
+    await test.step('Verify view profile option appears in actions menu', async () => {
+        await pom.membersListingPage.verifyMemberProfileButtonIsDisplayed();
+        await pom.teamMenu.navigateToMembersPage();
+    });
+}
+
+export const clickOnFirstMemberRowStep = async (pom: PageObjectManager) => {
+    await test.step('Click on first member row', async () => {
+        await pom.membersListingPage.clickOnFirstMemberRow();
+    });
+}
+
+export const getFirstMemberRowDetailsStep = async (pom: PageObjectManager) => {
+    await test.step('Get first member row details', async () => {
+        memberName = await pom.membersListingPage.getFirstMemberRowNameValue();
+        memberEmail = await pom.membersListingPage.getFirstMemberRowEmailValue();
+        memberStatus = await pom.membersListingPage.getFirstMemberRowStatusBadgeValue();
+        memberRole = await pom.membersListingPage.getFirstMemberRowRoleBadgeValue();
+    });
+}
 
 test.describe('Members Tests @MembersFeature', () => {
 
     test.use({ storageState: 'auth/login.json' });
 
     test.beforeEach(async ({ pom }) => {
-
         await test.step('change language on Dashboard page', async () => {
-            //remove this line after finalizing the test
-            //await pom.loginPage.saveStorageState()
             await pom.sidebarPage.switchPageLanguage();
         });
-
         await test.step('Verify Dashboard Page is Displayed', async () => {
             await pom.dashboardPage.verifyDashboardPageIsDisplayed();
+        });
+        await test.step('Save Storage State after successful login', async () => {
+            await pom.loginPage.saveStorageState();
         });
         await test.step('Navigate to settings page', async () => {
             await pom.sidebarPage.navigateToSettings();
@@ -43,6 +101,7 @@ test.describe('Members Tests @MembersFeature', () => {
         await test.step('Add new member details and invite him', async () => {
             await pom.addMemberPage.verifyAddMemberPageIsDisplayed();
             await pom.addMemberPage.setEmailInputField(memberEmail);
+            await pom.addMemberPage.setNameInputField(memberName);
             await pom.addMemberPage.selectFirstRoleCheckbox();
             await pom.addMemberPage.clickOnSendInviteButton();
             await pom.addMemberPage.verifyMemberInvitedSuccessfullyToastMessageIsDisplayed();
@@ -121,14 +180,74 @@ test.describe('Members Tests @MembersFeature', () => {
         });
     });
 
-    test.only('EE2411, Verify that view profile option appears for all members status', async ({ pom }) => {
+    test.only('EE-2411, Verify that view profile option appears for all members status', async ({ pom }) => {
 
-        // test.step('click on All filter button', async () => {
-        //     await pom.teamMenu.navigateToRolesPage();
-        // });
+        await clickOnFilterButtonStep(pom);
+        await filterMembersByStatusStep(pom, 'invited');
+        await clickOnFirstMemberRowWithStatusStep(pom, 'pending');
+        await verifyMemberProfileButtonIsDisplayedStep(pom);
+        await clickOnFirstMemberRowWithStatusStep(pom, 'expired');
+        await verifyMemberProfileButtonIsDisplayedStep(pom);
 
-        // // test.step('select active filter option', async () => {
-        // //     await pom.membersListingPage.selectMemberFilterOptionByText(t('settings.members.activeFilterOption'));
-        // // });
+        await clickOnFilterButtonStep(pom);
+        await uncheckFilterMembersByStatusStep(pom, 'invited');
+
+        await clickOnFilterButtonStep(pom);
+        await filterMembersByStatusStep(pom, 'active');
+        await clickOnFirstMemberRowWithStatusStep(pom, 'active');
+        await verifyMemberProfileButtonIsDisplayedStep(pom);
+
+        await clickOnFilterButtonStep(pom);
+        await uncheckFilterMembersByStatusStep(pom, 'active');
+
+        await clickOnFilterButtonStep(pom);
+        await filterMembersByStatusStep(pom, 'inactive');
+        await clickOnFirstMemberRowWithStatusStep(pom, 'inactive');
+        await verifyMemberProfileButtonIsDisplayedStep(pom);
+
+        await clickOnFilterButtonStep(pom);
+        await uncheckFilterMembersByStatusStep(pom, 'inactive');
+
+        await clickOnFilterButtonStep(pom);
+        await filterMembersByStatusStep(pom, 'locked');
+        await clickOnFirstMemberRowWithStatusStep(pom, 'locked');
+        await verifyMemberProfileButtonIsDisplayedStep(pom);
     });
+
+    test.only('EE-3680, EE-2413, EE-2414,  Verify profile data matches member listing data and allow role change ', async ({ pom }) => {
+
+        await clickOnFilterButtonStep(pom);
+
+        await filterMembersByStatusStep(pom, 'active');
+
+        await getFirstMemberRowDetailsStep(pom);
+
+        await clickOnFirstMemberRowStep(pom);
+
+        await test.step('Verify that profile page is displayed', async () => {
+            await pom.memberProfilePage.verifyMemberProfilePageIsDisplayed();
+        });
+
+        await test.step('Verify that profile name matches member name selected from members listing page', async () => {
+            await pom.memberProfilePage.verifyThatProfileNameEquals(memberName);
+        });
+
+        await test.step('Verify that profile email matches member email selected from members listing page', async () => {
+            await pom.memberProfilePage.verifyThatProfileEmailEquals(memberEmail);
+        });
+
+        await test.step('verify that member status matches status selected from member listing', async () => {
+            await pom.memberProfilePage.verifyThatProfileStatusBadgeEquals(memberStatus);
+        });
+
+        await test.step('verify that member role matches role selected from member listing', async () => {
+            await pom.memberProfilePage.verifyThatProfileRoleEquals(memberRole);
+        });
+
+        await test.step('Click on change role button and role list is displayed', async () => {
+            await pom.memberProfilePage.clickOnChangeRoleButton();
+            await pom.memberProfilePage.verifyRolesListIsDisplayed();
+        });
+    });
+
 });

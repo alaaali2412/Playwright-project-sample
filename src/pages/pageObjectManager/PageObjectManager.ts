@@ -31,6 +31,7 @@ import { PaymentsPage } from '../Cashflow/paymentsPages/payments';
 import { pendingApprovalTab } from '../Cashflow/paymentsPages/pendingApprovalTab';
 import { AccountCreatedPage } from '../Cashflow/illustrationPages/accountCreatedPage';
 import { TeamMenu } from '../Cashflow/settingsPages/Team/teamMenu';
+import {MemberProfilePage} from "../Cashflow/settingsPages/Team/Members/memberProfilePage";
 
 //Page Object Manager manages all page objects with lazy initialization without unneeded upfront creation
 
@@ -68,6 +69,7 @@ export class PageObjectManager {
   private _pendingApprovalTab?: pendingApprovalTab;
   private _accountCreatedPage?: AccountCreatedPage;
   private _teamMenu?: TeamMenu;
+  private _memberProfilePage?: MemberProfilePage;
 
   constructor(page: Page) {
     this.page = page;
@@ -230,6 +232,10 @@ export class PageObjectManager {
 
   get teamMenu() {
     return this._teamMenu ??= new TeamMenu(this.page);
+  }
+
+  get memberProfilePage() {
+    return this._memberProfilePage ??= new MemberProfilePage(this.page);
   }
 }
 type TestFixtures = {
