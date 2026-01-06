@@ -50,6 +50,9 @@
     "approvalSuccessMessage": "تمت الموافقة على الدفع وسيتم إرساله إلى المستفيد",
     "approveButton": "موافقة",
     "rejectButton": "رفض",
-    "successRejectionPayment": "تم رفض الدفع وإضافته إلى سجل المعاملات"
+    "successRejectionPayment": "تم رفض الدفع وإضافته إلى سجل المعاملات",
+    "paymentDoneMessage": "دفعتك في طريقها",
+    "confirmPaymentButton": "حسناً",
+    "initiatedStatus": "تم البدء"
   }
 }

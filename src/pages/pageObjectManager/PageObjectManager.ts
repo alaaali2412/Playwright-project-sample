@@ -68,7 +68,6 @@ export class PageObjectManager {
   private _pendingApprovalTab?: pendingApprovalTab;
   private _accountCreatedPage?: AccountCreatedPage;
   private _teamMenu?: TeamMenu;
-
   constructor(page: Page) {
     this.page = page;
   }

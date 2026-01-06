@@ -18,11 +18,11 @@ test.describe('Payments Approval Tests @paymentsApproval', () => {
 
         await test.step('navigate and verify settings page', async () => {
             await pom.sidebarPage.navigateToSettings();
-            await pom.settingsPage.verifySettingsPageIsDisplayed();
+            await pom.settingsSideBarMenu.verifySettingsPageIsDisplayed();
         });
 
         await test.step('Navigate and verify Approval Rules Page', async () => {
-            await pom.settingsPage.navigateToApprovalRulesPage();
+            await pom.settingsSideBarMenu.navigateToApprovalRulesPage();
             await pom.approvalRulesPage.verifyApprovalRulesPageIsDisplayed();
         });
 
