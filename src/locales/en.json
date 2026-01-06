@@ -67,6 +67,9 @@
     "approvalSuccessMessage": "Payment approved and on way to recipient",
     "approveButton": "Approve",
     "rejectButton": "Reject",
-    "successRejectionPayment": "Payment rejected and moved to history"
+    "successRejectionPayment": "Payment rejected and moved to history",
+    "paymentDoneMessage": "Your payment is on its way",
+    "confirmPaymentButton": "Okay",
+    "initiatedStatus": "Initiated"
   }
 }

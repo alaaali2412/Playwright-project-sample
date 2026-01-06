@@ -88,4 +88,31 @@ export class ApprovalRulesPage {
         return approvalRuleAmount;
     }
 
+    
+        async takeTheLeastAmountFromApprovalRules() {
+        // Get all approval rule amount elements
+        const elements = await this.approvalRuleAmount.all();
+        // Get their text content as strings
+        const texts = await Promise.all(elements.map(el => el.textContent()));
+        // Convert to numbers, filtering out non-numeric values
+        const amounts = texts.map(text => Number(text?.replace(/[^\d.]/g, ''))).filter(n => !isNaN(n));
+        // Return the least amount
+        return (Math.min(...amounts)-1).toString();
+    }
+
+    async getLessAmountThanApprovalRules(){
+        let approvalRuleAmount= "1";
+        if (await this.listedApprovalRules.count() === 0) {
+            await this.clickOnAddNewRuleButton();
+            await this.setAmountInput(approvalRuleAmount);
+            await this.selectApproverForRule();
+            await this.clickOnSaveRuleButton();
+            await this.verifyApprovalRuleSavedSuccessfully();
+        }
+        else {
+            approvalRuleAmount = await this.takeTheLeastAmountFromApprovalRules();
+        }
+        return approvalRuleAmount;
+    }
+
 }

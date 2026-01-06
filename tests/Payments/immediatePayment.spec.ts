@@ -1,0 +1,102 @@
+import { test } from '../../src/pages/setup/setupTest';
+import userCredentials from '../../src/testData/Cashflow/userCredentials';
+import { d360Webhooks } from '../../src/API/d360Webhooks';
+import { ui, assert } from '../../src/utils/reusables'; 
+
+let loginToken: string;
+let senderReference: string;
+let processingPaymentsCountBefore: number;
+let processingPaymentsCountAfter: number;
+
+test.describe('Immediate Payments Tests @immediatePayments', () => {
+    test.use({ storageState: 'auth/login.json' });
+
+    test.beforeEach(async ({ pom }) => {
+
+        let approvalRuleAmount;
+
+        await test.step('change language on Dashboard page', async () => {
+            await pom.sidebarPage.switchPageLanguage();
+        });
+
+        await test.step('Verify Dashboard Page is Displayed', async () => {
+            await pom.dashboardPage.verifyDashboardPageIsDisplayed();
+        });
+
+        await test.step('navigate and verify settings page', async () => {
+            await pom.sidebarPage.navigateToSettings();
+            await pom.settingsSideBarMenu.verifySettingsPageIsDisplayed();
+        });
+
+        await test.step('Navigate and verify Approval Rules Page', async () => {
+            await pom.settingsSideBarMenu.navigateToApprovalRulesPage();
+            await pom.approvalRulesPage.verifyApprovalRulesPageIsDisplayed();
+        });
+
+        await test.step('verify at least one approval rule exists or create one', async () => {
+            approvalRuleAmount = await pom.approvalRulesPage.getLessAmountThanApprovalRules();
+            console.log('approvalRuleAmount', approvalRuleAmount);
+        });
+
+        await test.step('Navigate to Payments Page', async () => {
+            await pom.sidebarPage.navigateToPayments();
+            await pom.paymentsPage.verifyPaymentsPageIsDisplayed();
+        });
+
+        await test.step('Click on Send Money Button', async () => {
+            await pom.paymentsPage.goToPaymentTab('Send Money');
+        });
+
+        await test.step('Select First Beneficiary', async () => {
+            await pom.paymentDetailsPage.selectFirstBeneficiaryFromList();
+            await pom.paymentDetailsPage.clickOnContinueButton();
+        });
+
+        await test.step('Fill Amount less than the least Approval Rule Amount', async () => {
+            await pom.paymentDetailsPage.fillAmountInput(approvalRuleAmount);
+            await pom.paymentDetailsPage.clickOnContinueButton();
+        });
+
+        await test.step('Complete Payment Details', async () => {
+            await pom.paymentDetailsPage.clickOnContinueButton();
+        });
+
+        await test.step('Enter valid OTP to confirm adding beneficiary', async () => {
+            await pom.otpPage.verifyOtpWindowIsDisplayed();
+            await pom.otpPage.setOtp(userCredentials.ValidOTP);
+        });
+
+        await test.step('Verify Payment is Successful', async () => {
+            await pom.paymentDetailsPage.verifyPaymentIsOnWayToRecipient();
+        });
+
+    });
+
+    test('EE-29 EE-31 Create immediate payment @createImmediatePayment', async ({ pom }) => {
+
+        await test.step('Go To Processing Tab', async () => {
+            await pom.paymentsPage.goToPaymentTab('Processing');
+        });
+
+        await test.step('get number of processing payments', async () => {
+            processingPaymentsCountBefore = await pom.paymentsPage.getPaymentsCount('Processing');
+            console.log('processingPaymentsCountBefore', processingPaymentsCountBefore);
+        });
+
+        await test.step('Get payment reference number', async () => {
+            senderReference = await pom.paymentsPage.getPaymentReference(pom.paymentsPage.initiatedPaymentsRows.first());
+        });
+
+        await test.step('Change payment status to processed via D360 webhook', async () => {
+            const d360WebhooksInstance = new d360Webhooks(pom.paymentsPage.page.request);
+            await d360WebhooksInstance.sendOutgoingTransferReceived(senderReference);
+        });
+
+        await test.step('Verify number of processed payments decreased by 1', async () => {
+            await ui.refreshPage(pom.paymentsPage.page);
+            processingPaymentsCountAfter = await pom.paymentsPage.getPaymentsCount('Processing');
+            assert.assertValueDecreasedByOne(processingPaymentsCountBefore, processingPaymentsCountAfter);
+        });
+
+    });
+});

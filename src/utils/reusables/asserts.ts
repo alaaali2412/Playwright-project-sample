@@ -26,3 +26,9 @@ export async function assertTextInElement(locator: Locator, expected: string) {
     await expect(locator).toBeVisible();
     await expect(locator).toContainText(expected);
 }
+
+export function assertValueDecreasedByOne(first: number, second: number): void {
+    if (second !== first - 1) {
+        throw new Error(`Expected ${second} to be ${first - 1}`);
+    }
+}
