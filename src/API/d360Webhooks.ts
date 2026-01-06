@@ -4,6 +4,8 @@ import apiConfig from '../testData/Cashflow/apiConfing';
 import { D360API } from '../utils/API/d360Api';
 import d360Payloads from '../testData/Cashflow/payloads/d360Payloads.json';
 
+type D360Event = 'OutgoingTransferReceived' | 'OutgoingTransferFailed' | 'OutgoingTransferReversed';
+
 export class d360Webhooks {
     private request: APIRequestContext;
     private apiBaseUrl: string;
@@ -20,13 +22,29 @@ export class d360Webhooks {
         }
     }
 
-    async sendOutgoingTransferReceived(senderReference: string) {
-        const body = structuredClone(d360Payloads.OutgoingTransferReceived);
-        body.payload.senderReference = senderReference;
+    async sendD360Webhook(eventName: D360Event, overrides: Partial<typeof d360Payloads[D360Event]['payload']> = {}) {
+        // Clone template to avoid mutation
+        const body = structuredClone(d360Payloads[eventName]);
+
+        // Inject dynamic values
+        body.payload = { ...body.payload, ...overrides };
+
+        // Map event to endpoint
+        let path: string;
+        switch (eventName) {
+            case 'OutgoingTransferReceived':
+                path = endpointsPath.OUTGOING_TRANSFER_RECEIVED;
+                break;
+            case 'OutgoingTransferFailed':
+                path = endpointsPath.OUTGOING_TRANSFER_FAILED;
+                break;
+            case 'OutgoingTransferReversed':
+                path = endpointsPath.OUTGOING_TRANSFER_REVERSED;
+                break;
+        }
 
         const method = 'POST';
         const host = this.apiBaseUrl.replace(/^https?:\/\//, '').split('/')[0];
-        const path = endpointsPath.OUTGOING_TRANSFER_RECEIVED;
         const bodyString = JSON.stringify(body);
         const url = `${this.apiBaseUrl}${path}`;
 
@@ -46,5 +64,4 @@ export class d360Webhooks {
         expect(response.ok()).toBeTruthy();
         return response;
     }
-
 }
