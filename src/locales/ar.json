@@ -16,14 +16,31 @@
   },
   "settings": {
     "members": {
+      "filterDropdownStatusList": {
+        "activeStatus": "نشط",
+        "inactiveStatus": "غير نشط",
+        "invitedStatus": "مدعو",
+        "lockedStatus": "مقفل"
+      },
+      "memberStatusBadge": {
+        "activeStatus": "نشط",
+        "inactiveStatus": "غير نشط",
+        "pendingStatus": "قيد التفعيل",
+        "expiredStatus": "انتهت صلاحية الدعوة",
+        "lockedStatus": "مقفل"
+      },
       "membersButton": "الأعضاء",
       "addNewMemberSendInviteButton": "إرسال الدعوة",
       "addNewMemberAddedToastMessage": "تم إرسال الدعوة إلى",
-      "roleSubText":"اختر دوراً موجوداً أو أنشئ دوراً جديداً.",
+      "addNewMemberRoleSubText": "اختر دوراً موجوداً أو أنشئ دوراً جديداً.",
       "memberActivationPage": {
         "createAccountButton": "إنشاء حساب",
         "otpPopupTitle": "تحقق من رقم هاتفك",
-        "accountCreatedTitle":"تم إنشاء الحساب"
+        "accountCreatedTitle": "تم إنشاء الحساب"
+      },
+      "memberProfile": {
+        "profileTitle": "تفاصيل الملف الشخصي",
+        "changeRoleButton": "تعديل الدور"
       }
     },
     "approvalRules": {

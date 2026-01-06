@@ -16,14 +16,31 @@
   },
   "settings": {
     "members": {
+      "filterDropdownStatusList": {
+        "activeStatus": "Active",
+        "inactiveStatus": "Inactive",
+        "invitedStatus": "Invited",
+        "lockedStatus": "Locked"
+      },
+      "memberStatusBadge": {
+        "activeStatus": "Active",
+        "inactiveStatus": "Inactive",
+        "pendingStatus": "Pending Activation",
+        "expiredStatus": "Invitation Expired",
+        "lockedStatus": "Locked"
+      },
       "membersButton": "Members",
       "addNewMemberSendInviteButton": "Send Invite",
       "addNewMemberAddedToastMessage": "has been invited",
-      "roleSubText":"Select an existing role or create a new one.",
+      "addNewMemberRoleSubText": "Select an existing role or create a new one.",
       "memberActivationPage": {
-        "createAccountButton":"Create Account",
-        "otpPopupTitle":"Verify Your OTP Phone Number",
-        "accountCreatedTitle":"Account Created"
+        "createAccountButton": "Create Account",
+        "otpPopupTitle": "Verify Your OTP Phone Number",
+        "accountCreatedTitle": "Account Created"
+      },
+      "memberProfile": {
+        "profileTitle": "Profile Details",
+        "changeRoleButton": "Change Role"
       }
     },
     "approvalRules": {

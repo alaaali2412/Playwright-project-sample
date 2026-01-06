@@ -1,5 +1,6 @@
 import { test as base } from '@playwright/test';
 import { PageObjectManager } from '../pageObjectManager/PageObjectManager';
+import userCredentials from '../../testData/Cashflow/userCredentials';
 import 'dotenv/config';
 
 export const test = base.extend<{ pom: PageObjectManager }>({
@@ -8,7 +9,7 @@ export const test = base.extend<{ pom: PageObjectManager }>({
   },
 });
 
-test.beforeEach(async ({ pom }, testInfo) => {
+test.beforeEach(async ({ pom, }, testInfo) => {
   if (testInfo.title.includes('SSO')) return;
   await pom.loginPage.navigateToLoginPage();
 });
