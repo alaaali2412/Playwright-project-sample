@@ -180,7 +180,7 @@ test.describe('Members Tests @MembersFeature', () => {
         });
     });
 
-    test.only('EE-2411, Verify that view profile option appears for all members status', async ({ pom }) => {
+    test('EE-2411, Verify that view profile option appears for all members status', async ({ pom }) => {
 
         await clickOnFilterButtonStep(pom);
         await filterMembersByStatusStep(pom, 'invited');
@@ -214,7 +214,7 @@ test.describe('Members Tests @MembersFeature', () => {
         await verifyMemberProfileButtonIsDisplayedStep(pom);
     });
 
-    test.only('EE-3680, EE-2413, EE-2414,  Verify profile data matches member listing data and allow role change ', async ({ pom }) => {
+    test('EE-3680, EE-2413, EE-2414,  Verify profile data matches member listing data and allow role change ', async ({ pom }) => {
 
         await clickOnFilterButtonStep(pom);
 

@@ -29,7 +29,7 @@ export class MemberProfilePage {
     //Assertions
     async verifyMemberProfilePageIsDisplayed() {
         await wait.waitForVisibleElement(this.profileTitle);
-        await assert.assertVisibleElement(this.profileTitle);
+        await assert.assertTextInElement(this.profileTitle, t('settings.members.memberProfile.profileTitle'));
     }
 
     async verifyThatProfileNameEquals(name: string) {
