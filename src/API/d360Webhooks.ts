@@ -1,7 +1,7 @@
 import { APIRequestContext, expect } from '@playwright/test';
 import { endpointsPath } from './enums/endpointsPath';
 import apiConfig from '../testData/Cashflow/apiConfing';
-import { BaseAPI } from '../utils/API/BaseApi';
+import { D360API } from '../utils/API/d360Api';
 import d360Payloads from '../testData/Cashflow/payloads/d360Payloads.json';
 
 type D360Event = 'OutgoingTransferReceived' | 'OutgoingTransferFailed' | 'OutgoingTransferReversed';
@@ -48,8 +48,8 @@ export class d360Webhooks {
         const bodyString = JSON.stringify(body);
         const url = `${this.apiBaseUrl}${path}`;
 
-        const baseAPI = new BaseAPI();
-        const signature = baseAPI.generateD360Signature(method, host, path, bodyString, this.hmacAlgorithm, this.secret);
+        const d360Api = new D360API();
+        const signature = d360Api.generateD360Signature(method, host, path, bodyString, this.hmacAlgorithm, this.secret);
         const basicAuthToken = Buffer.from(`${apiConfig.basicAuthUsername}:${apiConfig.basicAuthPassword}`).toString('base64');
 
         const response = await this.request.post(url, {

@@ -98,13 +98,13 @@ test.describe('Immediate Payments Tests @immediatePayments', () => {
 
         await test.step('Verify number of processed payments decreased by 1', async () => {
             processingPaymentsCountAfter = await pom.paymentsPage.getPaymentsCount('Processing');
-            assert.assertDecrementedByOne(processingPaymentsCountBefore, processingPaymentsCountAfter);
+            assert.assertValueDecreasedByOne(processingPaymentsCountBefore, processingPaymentsCountAfter);
         });
 
         await test.step('Verify payment exists in history tab', async () => {
             await pom.paymentsPage.goToPaymentTab('History');
             const { id: endId } = await pom.paymentsPage.getPaymentDetails(pom.paymentsPage.processedStatus.first());
-            assert.assertEquals(startId, endId);
+            assert.assertEqualValues(startId, endId);
         });
     });
 
@@ -132,13 +132,13 @@ test.describe('Immediate Payments Tests @immediatePayments', () => {
 
         await test.step('Verify number of processed payments decreased by 1', async () => {
             processingPaymentsCountAfter = await pom.paymentsPage.getPaymentsCount('Processing');
-            assert.assertDecrementedByOne(processingPaymentsCountBefore, processingPaymentsCountAfter);
+            assert.assertValueDecreasedByOne(processingPaymentsCountBefore, processingPaymentsCountAfter);
         });
 
         await test.step('Verify payment exists in action required tab', async () => {
             await pom.paymentsPage.goToPaymentTab('Action Required');
             const { id: endId } = await pom.paymentsPage.getPaymentDetails(pom.paymentsPage.failedStatus.first());
-            assert.assertEquals(startId, endId);
+            assert.assertEqualValues(startId, endId);
         });
 
 
@@ -168,13 +168,13 @@ test.describe('Immediate Payments Tests @immediatePayments', () => {
 
         await test.step('Verify number of processed payments decreased by 1', async () => {
             processingPaymentsCountAfter = await pom.paymentsPage.getPaymentsCount('Processing');
-            assert.assertDecrementedByOne(processingPaymentsCountBefore, processingPaymentsCountAfter);
+            assert.assertValueDecreasedByOne(processingPaymentsCountBefore, processingPaymentsCountAfter);
         });
 
         await test.step('Verify payment exists in history tab', async () => {
             await pom.paymentsPage.goToPaymentTab('History');
             const { id: endId } = await pom.paymentsPage.getPaymentDetails(pom.paymentsPage.processedStatus.first());
-            assert.assertEquals(startId, endId);
+            assert.assertEqualValues(startId, endId);
         });
 
         await test.step('Revert the submitted payment', async () => {
@@ -185,13 +185,13 @@ test.describe('Immediate Payments Tests @immediatePayments', () => {
 
         await test.step('Verify action required tab payments count increased', async () => {
             actionRequiredCountAfter = await pom.paymentsPage.getPaymentsCount('Action Required');
-            assert.assertIncreasedByOne(actionRequiredCountBefore, actionRequiredCountAfter);
+            assert.assertValueIncreasedByOne(actionRequiredCountBefore, actionRequiredCountAfter);
         });
 
         await test.step('Verify payment exists in action required tab', async () => {
             await pom.paymentsPage.goToPaymentTab('Action Required');
             const { id: thirdId } = await pom.paymentsPage.getPaymentDetails(pom.paymentsPage.returnedStatus.first());
-            assert.assertEquals(startId, thirdId);
+            assert.assertEqualValues(startId, thirdId);
         });
 
     });

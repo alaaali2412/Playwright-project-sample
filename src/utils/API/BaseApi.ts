@@ -1,6 +1,5 @@
 import { Locator, Page } from '@playwright/test';
 import { ui } from '../reusables';
-import crypto from 'crypto';
 export class BaseAPI {
    
     static extractToken(response: { token: string }): string {
@@ -23,11 +22,6 @@ export class BaseAPI {
         await ui.click(page, locator);
         const response = await responsePromise;
         return await response.json();
-    }
-
-     generateD360Signature(method: string, host: string, path: string, body: string, hmac: string, secret: string): string {
-        const payload = [method, host, path, body].join('|');
-        return crypto.createHmac(hmac, secret).update(payload).digest('hex');
     }
 
 }
