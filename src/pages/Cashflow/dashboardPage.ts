@@ -1,5 +1,5 @@
 import { Locator, Page, expect } from "@playwright/test";
-import { t } from "../../utils/translation";
+import { translate } from "../../utils/translation";
 import { ui, wait, assert } from '../../utils/reusables';
 
 export class DashboardPage {
@@ -13,7 +13,7 @@ export class DashboardPage {
 
     async verifyDashboardPageIsDisplayed() {
         await wait.waitForNetworkIdle(this.page);
-        await assert.assertTextInElement(this.dashboardTextTitle, t('dashboard.welcomeMessage'));
+        await assert.assertTextInElement(this.dashboardTextTitle, translate('dashboard.welcomeMessage'));
     }
 
 }

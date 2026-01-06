@@ -1,6 +1,6 @@
 import { Page, Locator, expect } from '@playwright/test';
 import { ui, wait, assert } from '../../../../../utils/reusables';
-import { t } from "../../../../../utils/translation"
+import { translate } from "../../../../../utils/translation"
 
 export class MemberProfilePage {
     readonly page: Page;
@@ -14,12 +14,12 @@ export class MemberProfilePage {
 
     constructor(page: Page) {
         this.page = page;
-        this.profileTitle = page.locator(`h3:has-text("${t('settings.members.memberProfile.profileTitle')}")`);
+        this.profileTitle = page.locator(`h3:has-text("${translate('settings.members.memberProfile.profileTitle')}")`);
         this.profileStatusBasgeValue = page.locator('.ms-auto span');
         this.profileNameValue = page.locator('span.text-gray-1000').first();
         this.profileEmailValue = page.locator('span.text-gray-1000').nth(1);
         this.profileRoleValue = page.locator('.mt-4 span');
-        this.changeRoleButton = page.getByRole('button', { name: t('settings.members.memberProfile.changeRoleButton') });
+        this.changeRoleButton = page.getByRole('button', { name: translate('settings.members.memberProfile.changeRoleButton') });
         this.rolesList = page.locator('div.mt-4');
     }
     //UI Actions
@@ -29,7 +29,7 @@ export class MemberProfilePage {
     //Assertions
     async verifyMemberProfilePageIsDisplayed() {
         await wait.waitForVisibleElement(this.profileTitle);
-        await assert.assertTextInElement(this.profileTitle, t('settings.members.memberProfile.profileTitle'));
+        await assert.assertTextInElement(this.profileTitle, translate('settings.members.memberProfile.profileTitle'));
     }
 
     async verifyThatProfileNameEquals(name: string) {

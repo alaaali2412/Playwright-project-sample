@@ -1,6 +1,6 @@
 import { Locator, Page, test, expect } from "@playwright/test";
 import { ui, wait, assert } from '../../../../../utils/reusables';
-import { t } from "../../../../../utils/translation";
+import { translate } from "../../../../../utils/translation";
 
 export class MembersListingPage {
     readonly page: Page;
@@ -75,7 +75,7 @@ export class MembersListingPage {
             const listItem = this.filterDropdownItem.nth(i);
             const itemText = (await listItem.locator('span').textContent())?.trim();
             if (!itemText) continue; //skip if child is not found
-            if (itemText === t(localizedFilterOption)) {
+            if (itemText === translate(localizedFilterOption)) {
                 const checkbox = listItem.locator('svg');
                 await checkbox.waitFor({ state: 'visible' });
                 await checkbox.click();
@@ -89,7 +89,7 @@ export class MembersListingPage {
         const localizedStatus = `settings.members.memberStatusBadge.${statusText}Status`;
         for (let i = 0; i < rowCount; i++) {
             const badgeText = (await this.memberRowStatusBadge.nth(i).innerText()).trim();
-            if (badgeText.includes(t(localizedStatus))) {
+            if (badgeText.includes(translate(localizedStatus))) {
                 await this.actionsMenuDottedButton.nth(i).click();
                 await this.waitInvisibilityOfMemberSkeletonLoading();
                 return;

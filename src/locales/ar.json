@@ -70,12 +70,14 @@
     "successRejectionPayment": "تم رفض الدفع وإضافته إلى سجل المعاملات",
     "paymentDoneMessage": "دفعتك في طريقها",
     "confirmPaymentButton": "حسناً",
-    "initiatedStatus": "تم البدء",
-    "failedStatus": "فاشلة",
-    "returnedStatus": "تم رفض العملية",
-    "pendingApprovalStatus": "موافقات",
-    "scheduledStatus": "مجدول",
-    "processedStatus": "تم التنفيذ",
-    "rejectedStatus": "مرفوضة"
+    "status": {
+      "initiated": "تم البدء",
+      "failed": "فاشلة",
+      "returned": "تم رفض العملية",
+      "pendingApproval": "موافقات",
+      "scheduled": "مجدول",
+      "processed": "تم التنفيذ",
+      "rejected": "مرفوضة"
+    }
   }
 }

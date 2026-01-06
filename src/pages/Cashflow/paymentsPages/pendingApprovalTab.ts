@@ -1,5 +1,5 @@
 import { Locator, Page, expect, test } from "@playwright/test";
-import { t } from "../../../utils/translation";
+import { translate } from "../../../utils/translation";
 import { ui, wait, assert } from '../../../utils/reusables';
 
 
@@ -13,9 +13,9 @@ export class pendingApprovalTab {
     readonly confirmRejectButton: Locator;
 
     constructor(page: Page) {
-        this.firstPendingPaymentApproveButton = page.locator('button').filter({ hasText: t('payments.approveButton') }).first();
+        this.firstPendingPaymentApproveButton = page.locator('button').filter({ hasText: translate('payments.approveButton') }).first();
         this.firstThreeDotsButton = page.locator('[data-testid="payments-table"] [data-testid="payments-actions"] div button').first();
-        this.rejectButton = page.locator('button').filter({ hasText: t('payments.rejectButton') });
+        this.rejectButton = page.locator('button').filter({ hasText: translate('payments.rejectButton') });
         this.rejectReasonInput = page.locator('textarea[data-testid="payments-input-reason"]');
         this.confirmRejectButton = page.getByTestId('payments-modal-button-reject')
         this.successMessage = page.locator('p.the-toaster__title');
@@ -26,7 +26,7 @@ export class pendingApprovalTab {
     }
 
     async verifyApprovalSuccessMessage() {
-        await assert.assertTextInElement(this.successMessage, t('payments.approvalSuccessMessage'));
+        await assert.assertTextInElement(this.successMessage, translate('payments.approvalSuccessMessage'));
     }
 
     async rejectFirstPendingPayment() {
@@ -44,6 +44,6 @@ export class pendingApprovalTab {
     }
 
     async verifyRejectionSuccessMessage() {
-        await assert.assertTextInElement(this.successMessage, t('payments.successRejectionPayment'));
+        await assert.assertTextInElement(this.successMessage, translate('payments.successRejectionPayment'));
     }
 }
