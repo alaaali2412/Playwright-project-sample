@@ -1,6 +1,5 @@
 import { Locator, Page } from '@playwright/test';
 import { ui } from '../reusables';
-import crypto from 'crypto';
 export class BaseAPI {
    
     static extractToken(response: { token: string }): string {

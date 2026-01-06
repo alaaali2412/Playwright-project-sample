@@ -1,9 +1,16 @@
-import { Locator, Page, expect,test } from "@playwright/test";
+import { Locator, Page } from "@playwright/test";
 import { t } from "../../../utils/translation";
 import { ui, wait, assert } from '../../../utils/reusables';
 import { BaseAPI } from "../../../utils/API/BaseApi";
 
-type Tab = | 'Send Money' | 'Action Required' | 'Pending Approval' | 'Scheduled' | 'Processing' | 'History';
+type Tab = 'Send Money' | 'Action Required' | 'Pending Approval' | 'Scheduled' | 'Processing' | 'History';
+
+interface TabInfo {
+    tabLocator: Locator;
+    hash: string | null;
+    countLocator?: Locator;
+    rowsLocator?: string | string[]; // status key(s)
+}
 
 export class PaymentsPage {
     readonly page: Page;
@@ -15,11 +22,12 @@ export class PaymentsPage {
     readonly processingTab: Locator;
     readonly historyTab: Locator;
     readonly closePaymentdetailsDrawerButton: Locator;
-    readonly initiatedPaymentsRows: Locator;
-    readonly actionRequiredCountLocator: Locator;
-    readonly pendingApprovalCountLocator: Locator;
-    readonly scheduledCountLocator: Locator;
-    readonly processingCountLocator: Locator;
+    readonly tableRowsLocator: Locator;
+    readonly closePaymentWindowButton: Locator;
+    readonly failedStatus: Locator;
+    readonly returnedStatus: Locator;
+    readonly processedStatus: Locator;
+    readonly rejectedStatus: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -31,73 +39,105 @@ export class PaymentsPage {
         this.processingTab = page.locator('a[href="#processing"]');
         this.historyTab = page.locator('a[href="#history"]');
         this.closePaymentdetailsDrawerButton = page.locator("[data-testid='payments-drawer-details'] [data-testid='close-button-container']");
-        this.initiatedPaymentsRows = page.locator("tr").filter({ hasText: t("payments.initiatedStatus") });
-        this.actionRequiredCountLocator = page.getByTestId('payments-badge-count-action-required');
-        this.pendingApprovalCountLocator = page.getByTestId('payments-badge-count-pending-approval');
-        this.scheduledCountLocator = page.getByTestId('payments-badge-count-scheduled');
-        this.processingCountLocator = page.getByTestId('payments-badge-count-processing');
-
+        this.tableRowsLocator = page.locator('tr');
+        this.closePaymentWindowButton = page.getByTestId('close-button-container');
+        this.failedStatus = page.locator("tr").filter({ hasText: t('payments.failedStatus') });
+        this.returnedStatus = page.locator("tr").filter({ hasText: t('payments.returnedStatus') });
+        this.processedStatus = page.locator("tr").filter({ hasText: t('payments.processedStatus') });
+        this.rejectedStatus = page.locator("tr").filter({ hasText: t('payments.rejectedStatus') });
     }
 
+    // ---------------- Tab map containing everything ----------------
+    private tabMap(): Record<Tab, TabInfo> {
+        return {
+            'Send Money': {
+                tabLocator: this.sendMoneyButton,
+                hash: null
+            },
+            'Action Required': {
+                tabLocator: this.actionRequiredTab,
+                hash: '#action-required',
+                countLocator: this.page.getByTestId('payments-badge-count-action-required')
+            },
+            'Pending Approval': {
+                tabLocator: this.pendingApprovalTab,
+                hash: '#pending-approval',
+                countLocator: this.page.getByTestId('payments-badge-count-pending-approval'),
+                rowsLocator: ["payments.pendingApprovalStatus"]
+            },
+            'Scheduled': {
+                tabLocator: this.scheduledTab,
+                hash: '#scheduled',
+                countLocator: this.page.getByTestId('payments-badge-count-scheduled'),
+                rowsLocator: ["payments.scheduledStatus"]
+            },
+            'Processing': {
+                tabLocator: this.processingTab,
+                hash: '#processing',
+                countLocator: this.page.getByTestId('payments-badge-count-processing'),
+                rowsLocator: ["payments.initiatedStatus"]
+            },
+            'History': {
+                tabLocator: this.historyTab,
+                hash: '#history'
+            }
+        };
+    }
+
+    // ---------------- Convert status key(s) to filtered Locator ----------------
+    getPaymentRows(tab: Tab): Locator | undefined {
+        const statusKeys = this.tabMap()[tab].rowsLocator;
+        if (!statusKeys) return undefined;
+
+        const keys = Array.isArray(statusKeys) ? statusKeys : [statusKeys];
+        const patterns = keys.map(key => t(key));
+        return this.tableRowsLocator.filter({ hasText: new RegExp(patterns.join('|')) });
+    }
+
+    // ---------------- Page verification ----------------
     async verifyPaymentsPageIsDisplayed() {
         await wait.waitForNetworkIdle(this.page);
         await assert.assertTextInElement(this.paymentsPageTitle, t('payments.title'));
     }
 
-    private tabMap(): Record<Tab, { locator: Locator; hash: string | null; countLocator?: Locator }> {
-        return {
-            'Send Money': { locator: this.sendMoneyButton, hash: null },
-            'Action Required': { locator: this.actionRequiredTab, hash: '#action-required', countLocator: this.actionRequiredCountLocator },
-            'Pending Approval': { locator: this.pendingApprovalTab, hash: '#pending-approval', countLocator: this.pendingApprovalCountLocator },
-            'Scheduled': { locator: this.scheduledTab, hash: '#scheduled', countLocator: this.scheduledCountLocator },
-            'Processing': { locator: this.processingTab, hash: '#processing', countLocator: this.processingCountLocator },
-            'History': { locator: this.historyTab, hash: '#history' }
-        };
-    }
-
-    async goToPaymentTab(page: Tab) {
-        const { locator } = this.tabMap()[page];
-        await ui.click(this.page, locator);
+    // ---------------- Tab navigation ----------------
+    async goToPaymentTab(tab: Tab) {
+        await ui.click(this.page, this.tabMap()[tab].tabLocator);
         await wait.waitForNetworkIdle(this.page);
     }
 
-    async verifyPaymentTabIsDisplayed(page: Tab) {
-        const { hash } = this.tabMap()[page];
+    async verifyPaymentTabIsDisplayed(tab: Tab) {
+        const { hash } = this.tabMap()[tab];
         await assert.assertUrlIncluded(this.page, new RegExp(`.*${hash}`));
     }
 
-    async getPaymentId(paymentLocator: Locator) {
-        await wait.waitForTimeout(this.page, 2);
-        await ui.refreshPage(this.page);
-        await ui.click(this.page, paymentLocator);
-        const url = await this.page.url();
-        const id = ui.extractPaymentIdFromUrl(url);
-        await ui.click(this.page, this.closePaymentdetailsDrawerButton);
-        return id;
-    }
-
-    async getPaymentReference(paymentLocator: Locator): Promise<string> {
-        await wait.waitForTimeout(this.page, 2);
+    async getPaymentDetails(paymentLocator: Locator): Promise<{ id: string; reference: string }> {
+        // refresh page first
         await ui.refreshPage(this.page);
 
+        // click once and get API response
         const body = await BaseAPI.clickAndGetResponseJson(this.page, paymentLocator);
+
+        // extract payment ID from current page URL
+        const id = ui.extractPaymentIdFromUrl(this.page.url());
+        if (!id) throw new Error("Payment ID not found in URL");
+
+        // get reference from response
         const reference = body?.data?.reference;
+        if (!reference) throw new Error("Reference not found in response");
 
-        await ui.click(this.page, this.closePaymentdetailsDrawerButton);
+        // close the drawer
+        const drawerCloseLocator = this.closePaymentdetailsDrawerButton.or(this.closePaymentWindowButton);
+        await ui.click(this.page, drawerCloseLocator);
 
-        if (!reference) {
-            throw new Error("Reference not found in response");
-        }
-
-        return reference;
+        return { id, reference };
     }
 
+    // ---------------- Count for each tab ----------------
     async getPaymentsCount(tab: Tab): Promise<number> {
         await ui.refreshPage(this.page);
         const { countLocator } = this.tabMap()[tab];
         if (!countLocator) throw new Error(`No count locator for tab: ${tab}`);
-        const text = await ui.getTextFromElement(countLocator);
-        return Number(text);
+        return Number(await ui.getTextFromElement(countLocator));
     }
-
 }
