@@ -1,9 +1,11 @@
 import { test } from '../src/pages/setup/setupTest';
 import { RandomDataGenerator } from '../src/utils/RandomDataGenerator';
+import { ensureLoggedIn } from '../src/utils/auth';
 
 test.describe('Approval Rules Tests @ApprovalRulesFeature', () => {
 
     test.use({ storageState: 'auth/login.json' });
+    test.beforeEach(async ({ pom }) => {await ensureLoggedIn(pom);});
 
     test('EE-165 EE-185 EE-188 EE-195 EE199 EE-215 Add Approval Rule @AddApprovalRule',
         async ({ pom }) => {

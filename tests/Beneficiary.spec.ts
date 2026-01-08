@@ -3,13 +3,14 @@ import { generateRandomSaudiIban } from '../src/utils/saudiIbanHelper';
 import { RandomDataGenerator } from '../src/utils/RandomDataGenerator';
 import beneficiarytestdata from '../src/testData/Cashflow/beneficiaryData';
 import usertestdata from '../src/testData/Cashflow/userCredentials';
+import { ensureLoggedIn } from '../src/utils/auth';
 
 test.describe('Beneficiary Tests @BeneficiaryFeature', () => {
 
     test.use({ storageState: 'auth/login.json' });
 
     test.beforeEach(async ({ pom }) => {
-
+        await ensureLoggedIn(pom);
         await test.step('change language on Dashboard page', async () => {
             await pom.sidebarPage.switchPageLanguage();
         });

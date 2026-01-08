@@ -1,11 +1,13 @@
 import { test } from '../../src/pages/setup/setupTest';
 import testdata from '../../src/testData/Cashflow/userCredentials';
+import { ensureLoggedIn } from '../../src/utils/auth';
 
 test.describe('Payments Approval Tests @paymentsApproval', () => {
     test.use({ storageState: 'auth/login.json' });
 
     test.beforeEach(async ({ pom }) => {
 
+        await ensureLoggedIn(pom);
         let approvalRuleAmount;
 
         await test.step('change language on Dashboard page', async () => {
