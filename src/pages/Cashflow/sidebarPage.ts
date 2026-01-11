@@ -1,5 +1,5 @@
 import { Locator, Page } from "@playwright/test";
-import { t, LANGUAGE } from "../../utils/translation";
+import { translate, LANGUAGE } from "../../utils/translation";
 import { ui, wait, assert } from '../../utils/reusables';
 
 export class SidebarPage {

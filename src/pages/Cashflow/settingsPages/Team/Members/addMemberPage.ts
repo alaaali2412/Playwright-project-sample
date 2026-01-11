@@ -1,5 +1,5 @@
 import { Page, expect, test, Locator } from "@playwright/test";
-import { t } from "../../../../../utils/translation";
+import { translate } from "../../../../../utils/translation";
 import { ui, assert } from '../../../../../utils/reusables';
 
 export class AddMemberPage {
@@ -21,10 +21,10 @@ export class AddMemberPage {
         this.emailInputField = page.getByRole('textbox', { name: 'name@business.com' })
         this.nameInputField = page.locator('input[name="name"]')
         this.firstRoleCheckbox = page.locator('.text-primary-300').first();
-        this.sendInviteButton = page.getByRole('button', { name: t('settings.members.addNewMemberSendInviteButton') });
+        this.sendInviteButton = page.getByRole('button', { name: translate('settings.members.addNewMemberSendInviteButton') });
         this.sendInviteButtonIconLoader = page.getByTestId('icon-loader');
         this.successToastMessage = page.getByTestId('toast-item').locator('p');
-        this.roleSubText = page.getByText(t('settings.members.addNewMemberRoleSubText'));
+        this.roleSubText = page.getByText(translate('settings.members.addNewMemberRoleSubText'));
         this.firstRoleInfoButton = page.getByTestId('fdx-radio-group-options').getByRole('button').first();
         this.adminRoleNameTitleSidePanel = page.getByRole('heading', { name: 'Admin' }).first();
     }
@@ -55,7 +55,7 @@ export class AddMemberPage {
     }
 
     async verifyMemberInvitedSuccessfullyToastMessageIsDisplayed() {
-        assert.assertTextInElement(this.successToastMessage, t('settings.members.addNewMemberAddedToastMessage'));
+        assert.assertTextInElement(this.successToastMessage, translate('settings.members.addNewMemberAddedToastMessage'));
     }
 
     async verifyRoleSubTextIsDisplayed() {

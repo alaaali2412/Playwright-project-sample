@@ -1,5 +1,5 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { t } from '../../../utils/translation';
+import { translate } from '../../../utils/translation';
 import { ui, wait, assert } from '../../../utils/reusables';
 
 
@@ -38,11 +38,11 @@ export class OtpPage {
     }
 
     async checkInvalidOtpError() {
-        await assert.assertTextInElement(this.errorMessage, t('otp.invalidOtpError'));
+        await assert.assertTextInElement(this.errorMessage, translate('otp.invalidOtpError'));
     }
 
     async checkLockedAccountError() {
-        await assert.assertTextInElement(this.errorMessage, t('login.lockedAccountError'));
+        await assert.assertTextInElement(this.errorMessage, translate('login.lockedAccountError'));
     }
 
     async clickOnUpdatePhoneNumberLink() {

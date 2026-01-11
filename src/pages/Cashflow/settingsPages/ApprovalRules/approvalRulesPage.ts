@@ -1,5 +1,5 @@
 import { Locator, Page, expect, test } from "@playwright/test";
-import { t } from "../../../../utils/translation";
+import { translate } from "../../../../utils/translation";
 import { ui, wait, assert } from '../../../../utils/reusables';
 import userCredentials from "../../../../testData/Cashflow/userCredentials";
 
@@ -33,7 +33,7 @@ export class ApprovalRulesPage {
     }
 
     async verifyApprovalRulesPageIsDisplayed() {
-        await assert.assertTextInElement(this.approvalRulesPageTitle, t('settings.approvalRules.approvalRulesTitle'));
+        await assert.assertTextInElement(this.approvalRulesPageTitle, translate('settings.approvalRules.approvalRulesTitle'));
         await wait.waitForNetworkIdle(this.page);
     }
 
@@ -54,7 +54,7 @@ export class ApprovalRulesPage {
     }
 
     async verifyAmountErrorMessage() {
-        await assert.assertTextInElement(this.amountErrorMessage, t('settings.approvalRules.approvalRulesAmountErrorMessage'));
+        await assert.assertTextInElement(this.amountErrorMessage, translate('settings.approvalRules.approvalRulesAmountErrorMessage'));
     }
 
     async selectApproverForRule(){
@@ -66,7 +66,7 @@ export class ApprovalRulesPage {
     }
 
     async verifyApprovalRuleSavedSuccessfully() {
-        await assert.assertTextInElement(this.successMessage, t('settings.approvalRules.approvalRulesAddedMessage'));
+        await assert.assertTextInElement(this.successMessage, translate('settings.approvalRules.approvalRulesAddedMessage'));
     }
 
     async takeFirstApprovalRuleAmount(){

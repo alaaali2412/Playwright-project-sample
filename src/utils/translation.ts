@@ -5,6 +5,6 @@ import 'dotenv/config';
 const locales: any = { en, ar };
 export const LANGUAGE = process.env.LANGUAGE || 'en';
 
-export function t(key: string) {
+export function translate(key: string) {
   return key.split('.').reduce((obj, part) => obj?.[part], locales[LANGUAGE]);
 }

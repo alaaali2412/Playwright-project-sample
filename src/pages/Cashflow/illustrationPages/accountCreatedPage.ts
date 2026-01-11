@@ -1,6 +1,6 @@
 import { Page, Locator, expect } from '@playwright/test';
 import { ui, wait, assert } from '../../../utils/reusables';
-import { t } from '../../../utils/translation';
+import { translate } from '../../../utils/translation';
 
 export class AccountCreatedPage {
     readonly page: Page;
@@ -8,7 +8,7 @@ export class AccountCreatedPage {
 
     constructor(page: Page) {
         this.page = page;
-        this.accountCreatedTitle = page.getByRole('heading', { name: t('settings.members.memberActivationPage.accountCreatedTitle') });
+        this.accountCreatedTitle = page.getByRole('heading', { name: translate('settings.members.memberActivationPage.accountCreatedTitle') });
     }
 
     async verifyMemberIsCreatedSuccessfully() {

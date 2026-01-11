@@ -1,5 +1,5 @@
 import { Locator, Page, expect, test } from "@playwright/test";
-import { t } from "../../../utils/translation";
+import { translate } from "../../../utils/translation";
 import { ui, wait, assert } from '../../../utils/reusables';
 
 export class PaymentDetailsPage {
@@ -20,7 +20,7 @@ export class PaymentDetailsPage {
         this.amountInput = page.getByTestId('move-money-input-amount');
         this.successMessage = page.locator('p.the-toaster__title');
         this.paymentDoneMessage = page.getByTestId('move-money-pending-title');
-        this.confirmPaymentButton = page.locator('button').filter({ hasText: t('payments.confirmPaymentButton') });
+        this.confirmPaymentButton = page.locator('button').filter({ hasText: translate('payments.confirmPaymentButton') });
     }
 
     async assertReceiverBeneficiaryNameAppearsInPaymentDetails() {
@@ -42,12 +42,12 @@ export class PaymentDetailsPage {
     }
 
     async verifyPaymentIsSubmittedForApproval() {
-        await assert.assertTextInElement(this.successMessage, t('payments.successApprovalPayment'));  
+        await assert.assertTextInElement(this.successMessage, translate('payments.successApprovalPayment'));  
         await ui.refreshPage(this.page);
     }
 
     async verifyPaymentIsOnWayToRecipient() {
-        await assert.assertTextInElement(this.paymentDoneMessage, t('payments.paymentDoneMessage'));  
+        await assert.assertTextInElement(this.paymentDoneMessage, translate('payments.paymentDoneMessage'));  
         await ui.click(this.page,this.confirmPaymentButton);
     }
 

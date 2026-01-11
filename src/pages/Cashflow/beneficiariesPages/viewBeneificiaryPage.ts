@@ -1,5 +1,5 @@
 import { Locator, Page, expect, test } from "@playwright/test";
-import { t } from "../../../utils/translation";
+import { translate } from "../../../utils/translation";
 import { ui, wait, assert } from '../../../utils/reusables';
 
 export class ViewBeneficiaryPage {
@@ -14,9 +14,9 @@ export class ViewBeneficiaryPage {
     constructor(page: Page) {
         this.page = page;
         this.beneficiaryDetailsSection = page.getByTestId('beneficiaries-details-content');
-        this.sendMoneyButton = page.locator(`text=${t('beneficiary.sendMoneyButton')}`);
+        this.sendMoneyButton = page.locator(`text=${translate('beneficiary.sendMoneyButton')}`);
         this.threeDotsButton = page.locator('button[data-v-aa77eba5]');
-        this.deleteBeneficiaryButton = page.locator('button', {hasText: t('beneficiary.deleteBeneficiaryButton')});
+        this.deleteBeneficiaryButton = page.locator('button', {hasText: translate('beneficiary.deleteBeneficiaryButton')});
         this.confirmDeleteButton = page.getByTestId('beneficiaries-modal-button-confirm');
         this.successMessage = page.locator('p.the-toaster__title');
     }
@@ -40,7 +40,7 @@ export class ViewBeneficiaryPage {
     }
 
     async verifyBeneficiaryDeletedSuccessfully() {
-        await assert.assertTextInElement(this.successMessage, t('beneficiary.beneficiaryDeletedToastMessage'));
+        await assert.assertTextInElement(this.successMessage, translate('beneficiary.beneficiaryDeletedToastMessage'));
     }
 
     async verifyBeneficiaryNotDeleted() {

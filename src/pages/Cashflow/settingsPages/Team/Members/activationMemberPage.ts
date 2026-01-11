@@ -1,7 +1,7 @@
 import { Page, Locator, expect } from '@playwright/test';
 import { ui, wait, assert } from '../../../../../utils/reusables';
 import { BasePage } from '../../../../../utils/Web/BasePage';
-import { t } from '../../../../../utils/translation';
+import { translate } from '../../../../../utils/translation';
 
 export class ActivationMemberPage extends BasePage {
     readonly invitedEmailInHeader: Locator;
@@ -18,8 +18,8 @@ export class ActivationMemberPage extends BasePage {
         this.nameInput = page.locator('input[name="name"]');
         this.passwordInput = page.locator('input[name="password"]')
         this.mobileNumberInput = page.locator('input[name="phone_number"]');
-        this.createAccountButton = page.getByRole('button', { name: t('settings.members.memberActivationPage.createAccountButton') });
-        this.otpPopupTitle = page.locator(`h3:has-text("${t('settings.members.memberActivationPage.otpPopupTitle')}")`);
+        this.createAccountButton = page.getByRole('button', { name: translate('settings.members.memberActivationPage.createAccountButton') });
+        this.otpPopupTitle = page.locator(`h3:has-text("${translate('settings.members.memberActivationPage.otpPopupTitle')}")`);
         this.otpInput = page.getByRole('textbox', { name: 'Enter PIN' }).first();
     }
 

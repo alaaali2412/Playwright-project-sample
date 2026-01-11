@@ -1,5 +1,5 @@
 import { Locator, Page } from "@playwright/test";
-import { t } from "../../../utils/translation";
+import { translate } from "../../../utils/translation";
 import { ui, wait, assert } from '../../../utils/reusables';
 import { BaseAPI } from "../../../utils/API/BaseApi";
 
@@ -41,10 +41,10 @@ export class PaymentsPage {
         this.closePaymentdetailsDrawerButton = page.locator("[data-testid='payments-drawer-details'] [data-testid='close-button-container']");
         this.tableRowsLocator = page.locator('tr');
         this.closePaymentWindowButton = page.getByTestId('close-button-container');
-        this.failedStatus = page.locator("tr").filter({ hasText: t('payments.failedStatus') });
-        this.returnedStatus = page.locator("tr").filter({ hasText: t('payments.returnedStatus') });
-        this.processedStatus = page.locator("tr").filter({ hasText: t('payments.processedStatus') });
-        this.rejectedStatus = page.locator("tr").filter({ hasText: t('payments.rejectedStatus') });
+        this.failedStatus = page.locator("tr").filter({ hasText: translate('payments.status.failed') });
+        this.returnedStatus = page.locator("tr").filter({ hasText: translate('payments.status.returned') });
+        this.processedStatus = page.locator("tr").filter({ hasText: translate('payments.status.processed') });
+        this.rejectedStatus = page.locator("tr").filter({ hasText: translate('payments.status.rejected') });
     }
 
     // ---------------- Tab map containing everything ----------------
@@ -63,19 +63,19 @@ export class PaymentsPage {
                 tabLocator: this.pendingApprovalTab,
                 hash: '#pending-approval',
                 countLocator: this.page.getByTestId('payments-badge-count-pending-approval'),
-                rowsLocator: ["payments.pendingApprovalStatus"]
+                rowsLocator: ["payments.status.pendingApproval"]
             },
             'Scheduled': {
                 tabLocator: this.scheduledTab,
                 hash: '#scheduled',
                 countLocator: this.page.getByTestId('payments-badge-count-scheduled'),
-                rowsLocator: ["payments.scheduledStatus"]
+                rowsLocator: ["payments.status.scheduled"]
             },
             'Processing': {
                 tabLocator: this.processingTab,
                 hash: '#processing',
                 countLocator: this.page.getByTestId('payments-badge-count-processing'),
-                rowsLocator: ["payments.initiatedStatus"]
+                rowsLocator: ["payments.status.initiated"]
             },
             'History': {
                 tabLocator: this.historyTab,
@@ -90,14 +90,14 @@ export class PaymentsPage {
         if (!statusKeys) return undefined;
 
         const keys = Array.isArray(statusKeys) ? statusKeys : [statusKeys];
-        const patterns = keys.map(key => t(key));
+        const patterns = keys.map(key => translate(key));
         return this.tableRowsLocator.filter({ hasText: new RegExp(patterns.join('|')) });
     }
 
     // ---------------- Page verification ----------------
     async verifyPaymentsPageIsDisplayed() {
         await wait.waitForNetworkIdle(this.page);
-        await assert.assertTextInElement(this.paymentsPageTitle, t('payments.title'));
+        await assert.assertTextInElement(this.paymentsPageTitle, translate('payments.title'));
     }
 
     // ---------------- Tab navigation ----------------

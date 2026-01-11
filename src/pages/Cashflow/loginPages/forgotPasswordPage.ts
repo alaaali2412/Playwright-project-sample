@@ -1,5 +1,5 @@
 import { Locator, Page, expect,test } from "@playwright/test";
-import { t } from '../../../utils/translation';
+import { translate } from '../../../utils/translation';
 import { ui, wait, assert } from '../../../utils/reusables';
 
 
@@ -19,7 +19,7 @@ export class ForgotPasswordPage {
 
     async verifyForgotPasswordPageIsDisplayed() {
         await assert.assertVisibleElement(this.pageTitle);
-        await assert.assertTextInElement(this.pageTitle, t('login.forgotPasswordTitle'));
+        await assert.assertTextInElement(this.pageTitle, translate('login.forgotPasswordTitle'));
     }
 
     async setEmail(email: string) {
