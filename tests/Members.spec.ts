@@ -3,7 +3,7 @@ import { RandomDataGenerator } from '../src/utils/RandomDataGenerator';
 import memberData from '../src/testData/Cashflow/memberData';
 import userCredentials from '../src/testData/Cashflow/userCredentials';
 import { PageObjectManager } from '../src/pages/pageObjectManager/PageObjectManager';
-import { click } from '../src/utils/reusables/uiActions';
+import { ensureLoggedIn } from '../src/utils/auth';
 
 let memberEmail: string;
 let memberName: string;
@@ -71,6 +71,7 @@ test.describe('Members Tests @MembersFeature', () => {
     test.use({ storageState: 'auth/login.json' });
 
     test.beforeEach(async ({ pom }) => {
+        await ensureLoggedIn(pom);
         await test.step('change language on Dashboard page', async () => {
             await pom.sidebarPage.switchPageLanguage();
         });

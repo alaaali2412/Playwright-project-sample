@@ -2,6 +2,7 @@ import { test } from '../../src/pages/setup/setupTest';
 import userCredentials from '../../src/testData/Cashflow/userCredentials';
 import { d360Webhooks } from '../../src/API/d360Webhooks';
 import { assert } from '../../src/utils/reusables';
+import { ensureLoggedIn } from '../../src/utils/auth';
 
 let senderReference: string;
 let startId: string;
@@ -14,6 +15,7 @@ test.describe('Immediate Payments Tests @immediatePayments', () => {
     test.use({ storageState: 'auth/login.json' });
 
     test.beforeEach(async ({ pom }) => {
+        await ensureLoggedIn(pom);
 
         let approvalRuleAmount;
 
