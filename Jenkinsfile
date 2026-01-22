@@ -3,6 +3,8 @@ pipeline {
 
   environment {
     CI = 'true'
+    NPM_BIN = '/usr/bin/npm'
+    NPX_BIN = '/usr/bin/npx'
   }
 
   stages {
@@ -14,15 +16,15 @@ pipeline {
 
     stage('Install') {
       steps {
-        sh 'npm ci'
-        sh 'npx playwright install --with-deps'
+        sh "${NPM_BIN} ci"
+        sh "${NPX_BIN} playwright install --with-deps"
       }
     }
 
     stage('Test (Headless)') {
       steps {
         catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
-          sh 'npx playwright test --max-failures=0'
+          sh "${NPX_BIN} playwright test --max-failures=0"
         }
       }
     }
@@ -30,7 +32,7 @@ pipeline {
     stage('Generate Allure Report') {
       steps {
         catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
-          sh 'npx allure generate allure-results --clean -o allure-report'
+          sh "${NPX_BIN} allure generate allure-results --clean -o allure-report"
         }
       }
     }
