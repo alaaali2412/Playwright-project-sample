@@ -17,9 +17,9 @@ export class CPLoginPage {
       throw new Error('PAY_CP_BASE_URL environment variable is not set');
     }
     this.loginHeader = page.getByText(cpTextContents.loginPageHeader);
-    this.emailInput = page.locator('input#email');
-    this.passwordInput = page.locator('input[type="password"]');
-    this.loginButton = page.locator('div[data-testid="formBoxBody"] button.btn-primary');
+    this.emailInput = page.getByTestId('emailInput');
+    this.passwordInput = page.getByTestId('passwordInput');
+    this.loginButton = page.getByTestId('submitButton');
   }
 
   async verifyCPLoginPageIsDisplayed() {
