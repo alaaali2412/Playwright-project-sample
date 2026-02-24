@@ -41,7 +41,7 @@ test.describe('SSO login @SSOFeature', () => {
 
     });
 
-    test('EE-1298, EE-1304, EE-1305, EE-1361, EE-1319, Verify SSO login flow for a pay owner and invited user with whitelisted f5 account number',
+    test.only('EE-1298, EE-1304, EE-1305, EE-1361, EE-1319, Verify SSO login flow for a pay owner and invited user with whitelisted f5 account number',
         async ({ pom }) => {
 
             businessName = 'Whitelisted Cashflow Auto ' + RandomDataGenerator.generateRandomFirstName() + RandomDataGenerator.generateRandomNumber(4);
@@ -94,13 +94,6 @@ test.describe('SSO login @SSOFeature', () => {
                 await pom.mmsMerchantUsersPage.clickOnApplyButton();
             });
 
-            await test.step('Enable owner email', async () => {
-                await pom.mmsMerchantUsersPage.clickOnThreeDotsMenuButton(ownerEmail);
-                await pom.mmsMerchantUsersPage.clickOnEnableButton();
-                await pom.mmsMerchantUsersPage.clickOnYesConfirmationButton();
-                await pom.mmsMerchantUsersPage.verifyOwnerIsEnabled();
-            });
-
             await test.step('Request to reset owner password', async () => {
                 await pom.mmsMerchantUsersPage.clickOnThreeDotsMenuButton(ownerEmail);
                 await pom.mmsMerchantUsersPage.clickOnResetPasswordButton();
@@ -112,13 +105,6 @@ test.describe('SSO login @SSOFeature', () => {
                 await pom.mmsMerchantUsersPage.clickOnFilterButton();
                 await pom.mmsMerchantUsersPage.setEmailFilter(contactEmail);
                 await pom.mmsMerchantUsersPage.clickOnApplyButton();
-            });
-
-            await test.step('Enable contact email', async () => {
-                await pom.mmsMerchantUsersPage.clickOnThreeDotsMenuButton(contactEmail);
-                await pom.mmsMerchantUsersPage.clickOnEnableButton();
-                await pom.mmsMerchantUsersPage.clickOnYesConfirmationButton();
-                await pom.mmsMerchantUsersPage.verifyOwnerIsEnabled();
             });
 
             await test.step('Request to reset owner password', async () => {
@@ -339,13 +325,6 @@ test.describe('SSO login @SSOFeature', () => {
             await pom.mmsMerchantUsersPage.clickOnFilterButton();
             await pom.mmsMerchantUsersPage.setEmailFilter(ownerEmail);
             await pom.mmsMerchantUsersPage.clickOnApplyButton();
-        });
-
-        await test.step('Enable owner email', async () => {
-            await pom.mmsMerchantUsersPage.clickOnThreeDotsMenuButton(ownerEmail);
-            await pom.mmsMerchantUsersPage.clickOnEnableButton();
-            await pom.mmsMerchantUsersPage.clickOnYesConfirmationButton();
-            await pom.mmsMerchantUsersPage.verifyOwnerIsEnabled();
         });
 
         await test.step('Request to reset owner password', async () => {

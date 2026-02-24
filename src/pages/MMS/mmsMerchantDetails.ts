@@ -17,7 +17,6 @@ export class  MMSMerchantDetailsPage extends BasePage {
     readonly ownerIsContactCheckbox: Locator;
     readonly contactNameInput: Locator;
     readonly contactEmailInput: Locator;
-    readonly contactDialCodeDropdown: Locator;
     readonly contactMobileNumberInput: Locator;
     readonly contactNationalIDInput: Locator;
 
@@ -26,18 +25,17 @@ export class  MMSMerchantDetailsPage extends BasePage {
         super(page);
         this.merchantNameValue = page.getByTestId('merchantDetails').locator('h1');
         this.updateMerchcantInformationButton = page.getByTestId('updateMerchantInfo');
-        this.f5AccountNumberInput = page.getByTestId('decoratedModalBody').getByTestId('f5AccountNumber');
+        this.f5AccountNumberInput = page.getByTestId('merchantUpdateDetails').getByTestId('f5AccountNumber');
         this.updatePersonalInformationButton = page.getByTestId('personalInfoUpdateInformation');
-        this.ownerFullNameInput = page.getByTestId('decoratedModalBody').getByTestId('ownerFullName');
-        this.ownerEmailAddressInput = page.getByTestId('decoratedModalBody').getByTestId('ownerEmailAddress');
-        this.ownerMobileNumberInput = page.getByTestId('decoratedModalBody').getByTestId('ownerMobileNumber');
-        this.ownerNationalIDInput = page.getByTestId('decoratedModalBody').getByTestId('ownerNationalId');
-        this.ownerIsContactCheckbox = page.getByTestId('decoratedModalBody').getByTestId('ownerIsTheContactPerson');
-        this.contactNameInput = page.getByTestId('decoratedModalBody').getByTestId('contactUserFullName');
-        this.contactEmailInput = page.getByTestId('decoratedModalBody').getByTestId('contactUserEmailAddress');
-        this.contactDialCodeDropdown = page.getByTestId('decoratedModalBody').getByText('Dial Code');
-        this.contactMobileNumberInput = page.getByTestId('decoratedModalBody').getByTestId('contactUserMobileNumber');
-        this.contactNationalIDInput = page.getByTestId('decoratedModalBody').getByTestId('contactUserNationalId');
+        this.ownerFullNameInput = page.getByTestId('merchantUpdatePersonalInfoModal').getByTestId('ownerFullName');
+        this.ownerEmailAddressInput = page.getByTestId('merchantUpdatePersonalInfoModal').getByTestId('ownerEmailAddress');
+        this.ownerMobileNumberInput = page.getByTestId('merchantUpdatePersonalInfoModal').getByTestId('ownerMobileNumber');
+        this.ownerNationalIDInput = page.getByTestId('merchantUpdatePersonalInfoModal').getByTestId('ownerNationalId');
+        this.ownerIsContactCheckbox = page.getByTestId('merchantUpdatePersonalInfoModal').getByTestId('ownerIsTheContactPerson');
+        this.contactNameInput = page.getByTestId('merchantUpdatePersonalInfoModal').getByTestId('contactUserFullName');
+        this.contactEmailInput = page.getByTestId('merchantUpdatePersonalInfoModal').getByTestId('contactUserEmailAddress');
+        this.contactMobileNumberInput = page.getByTestId('merchantUpdatePersonalInfoModal').getByTestId('contactUserMobileNumber');
+        this.contactNationalIDInput = page.getByTestId('merchantUpdatePersonalInfoModal').getByTestId('contactUserNationalId');
     }
 
     async verifyBusinessNameIsDisplayed(businessName) {
@@ -85,7 +83,6 @@ export class  MMSMerchantDetailsPage extends BasePage {
     }
 
     async setContactMobileNumber(contactMobileNumber: string) {
-        await this.mmsSelectValueFromDropdown(this.contactDialCodeDropdown, 'sa');
         await ui.fillText(this.page,this.contactMobileNumberInput, contactMobileNumber);
     }
 

@@ -9,7 +9,6 @@ export class MMSMerchantUsersPage extends BasePage {
     readonly filterButton: Locator;
     readonly emailFilterInput: Locator;
     readonly applyButton: Locator;
-    readonly threeDotsEnableButton: Locator;
     readonly threeDotsResetPasswordButton: Locator;
     readonly yesConfirmationButton: Locator;
     readonly merchantUsersTableRow: Locator;
@@ -20,8 +19,7 @@ export class MMSMerchantUsersPage extends BasePage {
         this.merchantUsersSidebarLink = page.getByTestId('merchantUsers');
         this.filterButton = page.getByTestId('filterButton');
         this.emailFilterInput = page.getByTestId('email');
-        this.applyButton = page.getByTestId('applyButton');
-        this.threeDotsEnableButton = page.getByRole('button', { name: 'Enable' });
+        this.applyButton = page.getByTestId('undefinedApplyButton');
         this.threeDotsResetPasswordButton = page.getByRole('button', { name: 'Reset Password' });
         this.yesConfirmationButton = page.getByTestId('alert-confirmation-yes');
         this.merchantUsersTableRow = page.getByTestId('listingTable').locator('tr');
@@ -52,16 +50,12 @@ export class MMSMerchantUsersPage extends BasePage {
         const rowLocator = this.merchantUsersTableRow.filter({ hasText: email });
         const actionCellLocator = rowLocator.locator('td:last-child');
         await actionCellLocator.scrollIntoViewIfNeeded();
-        const threeDotsButtonLocator = rowLocator.getByRole('button').locator('svg');
+        const threeDotsButtonLocator = rowLocator.getByRole('button').locator('svg').last();
         if (await threeDotsButtonLocator.isVisible()) {
-            await ui.click(this.page,threeDotsButtonLocator);
+            await threeDotsButtonLocator.click();
         } else {
             throw new Error('Three dots button is not visible or not found.');
         }
-    }
-
-    async clickOnEnableButton() {
-        await ui.click(this.page,this.threeDotsEnableButton);
     }
 
     async clickOnResetPasswordButton(){

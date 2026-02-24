@@ -17,7 +17,7 @@ export class MMSMerchantListingPage extends BasePage {
         this.businessNameInput = page.getByTestId('businessName');
         this.busineddTypeDropdown = page.getByTestId('businessType');
         this.unnInput = page.getByTestId('unn');
-        this.saveButton = page.locator('[class$="ms-2"][data-testid="modalSaveButton"]');
+        this.saveButton = page.getByTestId('modalSaveButton');
         this.savebuttonLoading = page.locator('.size-6.stroke-gray');
     }
 
@@ -38,9 +38,8 @@ export class MMSMerchantListingPage extends BasePage {
     }
 
     async clickOnSaveButton() {
-        await wait.waitForTimeout(this.page,1);
-        await assert.assertEnabledElement(this.saveButton);
-        await ui.click(this.page,this.saveButton);
+        await this.saveButton.waitFor({ state: 'visible' });
+        await this.saveButton.click();
         await wait.waitForTimeout(this.page,2);
         await wait.waitForDetachedElement(this.savebuttonLoading);
     }

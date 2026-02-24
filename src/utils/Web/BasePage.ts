@@ -14,8 +14,8 @@ export class BasePage {
         this.page = page;
         //MMS COMMON LOCATORS
         this.mmsDropdownSearchInput = page.getByRole('textbox', { name: 'Type something to start' });
-        this.mmsDropdownList = page.locator('.dropdown-content');
-        this.mmsDropdownFirstSearchResult = page.locator('.dropdown-content a').first();
+        this.mmsDropdownList = page.getByTestId('fdx-input-select-option-list');
+        this.mmsDropdownFirstSearchResult = page.getByTestId('fdx-input-select-option').first();
         this.mmsRefreshTableButton = page.getByTestId('refreshItemsButton');
         this.mmsCloseButtonInToastMessage = page.locator('path[fill="currentColor"][d^="M7 4a1"]')
         this.mmsSuccessToastMessage = page.locator('.notificationBody.px-8');
