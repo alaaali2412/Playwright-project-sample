@@ -105,7 +105,7 @@ test.describe('Payments Approval Tests @paymentsApproval', () => {
 
         await test.step('Verify Payment is Rejected Successfully', async () => {
             await pom.pendingApprovalTab.verifyRejectionSuccessMessage();
-            await pom.paymentsPage.verifyPaymentTabIsDisplayed('History');
+            await pom.paymentsPage.verifyPaymentTabIsDisplayed('Rejected');
         });
 
     });

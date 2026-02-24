@@ -103,8 +103,8 @@ test.describe('Immediate Payments Tests @immediatePayments', () => {
             assert.assertValueDecreasedByOne(processingPaymentsCountBefore, processingPaymentsCountAfter);
         });
 
-        await test.step('Verify payment exists in history tab', async () => {
-            await pom.paymentsPage.goToPaymentTab('History');
+        await test.step('Verify payment exists in processed tab', async () => {
+            await pom.paymentsPage.goToPaymentTab('Processed');
             const { id: endId } = await pom.paymentsPage.getPaymentDetails(pom.paymentsPage.processedStatus.first());
             assert.assertEqualValues(startId, endId);
         });
@@ -173,14 +173,14 @@ test.describe('Immediate Payments Tests @immediatePayments', () => {
             assert.assertValueDecreasedByOne(processingPaymentsCountBefore, processingPaymentsCountAfter);
         });
 
-        await test.step('Verify payment exists in history tab', async () => {
-            await pom.paymentsPage.goToPaymentTab('History');
+        await test.step('Verify payment exists in processed tab', async () => {
+            await pom.paymentsPage.goToPaymentTab('Processed');
             const { id: endId } = await pom.paymentsPage.getPaymentDetails(pom.paymentsPage.processedStatus.first());
             assert.assertEqualValues(startId, endId);
         });
 
         await test.step('Revert the submitted payment', async () => {
-            actionRequiredCountBefore = await pom.paymentsPage.getPaymentsCount('Action Required');
+            actionRequiredCountBefore = await pom.paymentsPage.getPaymentsCount_WithoutRefresh('Action Required');
             const d360WebhooksInstance = new d360Webhooks(pom.paymentsPage.page.request);
             await d360WebhooksInstance.sendD360Webhook("OutgoingTransferReversed", { senderReference });
         });

@@ -73,7 +73,7 @@
     "status": {
       "initiated": "تم البدء",
       "failed": "فاشلة",
-      "returned": "تم رفض العملية",
+      "returned": "مُرتجعة",
       "pendingApproval": "موافقات",
       "scheduled": "مجدول",
       "processed": "تم التنفيذ",
