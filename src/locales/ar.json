@@ -65,6 +65,8 @@
     "title": "المدفوعات",
     "successApprovalPayment": "تم تقديم الدفع للموافقة",
     "approvalSuccessMessage": "تمت الموافقة على الدفع وسيتم إرساله إلى المستفيد",
+    "scheduledPaymentMessage": "يتم ارسال الدفعات المجدولة في صباح اليوم المحدد",
+    "scheduledapprovedMessage": "تمت الموافقة على الدفع ونقله إلى المجدولة",
     "approveButton": "موافقة",
     "rejectButton": "رفض",
     "successRejectionPayment": "تم رفض الدفع وإضافته إلى سجل المعاملات",
