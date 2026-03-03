@@ -29,6 +29,10 @@ export class pendingApprovalTab {
         await assert.assertTextInElement(this.successMessage, translate('payments.approvalSuccessMessage'));
     }
 
+    async verifyScheduledPaymentIsApproved() {
+        await assert.assertTextInElement(this.successMessage, translate('payments.scheduledapprovedMessage'));
+    }
+
     async rejectFirstPendingPayment() {
         await ui.click(this.page, this.firstThreeDotsButton);
         await ui.click(this.page, this.rejectButton);

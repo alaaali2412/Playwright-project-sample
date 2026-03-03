@@ -65,6 +65,8 @@
     "title": "Payments",
     "successApprovalPayment": "Payment has been submitted for approval",
     "approvalSuccessMessage": "Payment approved and on way to recipient",
+    "scheduledPaymentMessage": "Scheduled payments are processed in the morning on the selected day",
+    "scheduledapprovedMessage": "Payment approved and moved to scheduled",
     "approveButton": "Approve",
     "rejectButton": "Reject",
     "successRejectionPayment": "Payment rejected and moved to history",
