@@ -40,7 +40,10 @@
       },
       "memberProfile": {
         "profileTitle": "Profile Details",
-        "changeRoleButton": "Change Role"
+        "changeRoleButton": "Change Role",
+        "assignNewRoleButton": "Assign New Role",
+        "roleUpdatedToastMessage": "New role assigned successfully",
+        "addNewRoleButton": "Add New Role"
       }
     },
     "approvalRules": {
@@ -49,7 +52,12 @@
       "approvalRulesAddedMessage": "Rule added successfully"
     },
     "roles": {
-      "rolesButton": "Roles"
+      "rolesButton": "Roles",
+      "createNewRoleTitleSideDrawer": "Create New Role",
+      "saveRoleButton": "Save",
+      "roleSavedToastMessage": "role created",
+      "currentRoleTag": "Current",
+      "deleteRoleToastMessage": "deleted"
     }
   },
   "beneficiary": {

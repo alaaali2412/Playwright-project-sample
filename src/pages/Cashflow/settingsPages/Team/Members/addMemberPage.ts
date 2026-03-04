@@ -1,29 +1,27 @@
 import { Page, expect, test, Locator } from "@playwright/test";
 import { translate } from "../../../../../utils/translation";
 import { ui, assert } from '../../../../../utils/reusables';
+import { BasePage } from "../../../../../utils/Web/BasePage";
 
-export class AddMemberPage {
-    readonly page: Page;
+export class AddMemberPage extends BasePage {
     readonly addMemberHeader: Locator;
     readonly emailInputField: Locator
     readonly nameInputField: Locator
     readonly firstRoleCheckbox: Locator
     readonly sendInviteButton: Locator;
     readonly sendInviteButtonIconLoader: Locator;
-    readonly successToastMessage: Locator;
     readonly roleSubText: Locator;
     readonly firstRoleInfoButton: Locator;
     readonly adminRoleNameTitleSidePanel: Locator;
 
     constructor(page: Page) {
-        this.page = page;
+        super(page);
         this.addMemberHeader = page.getByTestId('formBoxBody').locator('h3');
         this.emailInputField = page.getByRole('textbox', { name: 'name@business.com' })
         this.nameInputField = page.locator('input[name="name"]')
         this.firstRoleCheckbox = page.locator('.text-primary-300').first();
         this.sendInviteButton = page.getByRole('button', { name: translate('settings.members.addNewMemberSendInviteButton') });
         this.sendInviteButtonIconLoader = page.getByTestId('icon-loader');
-        this.successToastMessage = page.getByTestId('toast-item').locator('p');
         this.roleSubText = page.getByText(translate('settings.members.addNewMemberRoleSubText'));
         this.firstRoleInfoButton = page.getByTestId('fdx-radio-group-options').getByRole('button').first();
         this.adminRoleNameTitleSidePanel = page.getByRole('heading', { name: 'Admin' }).first();
@@ -55,7 +53,7 @@ export class AddMemberPage {
     }
 
     async verifyMemberInvitedSuccessfullyToastMessageIsDisplayed() {
-        assert.assertTextInElement(this.successToastMessage, translate('settings.members.addNewMemberAddedToastMessage'));
+        await this.verifySuccessToastMessageIsDisplayed(translate('settings.members.addNewMemberAddedToastMessage'));
     }
 
     async verifyRoleSubTextIsDisplayed() {

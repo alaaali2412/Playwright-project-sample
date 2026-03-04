@@ -9,8 +9,9 @@ let memberEmail: string;
 let memberName: string;
 let memberStatus: string;
 let memberRole: string;
+let newRoleName: string;
 
-//comman members steps
+//common steps
 
 export const clickOnFilterButtonStep = async (pom: PageObjectManager) => {
     await test.step('Click on filter button', async () => {
@@ -65,6 +66,63 @@ export const getFirstMemberRowDetailsStep = async (pom: PageObjectManager) => {
         memberRole = await pom.membersListingPage.getFirstMemberRowRoleBadgeValue();
     });
 }
+
+export const verifyMemberProfilePageIsDisplayedStep = async (pom: PageObjectManager) => {
+    await test.step('Verify member profile page is displayed', async () => {
+        await pom.memberProfilePage.verifyMemberProfilePageIsDisplayed();
+    });
+}
+
+export const clickOnChangeRoleButtonStep = async (pom: PageObjectManager) => {
+    await test.step('Click on change role button and role list is displayed', async () => {
+        await pom.memberProfilePage.clickOnChangeRoleButton();
+        await pom.memberProfilePage.verifyRolesListIsDisplayed();
+    });
+}
+
+export const assignExistedRoleToMemberStep = async (pom: PageObjectManager) => {
+    await test.step('Click on assign new role button', async () => {
+        await pom.memberProfilePage.clickOnAssignNewRoleButton();
+    });
+
+    await test.step('Confirm assign new role action', async () => {
+        await pom.memberProfilePage.confirmAssignNewRole();
+    });
+}
+
+export const assignAdminRoleToMemberStep = async (pom: PageObjectManager) => {
+    await test.step('Select another existed role', async () => {
+        await pom.memberProfilePage.clickRoleByIndex(0);
+    });
+
+    await assignExistedRoleToMemberStep(pom);
+}
+
+export const verifyNewCreatedRoleSuccessMessageIsDisplayedStep = async (pom: PageObjectManager) => {
+    await test.step('Verify new role created successfully toast message is displayed', async () => {
+        await pom.addNewRolePage.verifyNewCreatedRoleToastMessageIsDisplayed();
+    });
+}
+
+export const verifyUpdatedAssignedRoleSuccessMessageIsDisplayedStep = async(pom: PageObjectManager)=>{
+    await test.step('Verify new role assigned successfully toast message is displayed', async () => {
+        await pom.memberProfilePage.verifyNewRoleAssignedSuccessfullyToastMessageIsDisplayed();
+    });
+}
+
+export const verifyUpdatedAssignedRoleIsSavedInProfileSuccessfullyStep = async (pom: PageObjectManager) => {
+    await test.step('Verify updated assigned role is saved in profile successfully', async () => {
+        await pom.memberProfilePage.verifyUpdatedAssignedRoleIsSavedInProfileSuccessfully();
+    });
+}
+
+export const selectRoleByName = async (pom: PageObjectManager,
+    permissions: 'All' | 'PageAccessOnly' | 'PaymentOnly' | 'DashboardOnly' | 'TransactionsOnly' | 'TransactionsAndPaymentsOnly' | 'DashboardAndPaymentsOnly') => {
+    await test.step(`Select Role by ${permissions} permission name`, async () => {
+        await pom.addNewRolePage.verifyPermissionsSectionIsDisplayed();
+        await pom.addNewRolePage.selectRolesPermissionsByName(permissions);
+    });
+};
 
 test.describe('Members Tests @MembersFeature', () => {
 
@@ -245,10 +303,89 @@ test.describe('Members Tests @MembersFeature', () => {
             await pom.memberProfilePage.verifyThatProfileRoleEquals(memberRole);
         });
 
-        await test.step('Click on change role button and role list is displayed', async () => {
-            await pom.memberProfilePage.clickOnChangeRoleButton();
-            await pom.memberProfilePage.verifyRolesListIsDisplayed();
-        });
+        await clickOnChangeRoleButtonStep(pom);
     });
 
+    test('EE-2415, EE-2417, Verify member profile page change role successfully', async ({ pom }) => {
+
+        await clickOnFirstMemberRowStep(pom);
+
+        await verifyMemberProfilePageIsDisplayedStep(pom);
+
+        await clickOnChangeRoleButtonStep(pom);
+
+        await test.step('Select another existed role by index', async () => {
+            await pom.memberProfilePage.clickRoleByIndex(1);
+        });
+
+        await assignExistedRoleToMemberStep(pom);
+
+        await verifyUpdatedAssignedRoleSuccessMessageIsDisplayedStep(pom);
+        
+        await verifyUpdatedAssignedRoleIsSavedInProfileSuccessfullyStep(pom);
+
+        await clickOnChangeRoleButtonStep(pom);
+
+        await assignAdminRoleToMemberStep(pom);
+        
+
+    });
+
+    test('EE-2416, verify that admin can create new role from profile and assign it to member successfully', async ({ pom }) => {
+
+        await clickOnFirstMemberRowStep(pom);
+
+        await verifyMemberProfilePageIsDisplayedStep(pom);
+
+        await clickOnChangeRoleButtonStep(pom);
+
+        await test.step('Click on add new role button', async () => {
+            await pom.addNewRolePage.clickOnAddNewRoleButton();
+        });
+
+        await test.step('Verify create new role side drawer is displayed', async () => {
+            await pom.addNewRolePage.verifyCreateNewRoleTitleInSideDrawerIsDisplayed();
+        });
+
+        await test.step('Fill role name input field', async () => {
+            newRoleName = "AutoRole" + RandomDataGenerator.generateRandomNumber(5);
+            await pom.addNewRolePage.fillRoleNameInputField(newRoleName);
+        });
+
+        await selectRoleByName(pom, 'All');
+
+        await test.step('Click on save role button', async () => {
+            await pom.addNewRolePage.clickOnSaveRoleButton();
+        });
+
+        await test.step('Verify new role is created successfully', async () => {
+            await pom.addNewRolePage.verifyNewCreatedRoleToastMessageIsDisplayed();
+        });
+
+        await assignExistedRoleToMemberStep(pom);
+
+        await verifyUpdatedAssignedRoleSuccessMessageIsDisplayedStep(pom);
+
+        await test.step('Refresh current page', async () => {
+            await pom.addNewRolePage.refreshPage();
+        });
+
+        await clickOnChangeRoleButtonStep(pom);
+
+        await test.step(`Click on info icon for ${newRoleName} role and open it`, async () => {
+            await pom.addNewRolePage.clickOnRoleInfoIconByRoleName(newRoleName);
+            await pom.addNewRolePage.verifyRoleNameTitleIsDisplayedInSideDrawer(newRoleName);
+        });
+
+        await test.step('Click on side drawer menu button and delete the newly created role', async () => {   
+            await pom.addNewRolePage.verifyPermissionsSectionIsDisplayed();
+            await pom.addNewRolePage.clickOnSideDrawerMenuButton();
+            await pom.addNewRolePage.clickOnDeleteRoleOptionInSideDrawerMenu();
+            await pom.addNewRolePage.verifyDeleteRolePopupTitleIsDisplayed();
+            await pom.addNewRolePage.confirmDeleteRoleAction();
+            await pom.addNewRolePage.verifyDeleteRoleToastMessageIsDisplayed();
+        });
+
+    });
+    
 });

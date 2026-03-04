@@ -40,7 +40,10 @@
       },
       "memberProfile": {
         "profileTitle": "تفاصيل الملف الشخصي",
-        "changeRoleButton": "تعديل الدور"
+        "changeRoleButton": "تعديل الدور",
+        "assignNewRoleButton": "تعيين دور جديد",
+        "roleUpdatedToastMessage": "تم تعيين الدور بنجاح",
+        "addNewRoleButton": "إضافة دور جديد"
       }
     },
     "approvalRules": {
@@ -49,7 +52,12 @@
       "approvalRulesAddedMessage": "تم إضافة القاعدة بنجاح"
     },
     "roles": {
-      "rolesButton": "الأدوار"
+      "rolesButton": "الأدوار",
+      "createNewRoleTitleSideDrawer": "إنشاء دور جديد",
+      "saveRoleButton": "حفظ",
+      "roleSavedToastMessage": "تم إنشاء دور",
+      "currentRoleTag": "الحالي",
+      "deleteRoleToastMessage": "تم حذف"
     }
   },
   "beneficiary": {

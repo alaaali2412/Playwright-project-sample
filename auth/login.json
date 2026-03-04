@@ -2,20 +2,20 @@
   "cookies": [
     {
       "name": "XSRF-TOKEN",
-      "value": "eyJpdiI6Im5oM2o5a3htRG9COXBQYUxLVFo4S0E9PSIsInZhbHVlIjoiY3pWVWNTMXRmM1I4N1FqeUlzVFE0RmhCV0RrbHRKK2tCSWRaRXp4aVowREovcXI0YnZ6RmVRdElXOGFlamJ0WDAvNUtwMnRkZGNLK0ttWXZ1MDNaQUhHYzFUMHBQbHpvdW1tS2hlckd3NVZkTWN3dUFYQXFCNG9yWFRnN2tsVm8iLCJtYWMiOiJhZjljMzM1MTM0Zjk2ZGE3MDkwMDY2NGQyNTJmZWFjMjc5ZmI4YzFmMDIyNThhMTU0Y2RkY2VlZGQ3ZjM0NmViIiwidGFnIjoiIn0%3D",
+      "value": "eyJpdiI6InhhUFhtOWNZNkdjcVRhYnkxVXhSQWc9PSIsInZhbHVlIjoibGdia2s2TldkMkUxR3NSeFVpUGNHTFJUMmxnNzcza2p4NGpDRWo0ZGxCcSswV1BLNElMZ3FUcHBYN05oVmFxNzNPRlNNMUVacUdQNW9kYWJPU3RIRENPVE92TzN1SUxicWVXdUszK04xaGJHSWY3NmlRMElPSWFEWi85YzdoRnoiLCJtYWMiOiI0Y2EwNDAzMzgyYTY5NzAwMzFkZmU5MjI0MmVjZTE1MzJjZDlmZjU5NmE4YWEyMjNmMTMwNDYzODRmMmVjNWY4IiwidGFnIjoiIn0%3D",
       "domain": "cashflow-console-stg-01.foodics.dev",
       "path": "/",
-      "expires": 1767711601.501802,
+      "expires": 1772643708.057054,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
     },
     {
       "name": "cashflow_console_session",
-      "value": "eyJpdiI6IjJoVzhCeEt2amtaTmxRS0hXVC9ZWmc9PSIsInZhbHVlIjoiVEkwczV4UkNsS1pTeThlMmJCMk9aN0YvYlcvYTdOVVFTd2VtSEV3M3M3Z3pDeGNrQzdhR05EMWtFbWttWEg2L2ZMR0lOckFGVTVJUmVhMGdUNzNabWdFY1lUTEJ5ME51enY2UWFuNTBDV3JKRzQrYllJdFdQVm4xOUtuMG5PUCsiLCJtYWMiOiIyMzg3NDhlM2ZiZjA3NGFkY2ZiNjczNWQ2NzNlZDIxN2VmNjcxYzhkZmU3MDMwYzdjOTYzNTIxMjI2MGQwY2U4IiwidGFnIjoiIn0%3D",
+      "value": "eyJpdiI6IkVEYjVTOVFqeEI2b2RhRllKU3BXT0E9PSIsInZhbHVlIjoiRjBlMkU3Y0NiRzNCdENvYmR5aXE5S0x4b0xlMm9yWlBQZEZTSkxKVkRBalZnL0pGbENHSjRXb0xOcEdLdlFYcHF2STM4OUZvUVArL2NzY0NCZHN2Z1RNcHUvYXRlOW53MkhEMC9GT2pwSDN5MGlwZFl4VkczdVV0amRPcXltdXgiLCJtYWMiOiI3ZTA0ZWMyYmJhN2Y1MTQ0NDY4MzEwNTc2ZDEzMGMwNzlmZTgwZjkwMGE4MTZmMDhhZjI2NDY2N2QzMmRhMTRkIiwidGFnIjoiIn0%3D",
       "domain": "cashflow-console-stg-01.foodics.dev",
       "path": "/",
-      "expires": 1767711601.501853,
+      "expires": 1772643708.057253,
       "httpOnly": true,
       "secure": false,
       "sameSite": "Lax"
@@ -30,12 +30,16 @@
           "value": "{\"email\":\"automationadmin@test.com\",\"phone_dial_code\":\"966\",\"masked_phone_number\":\"+966*******85\"}"
         },
         {
-          "name": "userToken",
-          "value": "5999|rwSy32bZ3tvaOxDntonCLhcvazTJZ5c4Zdzxuw63354f55e3"
-        },
-        {
           "name": "__v-i18n-loc__",
           "value": "en"
+        },
+        {
+          "name": "pusherTransportTLS",
+          "value": "{\"timestamp\":1772636512824,\"transport\":\"ws\",\"latency\":714,\"cacheSkipCount\":0}"
+        },
+        {
+          "name": "userToken",
+          "value": "7169|nDgtUKiOkT5pnoCK3QPVOYGweShXYXiF5ylnt4XL9b1b2ccc"
         }
       ]
     }

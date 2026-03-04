@@ -1,4 +1,6 @@
 import { Locator, Page, expect } from '@playwright/test';
+import { assert } from '../reusables';
+import { waitForHiddenElement } from '../reusables/waits';
 
 export class BasePage {
     //MMS
@@ -9,6 +11,8 @@ export class BasePage {
     readonly mmsRefreshTableButton: Locator;
     readonly mmsCloseButtonInToastMessage: Locator;
     readonly mmsSuccessToastMessage: Locator;
+    //CASHFLOW
+    readonly successToastMessage: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -19,8 +23,11 @@ export class BasePage {
         this.mmsRefreshTableButton = page.getByTestId('refreshItemsButton');
         this.mmsCloseButtonInToastMessage = page.locator('path[fill="currentColor"][d^="M7 4a1"]')
         this.mmsSuccessToastMessage = page.locator('.notificationBody.px-8');
+        //CASHFLOW COMMON LOCATORS
+        this.successToastMessage = page.getByTestId('toast-item').locator('p');
     }
 
+    //MMS
     async mmsSelectValueFromDropdown(dropdownLocator: Locator, value: string) {
         await dropdownLocator.click();
         await this.mmsDropdownSearchInput.fill(value);
@@ -44,10 +51,21 @@ export class BasePage {
         await this.mmsClickOnCloseButtonInToastMessage();
     }
 
+    //CASHFLOW
     async waitForNewTabPageAfterAction(action: () => Promise<void>): Promise<Page> {
         const newPagePromise = this.page.context().waitForEvent('page');
         await action();
         return await newPagePromise;
+    }
+
+    async verifySuccessToastMessageIsDisplayed(successMessage: string) {
+        await this.successToastMessage.waitFor({ state: 'visible' });
+        await assert.assertTextInElement(this.successToastMessage, successMessage);
+        await waitForHiddenElement(this.successToastMessage);
+    }
+
+    async refreshPage() {
+        await this.page.reload();
     }
 }
 
