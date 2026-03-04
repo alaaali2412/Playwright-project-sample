@@ -71,6 +71,8 @@
     "rejectButton": "Reject",
     "successRejectionPayment": "Payment rejected and moved to history",
     "paymentDoneMessage": "Your payment is on its way",
+    "successScheduledPayment": "Payment has been scheduled",
+    "successSentNowPayment": "Payment initiated and moved to processing",
     "confirmPaymentButton": "Okay",
     "status": {
       "initiated": "Initiated",

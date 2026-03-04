@@ -29,6 +29,7 @@ import { ActivationMemberPage } from '../Cashflow/settingsPages/Team/Members/act
 import { NonWhitelistedBusinessPage } from '../Cashflow/illustrationPages/nonWhitelistedBusinessPage';
 import { PaymentsPage } from '../Cashflow/paymentsPages/payments';
 import { pendingApprovalTab } from '../Cashflow/paymentsPages/pendingApprovalTab';
+import { ScheduledTab } from '../Cashflow/paymentsPages/scheduledTab';
 import { AccountCreatedPage } from '../Cashflow/illustrationPages/accountCreatedPage';
 import { TeamMenu } from '../Cashflow/settingsPages/Team/teamMenu';
 import {MemberProfilePage} from "../Cashflow/settingsPages/Team/Members/memberProfilePage";
@@ -67,6 +68,7 @@ export class PageObjectManager {
   private _nonWhitelistedBusinessPage?: NonWhitelistedBusinessPage;
   private _paymentsPage?: PaymentsPage;
   private _pendingApprovalTab?: pendingApprovalTab;
+  private _scheduledTab?: ScheduledTab;
   private _accountCreatedPage?: AccountCreatedPage;
   private _teamMenu?: TeamMenu;
   private _memberProfilePage?: MemberProfilePage;
@@ -224,6 +226,10 @@ export class PageObjectManager {
 
   get pendingApprovalTab() {
     return this._pendingApprovalTab ??= new pendingApprovalTab(this.page);
+  }
+
+  get scheduledTab() {
+    return this._scheduledTab ??= new ScheduledTab(this.page);
   }
 
   get accountCreatedPage() {

@@ -60,6 +60,14 @@ export class PaymentDetailsPage {
         await ui.click(this.page,this.confirmPaymentButton);
     }
 
+    async verifyPaymentIsScheduled() {
+        await assert.assertTextInElement(this.successMessage, translate('payments.successScheduledPayment'));
+    }
+
+    async verifyPaymentIsSentNow() {
+        await assert.assertTextInElement(this.successMessage, translate('payments.successSentNowPayment'));
+    }
+
     private async typeDateSegment(group: Locator, index: number, value: string) {
         await group.locator('div').nth(index).click();
         await this.page.keyboard.type(value);
