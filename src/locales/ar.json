@@ -71,6 +71,8 @@
     "rejectButton": "رفض",
     "successRejectionPayment": "تم رفض الدفع وإضافته إلى سجل المعاملات",
     "paymentDoneMessage": "دفعتك في طريقها",
+    "successScheduledPayment": "تم جدولة الدفع",
+    "successSentNowPayment": "تم بدء الدفعة ونقلها إلى المعالجة",
     "confirmPaymentButton": "حسناً",
     "status": {
       "initiated": "تم البدء",

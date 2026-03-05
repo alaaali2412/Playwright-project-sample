@@ -2,7 +2,7 @@ import { test } from '../../src/pages/setup/setupTest';
 import testdata from '../../src/testData/Cashflow/userCredentials';
 import { ensureLoggedIn } from '../../src/utils/auth';
 
-test.describe('Scheduled Payments Tests @scheduledPayments', () => {
+test.describe('Scheduled Approved Payments Tests @scheduledApprovedPayments', () => {
     test.use({ storageState: 'auth/login.json' });
 
     test.beforeEach(async ({ pom }) => {
@@ -48,7 +48,6 @@ test.describe('Scheduled Payments Tests @scheduledPayments', () => {
 
         await test.step('Fill Amount Greater than or equal to Approval Rule Amount', async () => {
             await pom.paymentDetailsPage.fillAmountInput(approvalRuleAmount);
-            //
         });
         await test.step('Set Scheduled Payment Date', async () => {
             await pom.paymentDetailsPage.setScheduledPaymentDate();
@@ -72,7 +71,7 @@ test.describe('Scheduled Payments Tests @scheduledPayments', () => {
 
     });
 
-    test('EE-33 EE-458 EE-470 EE-472 EE-497 EE-499 EE-503 Create and approve pending scheduled payment @approveScheduledPayment', async ({ pom }) => {
+    test('EE-33 EE-363 EE-458 EE-470 EE-472 EE-497 EE-499 EE-503 Create and approve pending scheduled payment @approveScheduledPayment', async ({ pom }) => {
 
         await test.step('Go To Pending Approval Tab', async () => {
             await pom.paymentsPage.goToPaymentTab('Pending Approval');
@@ -85,6 +84,10 @@ test.describe('Scheduled Payments Tests @scheduledPayments', () => {
         await test.step('Verify Payment is Approved Successfully', async () => {
             await pom.pendingApprovalTab.verifyScheduledPaymentIsApproved();
             await pom.paymentsPage.verifyPaymentTabIsDisplayed('Scheduled');
+        });
+
+        await test.step('Verify send now option not available', async () => {
+            await pom.scheduledTab.assertSendNowOptionNotAvailable();
         });
 
     });
