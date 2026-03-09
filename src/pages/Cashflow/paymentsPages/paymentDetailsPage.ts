@@ -8,6 +8,8 @@ export class PaymentDetailsPage {
     readonly receiverBeneficiaryName: Locator;
     readonly listedBeneficiaries: Locator;
     readonly continueButton: Locator;
+    readonly continueButton2: Locator;
+    readonly sendForApprovalButton: Locator;
     readonly amountInput: Locator;
     readonly successMessage: Locator;
     readonly paymentDoneMessage: Locator;
@@ -16,12 +18,15 @@ export class PaymentDetailsPage {
     readonly scheduledDateInput: Locator;
     readonly reviewPageScheduledDate: Locator;
     readonly schedueledPaymentMessage: Locator;
+    readonly reviewButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
         this.receiverBeneficiaryName = page.getByTestId('move-money-beneficiary-name');
         this.listedBeneficiaries = page.locator('[data-testid*="move-money-item-beneficiary"]');
         this.continueButton = page.getByTestId('move-money-button-continue');
+        this.continueButton2 = page.locator('button').filter({ hasText: translate('payments.continueButton') });
+        this.sendForApprovalButton = page.locator('button').filter({ hasText: translate('payments.sendForApprovalButton') });
         this.amountInput = page.getByTestId('move-money-input-amount');
         this.successMessage = page.locator('p.the-toaster__title');
         this.paymentDoneMessage = page.getByTestId('move-money-pending-title');
@@ -30,6 +35,7 @@ export class PaymentDetailsPage {
         this.scheduledDateInput = page.locator('div[role="group"]');
         this.reviewPageScheduledDate = page.getByTestId('move-money-review-schedule-date');
         this.schedueledPaymentMessage = page.locator('p').filter({ hasText: translate('payments.scheduledPaymentMessage') });
+        this.reviewButton = page.locator('button').filter({ hasText: translate('payments.reviewButton') });
     }
 
     async assertReceiverBeneficiaryNameAppearsInPaymentDetails() {
@@ -68,22 +74,43 @@ export class PaymentDetailsPage {
         await assert.assertTextInElement(this.successMessage, translate('payments.successSentNowPayment'));
     }
 
+    async verifyScheduledPaymentUpdated() {
+        await assert.assertTextInElement(this.successMessage, translate('payments.successScheduledPaymentUpdated'));
+    }
+    async verifyScheduledPaymentUpdatedtoApproval() {
+        await assert.assertTextInElement(this.successMessage, translate('payments.successScheduledPaymentUpdatedtoApproval'));
+    }
+
     private async typeDateSegment(group: Locator, index: number, value: string) {
         await group.locator('div').nth(index).click();
         await this.page.keyboard.type(value);
     }
 
-    async setScheduledPaymentDate() {
-        await ui.click(this.page, this.scheduleForLaterOption);
+    async selectScheduleForLaterOption() {
+        await ui.click(this.page,this.scheduleForLaterOption);
         await wait.waitForTimeout(this.page, 0.5);
+    }
 
+    async updateScheduledPaymentDate() {
         const { dd, mm, yyyy } = getNextSunday();
-
-        // div[role="group"] has 5 divs: day(0), separator(1), month(2), separator(3), year(4)
         await this.typeDateSegment(this.scheduledDateInput, 0, dd);
         await this.typeDateSegment(this.scheduledDateInput, 2, mm);
         await this.typeDateSegment(this.scheduledDateInput, 4, yyyy);
+        await wait.waitForTimeout(this.page, 0.5);
+    }
 
+    async reviewPayment() {
+        await ui.click(this.page,this.reviewButton);
+        await wait.waitForTimeout(this.page, 2);
+    }
+
+    async confirmUpdateScheduledPayment() {
+        await ui.click(this.page,this.continueButton2);
+        await wait.waitForTimeout(this.page, 0.5);
+    }
+
+    async confirmUpdateScheduledPaymenttoApprovalPayment() {
+        await ui.click(this.page,this.sendForApprovalButton);
         await wait.waitForTimeout(this.page, 0.5);
     }
 

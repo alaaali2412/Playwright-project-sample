@@ -8,12 +8,16 @@ export class ScheduledTab {
     readonly firstThreeDotsButton: Locator;
     readonly confrimSendNowButton: Locator;
     readonly successMessage: Locator;
+    readonly editPaymentButton: Locator;
+    readonly newPaymentAmountInput: Locator;
 
     constructor(page: Page) {
         this.firstSendNowButton = page.locator('[data-testid="payments-button-send-now"]:visible').first();
         this.firstThreeDotsButton = page.locator('[data-testid="payments-button-actions"]:visible').first();
         this.confrimSendNowButton = page.getByTestId('payments-modal-button-continue');
         this.successMessage = page.locator('p.the-toaster__title');
+        this.editPaymentButton = page.locator('[data-testid="payments-button-edit"]:visible').first();
+        this.newPaymentAmountInput = page.locator('[name="amount"]');
     }
 
     async assertSendNowOptionNotAvailable() {
@@ -36,5 +40,13 @@ export class ScheduledTab {
         await ui.click(this.page, this.confrimSendNowButton);
     }
 
+    async editScheduledPayment() {
+        await ui.click(this.page, this.firstThreeDotsButton);
+        await ui.click(this.page, this.editPaymentButton);
+    }
+
+    async updatePaymentAmount(amount: number) {
+        await ui.fillText(this.page, this.newPaymentAmountInput, amount.toString());
+    }
 
 }

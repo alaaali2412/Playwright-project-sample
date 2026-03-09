@@ -73,7 +73,12 @@
     "paymentDoneMessage": "دفعتك في طريقها",
     "successScheduledPayment": "تم جدولة الدفع",
     "successSentNowPayment": "تم بدء الدفعة ونقلها إلى المعالجة",
+    "successScheduledPaymentUpdated": "تم تحديث الدفعة المجدولة",
+    "successScheduledPaymentUpdatedtoApproval": "تم إرسال الدفعة للموافقة",
     "confirmPaymentButton": "حسناً",
+    "reviewButton": "مراجعة",
+    "continueButton": "متابعة",
+    "sendForApprovalButton": "إرسال للموافقة",
     "status": {
       "initiated": "تم البدء",
       "failed": "فاشلة",
