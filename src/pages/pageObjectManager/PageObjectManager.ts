@@ -33,6 +33,7 @@ import { ScheduledTab } from '../Cashflow/paymentsPages/scheduledTab';
 import { AccountCreatedPage } from '../Cashflow/illustrationPages/accountCreatedPage';
 import { TeamMenu } from '../Cashflow/settingsPages/Team/teamMenu';
 import {MemberProfilePage} from "../Cashflow/settingsPages/Team/Members/memberProfilePage";
+import { AddNewRolePage } from '../Cashflow/settingsPages/Team/Roles/addNewRolePage';
 
 //Page Object Manager manages all page objects with lazy initialization without unneeded upfront creation
 
@@ -72,6 +73,7 @@ export class PageObjectManager {
   private _accountCreatedPage?: AccountCreatedPage;
   private _teamMenu?: TeamMenu;
   private _memberProfilePage?: MemberProfilePage;
+  private _addNewRolePage?: AddNewRolePage;
 
   constructor(page: Page) {
     this.page = page;
@@ -242,6 +244,10 @@ export class PageObjectManager {
 
   get memberProfilePage() {
     return this._memberProfilePage ??= new MemberProfilePage(this.page);
+  }
+
+  get addNewRolePage() {
+    return this._addNewRolePage ??= new AddNewRolePage(this.page);
   }
 }
 type TestFixtures = {
