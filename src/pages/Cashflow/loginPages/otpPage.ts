@@ -16,7 +16,7 @@ export class OtpPage {
     constructor(page: Page) {
         this.page = page;
         this.otpPageTitle = page.getByTestId('otp-modal-title');
-        this.OtpInput = page.locator('input[inputmode="numeric"]');
+        this.OtpInput = page.locator('input.fdx-input-pin__input');
         this.errorMessage = page.locator('(//li[@class="fdx-error-messages__list-item"])[1]');
         this.updatePhoneNumberLink = page.locator('(//p//button)[1]');
         this.confirmUpdatePhoneNumberButton = page.locator('(//p//button)[2]');

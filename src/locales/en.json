@@ -81,7 +81,12 @@
     "paymentDoneMessage": "Your payment is on its way",
     "successScheduledPayment": "Payment has been scheduled",
     "successSentNowPayment": "Payment initiated and moved to processing",
+    "successScheduledPaymentUpdated": "Scheduled payment updated",
+    "successScheduledPaymentUpdatedtoApproval": "Payment is sent for approval",
     "confirmPaymentButton": "Okay",
+    "reviewButton": "Review",
+    "continueButton": "Continue",
+    "sendForApprovalButton": "Send for Approval",
     "status": {
       "initiated": "Initiated",
       "failed": "Failed",

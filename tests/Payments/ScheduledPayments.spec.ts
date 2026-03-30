@@ -4,11 +4,11 @@ import { ensureLoggedIn } from '../../src/utils/auth';
 
 test.describe('Scheduled Payments Tests @scheduledPayments', () => {
     test.use({ storageState: 'auth/login.json' });
+    let approvalRuleAmount;
 
     test.beforeEach(async ({ pom }) => {
 
         await ensureLoggedIn(pom);
-        let approvalRuleAmount;
 
         await test.step('change language on Dashboard page', async () => {
             await pom.sidebarPage.switchPageLanguage();
@@ -50,7 +50,8 @@ test.describe('Scheduled Payments Tests @scheduledPayments', () => {
             await pom.paymentDetailsPage.fillAmountInput(approvalRuleAmount);
         });
         await test.step('Set Scheduled Payment Date', async () => {
-            await pom.paymentDetailsPage.setScheduledPaymentDate();
+            await pom.paymentDetailsPage.selectScheduleForLaterOption();
+            await pom.paymentDetailsPage.updateScheduledPaymentDate();
             await pom.paymentDetailsPage.assertScheduledPaymentMessage();
             await pom.paymentDetailsPage.clickOnContinueButton();
         });
@@ -71,9 +72,9 @@ test.describe('Scheduled Payments Tests @scheduledPayments', () => {
 
     });
 
-    test('EE-364 EE-417 EE-418 EE-425 EE-1351 EE-1577 EE-1649 EE-2136 Create scheduled payment and send it now @sendNowScheduledPayment', async ({ pom }) => {
+    test('EE-364 EE-417 EE-418 EE-425 EE-1246 EE-1351 EE-1577 EE-1649 EE-2136 Create scheduled payment and send it now @sendNowScheduledPayment', async ({ pom }) => {
 
-        await test.step('Go To Pending scheduled Tab', async () => {
+        await test.step('Go To scheduled Tab', async () => {
             await pom.paymentsPage.goToPaymentTab('Scheduled');
         });
 
@@ -90,6 +91,64 @@ test.describe('Scheduled Payments Tests @scheduledPayments', () => {
         await test.step('Verify payment is sent now and moved to processing tab', async () => {
             await pom.paymentDetailsPage.verifyPaymentIsSentNow();
             await pom.paymentsPage.verifyPaymentTabIsDisplayed('Processing');
+        });
+
+    });
+
+    test('EE-1244 Create scheduled payment and update to non approval amount @updateScheduledPaymentNonApproval', async ({ pom }) => {
+
+        await test.step('Go To scheduled Tab', async () => {
+            await pom.paymentsPage.goToPaymentTab('Scheduled');
+        });
+
+        await test.step('Click edit payment', async () => {
+            await pom.scheduledTab.editScheduledPayment();
+        });
+
+        await test.step('Update payment', async () => {
+            await pom.scheduledTab.updatePaymentAmount(approvalRuleAmount - 1);
+            await pom.paymentDetailsPage.updateScheduledPaymentDate();
+            await pom.paymentDetailsPage.reviewPayment();
+            await pom.paymentDetailsPage.confirmUpdateScheduledPayment();
+        });
+
+        await test.step('Continue OTP verification', async () => {
+            await pom.otpPage.verifyOtpWindowIsDisplayed();
+            await pom.otpPage.setOtp(testdata.ValidOTP);
+        });
+
+        await test.step('Verify payment is updated and still in scheduled tab', async () => {
+            await pom.paymentDetailsPage.verifyScheduledPaymentUpdated();
+            await pom.paymentsPage.verifyPaymentTabIsDisplayed('Scheduled');
+        });
+
+    });
+
+    test('EE-1243 Create scheduled payment and update to approval amount @updateScheduledPaymentApproval', async ({ pom }) => {
+
+        await test.step('Go To scheduled Tab', async () => {
+            await pom.paymentsPage.goToPaymentTab('Scheduled');
+        });
+
+        await test.step('Click edit payment', async () => {
+            await pom.scheduledTab.editScheduledPayment();
+        });
+
+        await test.step('Update payment to approval payment', async () => {
+            await pom.scheduledTab.updatePaymentAmount(approvalRuleAmount + 100);
+            await pom.paymentDetailsPage.updateScheduledPaymentDate();
+            await pom.paymentDetailsPage.reviewPayment();
+            await pom.paymentDetailsPage.confirmUpdateScheduledPaymenttoApprovalPayment();
+        });
+
+        await test.step('Continue OTP verification', async () => {
+            await pom.otpPage.verifyOtpWindowIsDisplayed();
+            await pom.otpPage.setOtp(testdata.ValidOTP);
+        });
+
+        await test.step('Verify payment is updated and still in pending approval tab', async () => {
+            await pom.paymentDetailsPage.verifyScheduledPaymentUpdatedtoApproval();
+            await pom.paymentsPage.verifyPaymentTabIsDisplayed('Pending Approval');
         });
 
     });
