@@ -1,5 +1,5 @@
-import en from "../locales/en.json";
-import ar from "../locales/ar.json";
+import en from "../locales/en.json" with { type: "json" };
+import ar from "../locales/ar.json" with { type: "json" };
 import 'dotenv/config';
 
 const locales: any = { en, ar };

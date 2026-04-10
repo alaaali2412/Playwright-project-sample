@@ -1,24 +1,25 @@
 {
-  "name": "cashflow-automation",
+  "name": "playwright-e2e-sample",
   "version": "1.0.0",
-  "main": "index.js",
+  "type": "module",
   "scripts": {
-    "AllTestsWithReport": "npx playwright test --ui && npx playwright show-report",
-    "test": "npx playwright test --headed"
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "AllTestsWithReport": "playwright test --ui && playwright show-report"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "keywords": ["playwright", "e2e", "typescript", "testing", "page-object-model"],
+  "license": "MIT",
+  "description": "Sample Playwright + TypeScript E2E suite: Page Object Model, fixture-based POM, i18n-ready assertions.",
   "devDependencies": {
-    "@faker-js/faker": "^10.1.0",
     "@playwright/test": "^1.57.0",
     "@types/node": "^24.5.2",
     "allure-commandline": "^2.35.1",
-    "allure-playwright": "^2.15.1"
+    "allure-playwright": "^2.15.1",
+    "typescript": "^5.9.0"
   },
   "dependencies": {
-    "dotenv": "^17.2.3",
-    "playwright": "^1.57.0"
+    "dotenv": "^17.2.3"
   }
 }

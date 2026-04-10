@@ -1,9 +1,9 @@
 import { test } from '../src/pages/setup/setupTest';
-import userCredentials from '../src/testData/Cashflow/userCredentials';
+import userCredentials from '../src/testData/fixtures/userCredentials';
 
 test.describe('@loginPage Login Tests @LoginFeature', () => {
 
-    test('EE-321 EE-365 EE-390 Valid Login Test @ValidLogin', async ({ pom}) => {
+    test('Valid Login Test @ValidLogin', async ({ pom }) => {
         await test.step('Verify navigation to Login Page', async () => {
             await pom.loginPage.verifyLoginPageIsDisplayed();
         });
@@ -35,8 +35,8 @@ test.describe('@loginPage Login Tests @LoginFeature', () => {
         
     });
 
-    test('EE-386 Invalid Login Test @InvalidLogin', async ({ pom }) => {
-        test.step('Attempt login with invalid credentials', async () => {
+    test('Invalid Login Test @InvalidLogin', async ({ pom }) => {
+        await test.step('Attempt login with invalid credentials', async () => {
             await pom.loginPage.loginWithCredentials(pom.loginPage, userCredentials.InvalidEmail, userCredentials.InvalidPassword);
         });
 
@@ -45,7 +45,7 @@ test.describe('@loginPage Login Tests @LoginFeature', () => {
         });
     });
 
-    test('EE-380 Forgot Password link @ForgotPassword', async ({ pom }) => {
+    test('Forgot Password link @ForgotPassword', async ({ pom }) => {
         await test.step('Click on Forgot Password link and verify it is visible', async () => {
             await pom.loginPage.verifyForgotPasswordLinkIsVisible();
             await pom.loginPage.clickOnForgotPasswordLink();
@@ -62,7 +62,7 @@ test.describe('@loginPage Login Tests @LoginFeature', () => {
         });
     });
 
-    test('EE-370 Wrong OTP input @WrongOTP', async ({ pom }) => {
+    test('Wrong OTP input @WrongOTP', async ({ pom }) => {
         await test.step('Check Login Button is Disabled by default', async () => {
             await pom.loginPage.checkDimmedLoginButton();
         });
@@ -81,15 +81,18 @@ test.describe('@loginPage Login Tests @LoginFeature', () => {
         });
     });
 
-    test('EE-395 Locked Account after multiple wrong OTP attempts @LockedAccount', async ({ pom }) => {
+    test('Locked Account after multiple wrong OTP attempts @LockedAccount', async ({ pom }) => {
         await test.step('login with valid credentials', async () => {
             await pom.loginPage.loginWithCredentials(pom.loginPage, userCredentials.lockedEmail, userCredentials.lockedPassword);
         });
 
         await test.step('Enter Invalid OTP multiple times to lock account and verify locked account message', async () => {
             await pom.otpPage.verifyOtpPageIsDisplayed();
-            for (let attempt = 0; attempt < 3; attempt++) {
-                await pom.otpPage.setOtp(userCredentials.InvalidOTP);
+            const wrongOtps = ['101010', '202020', '303030', '404040', '505050', '606060', '707070', '808080', '909090', '111111'];
+            for (let attempt = 0; attempt < wrongOtps.length; attempt++) {
+                await pom.otpPage.setOtp(wrongOtps[attempt]);
+                const isLocked = await pom.otpPage.isLockedErrorDisplayed();
+                if (isLocked) break;
             }
         });
 

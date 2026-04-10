@@ -17,7 +17,7 @@ export async function waitForTimeout(page: Page, seconds: number) {
 }
 
 export async function waitForURLToBeLoaded(page: Page, urlPart: string | RegExp) {
-    await page.waitForURL(urlPart);
+    await page.waitForURL(urlPart, { timeout: 30000 });
 }
 
 export async function waitForDetachedElement(locator: Locator, timeout: number = 30) {

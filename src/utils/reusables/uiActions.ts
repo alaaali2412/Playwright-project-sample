@@ -1,6 +1,5 @@
 import { Page, Locator, expect } from '@playwright/test';
 import { wait, assert } from './';
-import userCredentials from '../../testData/Cashflow/userCredentials';
 
 export async function fillText(page: Page, locator: Locator, value: string) {
   await assert.assertVisibleElement(locator);
@@ -24,25 +23,24 @@ export async function selectOption(locator: Locator, value: string) {
 
 export async function goToURL(page: Page, url: string) {
   await page.goto(url);
-  await wait.waitForNetworkIdle(page);
+  await wait.waitForDomContentLoaded(page);
 }
 
 export async function pressKeyOnKeyboard(page: Page, locator: Locator, key: string) {
   await assert.assertVisibleElement(locator);
   await locator.press(key);
-  await wait.waitForNetworkIdle(page);
+  await wait.waitForDomContentLoaded(page);
 }
 
 export async function pressSequentiallyOnKeyboard(page: Page, locator: Locator, keys: string) {
   await assert.assertVisibleElement(locator);
   await locator.pressSequentially(keys);
-  await wait.waitForNetworkIdle(page);
+  await wait.waitForDomContentLoaded(page);
 }
 
 export async function hoverOnElement(page: Page, locator: Locator) {
   await assert.assertVisibleElement(locator);
   await locator.hover();
-  await wait.waitForNetworkIdle(page);
 }
 
 export async function refreshPage(page: Page) {

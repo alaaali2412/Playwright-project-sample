@@ -42,8 +42,8 @@ pipeline {
     always {
       archiveArtifacts artifacts: 'playwright-report/**, allure-report/**', allowEmptyArchive: true
       emailext(
-        subject: "Cashflow Automation Test Report - ${env.BUILD_TAG}",
-        to: 'alaa.ali@foodics.com',
+        subject: "Playwright E2E Report - ${env.BUILD_TAG}",
+        to: 'ci-notifications@example.com',
         mimeType: 'text/html',
         body: """<p>Playwright test run completed.</p>
                  <p>Build: ${env.BUILD_URL}</p>
